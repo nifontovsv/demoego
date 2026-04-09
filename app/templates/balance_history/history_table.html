@@ -1,0 +1,93 @@
+<!-- Компонент таблицы истории операций -->
+
+{% macro history_table(history) %}
+<!-- Десктопная таблица -->
+<div class="balance-history-table">
+	<table class="custom-table">
+		<thead>
+			<tr>
+				<th>Дата</th>
+				<th>Тип операции</th>
+				<th>Операция</th>
+				<th>Платформа</th>
+				<th>Сумма</th>
+				<th>Текущий баланс</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for record in history %}
+			<tr>
+				<td>{{ record.updated_at.strftime('%d.%m.%Y %H:%M') }}</td>
+				<td>
+					<span
+						class="badge {% if record.action_type == 'Пополнение' %}bg-success{% else %}bg-danger{% endif %}"
+					>
+						{{ record.action_type }}
+					</span>
+				</td>
+				<td>{{ record.operation_name or '-' }}</td>
+				<td>{{ record.platform or '-' }}</td>
+				<td>
+					{% if record.action_type == 'Пополнение' %}{{ record.display_amount
+					}}{% else %}-{{ record.display_amount }}{% endif %} руб.
+				</td>
+				<td>{{ record.current_balance }} руб.</td>
+			</tr>
+			{% else %}
+			<tr>
+				<td colspan="6" class="empty-state-cell">Нет данных об операциях</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+
+<!-- Мобильные карточки -->
+<div class="mobile-history-cards">
+	{% for record in history %}
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				{{ record.updated_at.strftime('%d.%m.%Y %H:%M') }}
+			</div>
+			<div
+				class="history-card-type {% if record.action_type == 'Пополнение' %}replenishment{% else %}withdrawal{% endif %}"
+			>
+				{{ record.action_type }}
+			</div>
+		</div>
+		<div class="history-card-body">
+			{% if record.operation_name %}
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">{{ record.operation_name }}</div>
+			</div>
+			{% endif %} {% if record.platform %}
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">{{ record.platform }}</div>
+			</div>
+			{% endif %}
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount {% if record.action_type == 'Пополнение' %}positive{% else %}negative{% endif %}"
+				>
+					{% if record.action_type == 'Пополнение' %}{{ record.display_amount
+					}}{% else %}-{{ record.display_amount }}{% endif %} руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">{{ record.current_balance }} руб.</div>
+			</div>
+		</div>
+	</div>
+	{% else %}
+	<div class="empty-state">
+		<i class="bi bi-inbox"></i>
+		<p>Нет данных об операциях</p>
+	</div>
+	{% endfor %}
+</div>
+{% endmacro %}

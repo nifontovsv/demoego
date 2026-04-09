@@ -1,0 +1,306 @@
+/* Импорт мобильных стилей */
+@import url('sidebar_mobile.css');
+
+/* Стили для навигации */
+.nav-link {
+	display: flex;
+	align-items: center;
+	color: var(--text-primary);
+	transition: all 0.3s ease;
+	text-decoration: none;
+	border-left: 3px solid transparent;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Контент навигационной ссылки должен быть поверх градиента */
+.nav-link > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* Эффект подчеркивания снизу */
+.nav-link::after {
+	content: '';
+	position: absolute;
+	bottom: 0px;
+	left: 0;
+	height: 0.5px;
+	width: 0;
+	background: rgba(255, 255, 255, 0.4);
+	transition: width 0.3s cubic-bezier(0.65, 0.05, 0.36, 1);
+	z-index: 1;
+}
+
+.nav-link:hover::after {
+	width: 100%;
+}
+
+.nav-link:hover {
+	color: #fff;
+	background-color: var(--bg-tertiary);
+	border-left-color: var(--bg-green);
+	/* box-shadow: 0px 0px 14px 1px var(--shadow-orange); */
+	transform: translateX(2px);
+}
+
+/* Стили для светлой темы */
+body[data-theme='light'] .nav-link:hover,
+[data-theme='light'] .nav-link:hover {
+	color: #333;
+	/* box-shadow: 0px 0px 14px 1px var(--shadow-coral); */
+}
+
+body[data-theme='light'] .nav-link::after {
+	background: linear-gradient(
+		90deg,
+		rgba(255, 152, 0, 0.6),
+		rgba(124, 179, 66, 0.6)
+	);
+}
+
+.nav-link.active {
+	color: var(--bg-red);
+	background-color: var(--bg-tertiary);
+	border-left-color: var(--color-red-danger);
+}
+
+/* Стили для sidebar */
+.sidebar {
+	background-color: var(--bg-secondary);
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	width: 250px;
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 100vh;
+	z-index: 1002;
+	overflow: hidden;
+	box-shadow: 2px 0 10px var(--shadow-black-light);
+	will-change: width;
+	transform: translateZ(0); /* Принудительное GPU ускорение */
+}
+
+.sidebar.collapsed {
+	width: 70px;
+}
+
+.sidebar-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px 15px;
+}
+
+.sidebar-logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-logo {
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+.sidebar.collapsed .logo-text {
+	opacity: 0;
+	width: 0;
+	overflow: hidden;
+}
+
+.sidebar-toggle {
+	background: var(--bg-tertiary);
+	border: 2px solid var(--border-color);
+	color: var(--text-primary);
+	padding: 8px;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	top: 18px;
+	left: 236px;
+	z-index: 9999;
+	box-shadow: 0 4px 12px var(--shadow-black);
+	width: 26px;
+	height: 26px;
+	will-change: left;
+	transform: translateZ(0); /* Принудительное GPU ускорение */
+}
+
+.sidebar-toggle:hover {
+	transform: scale(1.05);
+}
+
+.sidebar-toggle:active {
+	transform: scale(0.95);
+}
+
+.sidebar-toggle i {
+	transition: transform 0.3s ease;
+}
+
+.sidebar-toggle.collapsed {
+	left: 56px;
+}
+
+.sidebar-toggle.collapsed i {
+	transform: rotate(180deg);
+}
+
+.sidebar .nav-link {
+	gap: 12px;
+	padding: 12px 15px;
+	border-radius: 8px;
+	margin: 4px 8px;
+}
+
+.sidebar .nav-link span {
+	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	will-change: opacity, width;
+}
+
+.sidebar.collapsed .nav-link span {
+	opacity: 0;
+	width: 0;
+	overflow: hidden;
+}
+
+.sidebar.collapsed .nav-link {
+	justify-content: center;
+	align-items: center;
+	padding: 12px;
+	width: 100%;
+	margin: 0;
+}
+
+.sidebar.collapsed .nav-link i {
+	font-size: 18px;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-left: 10px;
+}
+
+/* Стили для подвкладок в свернутом состоянии */
+.sidebar.collapsed .sub-nav {
+	display: none;
+}
+
+.sidebar.collapsed .sub-nav-arrow {
+	display: none;
+}
+
+/* Анимация для подвкладок */
+.sub-nav {
+	overflow: hidden;
+	transition: max-height 0.3s ease, opacity 0.3s ease;
+	max-height: 0;
+	opacity: 0;
+	background-color: var(--bg-secondary);
+	padding-left: 15px;
+}
+
+.sub-nav.open {
+	max-height: 200px;
+	opacity: 1;
+}
+
+/* Стили для подвкладок */
+.sub-nav .nav-link {
+	padding-left: 35px;
+	font-size: 0.9rem;
+	border-left-width: 2px;
+}
+
+.sub-nav-arrow {
+	transition: transform 0.3s ease;
+}
+
+.sub-nav-arrow.rotated {
+	transform: rotate(90deg);
+}
+
+.sidebar {
+	width: 250px;
+	background-color: var(--bg-primary);
+	color: white;
+	padding: 0;
+	box-shadow: 2px 0 5px var(--shadow-black-light);
+	overflow: hidden;
+}
+
+.sidebar-header {
+	padding: 12px;
+	border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.sidebar-header h3 {
+	margin: 0;
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+.sidebar-header i {
+	margin-right: 8px;
+	color: #3498db;
+}
+
+.nav-menu {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.nav-item {
+	border-bottom: 1px solid var(--bg-tertiary);
+	list-style: none;
+	margin: 2px;
+}
+
+.nav-menu {
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 80px);
+	overflow: hidden;
+}
+
+/* Стили для изоляции контента */
+.isolated-content {
+	background: white;
+	color: #333;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.5;
+}
+
+/* Анимация для подвкладок */
+.sub-nav {
+	overflow: hidden;
+	transition: max-height 0.3s ease, opacity 0.3s ease;
+	max-height: 0;
+	opacity: 0;
+}
+
+.sub-nav.open {
+	max-height: 200px;
+	opacity: 1;
+}
+
+/* Анимация стрелки */
+.sub-nav-arrow {
+	transition: transform 0.3s ease;
+	width: 18px;
+	margin-left: auto;
+}
+
+.sub-nav-arrow.rotated {
+	transform: rotate(90deg);
+}

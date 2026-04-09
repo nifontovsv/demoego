@@ -1,0 +1,139 @@
+/* Минималистичная панель управления (поиск, фильтры, сортировка) */
+
+.controls-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	transition: all 0.2s ease;
+	padding: 0.5rem;
+}
+
+/* Hover эффект для всей панели */
+.controls-toolbar:hover {
+	/* border-color: var(--text-secondary); */
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='dark'] .controls-toolbar:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	.controls-toolbar {
+		display: flex;
+		flex-direction: column; /* Вертикальная компоновка */
+		background: var(--bg-tertiary);
+		border-radius: 8px;
+		margin: 0 0 1rem !important;
+	}
+
+	/* На мобильных скрываем десктопные формы внутри панели */
+	.controls-toolbar .desktop-only {
+		display: none !important;
+	}
+
+	.controls-toolbar .mobile-only {
+		display: block !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.controls-toolbar {
+		/* gap: 0.4rem; */
+		/* padding: 0.4rem; */
+		border-radius: 8px;
+	}
+}
+
+/* Альтернативный минималистичный стиль - без фона */
+.controls-toolbar.minimal {
+	background-color: transparent;
+	border: none;
+	padding: 0.5rem 0;
+	gap: 1rem;
+}
+
+.controls-toolbar.minimal:hover {
+	box-shadow: none;
+	border-color: transparent;
+}
+
+.controls-toolbar-block {
+	display: flex;
+	gap: 1rem;
+}
+
+/* Панель управления для форм поиска */
+.controls-toolbar .desktop-only {
+	margin-bottom: 0;
+}
+
+.controls-toolbar .mobile-only {
+	margin-bottom: 0;
+}
+
+/* Стили для форм внутри панели управления */
+.controls-toolbar .search-container {
+	margin-bottom: 0;
+}
+
+.controls-toolbar .input-group {
+	margin-bottom: 0;
+}
+
+.controls-toolbar .mb-3 {
+	margin-bottom: 0 !important;
+}
+
+.controls-toolbar .desktop-only {
+	margin-bottom: 0;
+}
+
+/* Компактный переключатель типа контента */
+.controls-toolbar .sort-toggle-container {
+	margin: 0;
+	display: flex;
+	gap: 1rem;
+}
+
+/* Кнопка настроек */
+.settings-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	border-radius: 8px;
+	transition: all 0.2s ease;
+	white-space: nowrap;
+}
+
+.settings-btn:hover {
+	background-color: var(--bg-secondary);
+	transform: translateY(-1px);
+	box-shadow: var(--box-shadow-red);
+}
+
+.settings-btn i {
+	font-size: 1rem;
+}
+
+/* Адаптивность для кнопки настроек */
+@media (max-width: 768px) {
+	.settings-btn .settings-text {
+		display: none;
+	}
+
+	.settings-btn {
+		padding: 0.5rem;
+	}
+}
+
+[data-theme='dark'] .settings-btn:hover {
+	box-shadow: var(--box-shadow-red);
+}

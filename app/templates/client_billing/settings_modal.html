@@ -1,0 +1,273 @@
+{% from "client_billing/emergency_stop.html" import emergency_stop_toggle %} {%
+from "client_billing/service_item.html" import service_item %} {% macro
+settings_modal(settings, overall_status) %}
+<!-- Модальное окно для настроек системы -->
+<div
+	class="modal fade"
+	id="settingsModal"
+	tabindex="-1"
+	aria-labelledby="settingsModalLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="settingsModalLabel">
+					<i class="bi bi-gear-fill me-2"></i>Настройки системы
+				</h5>
+				<button
+					type="button"
+					class="btn-close"
+					data-bs-dismiss="modal"
+					aria-label="Закрыть"
+				></button>
+			</div>
+			<div class="modal-body">
+				<!-- Переключатель экстренной остановки -->
+				{{ emergency_stop_toggle(overall_status) }}
+
+				<!-- Навигация с вкладками -->
+				<ul class="nav nav-tabs mb-3" id="settingsTabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link active"
+							id="general-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#general"
+							type="button"
+							role="tab"
+							aria-controls="general"
+							aria-selected="true"
+						>
+							<i class="bi bi-chat-left-text me-2"></i>Ответы
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="settings-complaints-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#settings-complaints"
+							type="button"
+							role="tab"
+							aria-controls="settings-complaints"
+							aria-selected="false"
+						>
+							<i class="bi bi-exclamation-triangle me-2"></i>Жалобы
+						</button>
+					</li>
+				</ul>
+
+				<!-- Содержимое вкладок -->
+				<div class="tab-content" id="settingsTabContent">
+					<!-- Вкладка "Ответы" -->
+					<div
+						class="tab-pane fade show active"
+						id="general"
+						role="tabpanel"
+						aria-labelledby="general-tab"
+					>
+						<form
+							method="post"
+							action="{{ url_for('billing.update_settings') }}"
+							id="settingsForm"
+						>
+							<!-- Список сервисов -->
+							<div class="services-list">
+								<!-- ВКонтакте -->
+								{{ service_item('vk', 'ВКонтакте', 'fab fa-vk', 'primary',
+								settings) }}
+
+								<!-- Telegram -->
+								{{ service_item('tg', 'Telegram', 'fab fa-telegram-plane',
+								'info', settings) }}
+
+								<!-- MAX -->
+								{{ service_item('max', 'MAX', 'fas fa-comment-dots',
+								'secondary', settings) }}
+
+								<!-- 2GIS -->
+								{{ service_item('gis2', '2GIS', 'fas fa-map-marker-alt',
+								'success', settings) }}
+
+								<!-- Flamp -->
+								{{ service_item('flamp', 'Flamp', 'fas fa-star', 'warning',
+								settings) }}
+
+								<!-- Яндекс -->
+								{{ service_item('yandex', 'Яндекс', 'fab fa-yandex', 'warning',
+								settings) }}
+
+								<!-- Google -->
+								{{ service_item('google', 'Google', 'fab fa-google', 'danger',
+								settings) }}
+							</div>
+						</form>
+					</div>
+
+					<!-- Вкладка "Жалобы" -->
+					<div
+						class="tab-pane fade"
+						id="settings-complaints"
+						role="tabpanel"
+						aria-labelledby="settings-complaints-tab"
+					>
+						<!-- Настройки согласования жалоб -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-check-circle me-2"></i>Настройка автономного
+								режима работы
+							</label>
+							<p class="text-muted small mb-2">
+								Выберите платформы на которых жалобы будут отправляться
+								автоматически
+							</p>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="gis2_approve_report" name="gis2_approve_report" value="1" {%
+								if settings and settings.get('gis2_approve_report') == 1
+								%}checked{% endif %} />
+								<label class="form-check-label" for="gis2_approve_report">
+									Автономная работа с жалобами 2Gis
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="flamp_approve_report" name="flamp_approve_report" value="1"
+								{% if settings and settings.get('flamp_approve_report') == 1
+								%}checked{% endif %} />
+								<label class="form-check-label" for="flamp_approve_report">
+									Автономная работа с жалобами Flamp
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="yandex_approve_report" name="yandex_approve_report"
+								value="1" {% if settings and
+								settings.get('yandex_approve_report') == 1 %}checked{% endif %}
+								/>
+								<label class="form-check-label" for="yandex_approve_report">
+									Автономная работа с жалобами Яндекс
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="google_approve_report" name="google_approve_report"
+								value="1" {% if settings and
+								settings.get('google_approve_report') == 1 %}checked{% endif %}
+								/>
+								<label class="form-check-label" for="google_approve_report">
+									Автономная работа с жалобами Google
+								</label>
+							</div>
+						</div>
+
+						<!-- Настройка по рейтингу -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-star me-2"></i>Настройка по рейтингу
+							</label>
+							<p class="text-muted small mb-2">
+								Отзывы с данным рейтингом будут обжалованы
+							</p>
+							<div class="rating-filter-wrapper">
+								<div id="ratingFilter"></div>
+								<button
+									type="button"
+									class="btn btn-sm btn-outline-secondary"
+									id="resetRatingFilter"
+								>
+									Сбросить (показывать все рейтинги)
+								</button>
+							</div>
+						</div>
+
+						<!-- Настройка по тональности -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-chat-left-text me-2"></i>Настройка по
+								тональности
+							</label>
+							<p class="text-muted small mb-2">
+								Отзывы с данной тональностью будут обжалованы
+							</p>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityNegative" name="tonality_negative" value="1" {% if
+								settings %} {% if settings.get('complaints_tonality_negative')
+								== 1 or (settings.get('complaints_tonality_negative') is none
+								and settings.get('complaints_tonality_neutral') is none and
+								settings.get('complaints_tonality_positive') is none)
+								%}checked{% endif %} {% else %} checked {% endif %} />
+								<label class="form-check-label" for="tonalityNegative">
+									Негатив (1-3)
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityNeutral" name="tonality_neutral" value="1" {% if
+								settings and settings.get('complaints_tonality_neutral')
+								%}checked{% endif %} />
+								<label class="form-check-label" for="tonalityNeutral">
+									Нейтрал (4-7)
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityPositive" name="tonality_positive" value="1" {% if
+								settings and settings.get('complaints_tonality_positive')
+								%}checked{% endif %} />
+								<label class="form-check-label" for="tonalityPositive">
+									Позитив (8-10)
+								</label>
+							</div>
+						</div>
+
+						<!-- Информационный блок -->
+						<div class="alert alert-info mt-2 mb-2 mb-0" role="alert">
+							<div class="d-flex align-items-start">
+								<i class="bi bi-info-circle me-2 mt-1"></i>
+								<div>
+									<strong>Как работает система:</strong>
+									<p class="mb-0 small">
+										Система может выбирать отзывы, на которые пожаловаться, как
+										по количеству звезд, так и по тональности (определяется
+										алгоритмами Эго). При выборе только рейтинга – система будет
+										ориентироваться только на рейтинг. При выборе только
+										тональности – система будет ориентироваться только на
+										тональность. При выборе обоих факторов будет выбор и по
+										тональности, и по рейтингу.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<!-- Лоадер для процесса сохранения -->
+				<div id="settingsSaveLoader" class="d-none me-3 align-items-center">
+					<div
+						class="spinner-border spinner-border-sm text-primary me-2"
+						role="status"
+					>
+						<span class="visually-hidden">Загрузка...</span>
+					</div>
+					<span class="text-muted small">Сохранение настроек...</span>
+				</div>
+				<button
+					type="button"
+					class="btn btn-primary settings-save-filter"
+					disabled
+				>
+					Сохранить настройки
+				</button>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+					Закрыть
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endmacro %}

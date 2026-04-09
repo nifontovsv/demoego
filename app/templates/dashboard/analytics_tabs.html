@@ -1,0 +1,68 @@
+<!-- Компонент вкладок аналитики -->
+
+{% macro analytics_tabs() %}
+<div class="analytics-tabs-container">
+	<ul class="nav nav-tabs analytics-nav-tabs" role="tablist">
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn analytics-tab-active active"
+				id="overview-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#overview-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-graph-up"></i> Обзор
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="social-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#social-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-people"></i> Соцсети
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="reviews-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#reviews-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-star"></i> Отзывы
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn analytics-vip-tab vip-tab"
+				id="vip-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#vip-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-gem"></i> Кросс-аналитика
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="history-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#history-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-clock-history"></i> История анализов
+			</button>
+		</li>
+	</ul>
+</div>
+{% endmacro %}

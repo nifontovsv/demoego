@@ -1,0 +1,55 @@
+:root {
+	/* Основные цвета темной темы */
+	--bg-primary: #2a2a2a;
+	--bg-secondary: #333333;
+	--bg-tertiary: #3f3f3f;
+	--bg-green: #5a9c5e; /* Темнее зеленый для лучшей видимости в темной теме */
+	--bg-green-hover: #6fb073;
+	--bg-red: #ed5565;
+	--bg-red-hover: #ff0019;
+	--color-red-danger: #dc3545;
+	--bg-yellow: #ffce54;
+	--bg-yellow-hover: #ffb700;
+	--bg-blue: #b1e3ff;
+	--bg-blue-hover: #5ec2fc;
+	--bg-purple: #c6c7f8;
+	--bg-purple-hover: #95a4fc;
+
+	--text-primary: #ffffff;
+	--text-secondary: #858585;
+	--text-tertiary: #555555;
+	--border-color: #555555;
+	--box-shadow: 0 4px 6px rgba(255, 255, 255, 0.2);
+	--box-shadow-red: 0 4px 12px 0 rgba(220, 53, 69, 0.3);
+	--box-shadow-green: 0 4px 12px 0 rgba(103, 220, 53, 0.3);
+	--box-shadow-yellow: 0 4px 12px 0 rgba(212, 220, 53, 0.3);
+	--hover-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+
+	/* Тени для модальных окон и элементов */
+	--shadow-black-light: rgba(0, 0, 0, 0.15);
+	--shadow-black-30: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='light'] {
+	/* Основные цвета светлой темы */
+	--bg-primary: #ffffff;
+	--bg-secondary: #f3f4f5;
+	--bg-tertiary: #eeeeef;
+	--bg-green: #8cc152;
+	--bg-red: #da4453;
+	--bg-yellow: #f6bb42;
+	--color-red-danger: #dc3545;
+	--text-primary: #000000;
+	--text-secondary: #959596;
+	--text-tertiary: #cccccc;
+	--border-color: #dee2e6;
+	--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+	--box-shadow-red: 0 4px 12px 0 rgba(220, 53, 69, 0.3);
+	--box-shadow-green: 0 4px 12px 0 rgba(140, 193, 82, 0.3);
+	--box-shadow-yellow: 0 4px 12px 0 rgba(246, 187, 66, 0.3);
+	--hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+	/* Тени для модальных окон и элементов */
+	--shadow-black-light: rgba(0, 0, 0, 0.1);
+	--shadow-black-30: rgba(0, 0, 0, 0.3);
+}

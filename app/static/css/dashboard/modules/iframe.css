@@ -1,0 +1,167 @@
+/* Импорт мобильных стилей */
+@import url('iframe_mobile.css');
+
+/* Стили для iframe */
+iframe {
+	background-color: var(--bg-primary);
+
+	/* min-width: 100%; */
+	min-height: calc(100vh - 100px);
+	border: none;
+	display: block;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+
+/* Стили для iframe внутри page-content */
+.page-content iframe {
+	opacity: 1;
+	position: relative;
+	z-index: 2; /* Под скелетоном по умолчанию */
+}
+
+/* Скелетоны управляются через классы в skeleton.css */
+
+/* Принудительные стили для содержимого iframe */
+.page-content iframe body {
+	/* width: 100% !important; */
+	margin: 0 !important;
+	padding: 0 !important;
+	/* min-width: 100%; */
+}
+
+.page-content iframe .container,
+.page-content iframe .container-fluid {
+	/* width: 100% !important; */
+	/* max-width: none !important; */
+	padding: 0 !important;
+	margin: 0 !important;
+	/* min-width: 100%; */
+	transition: none !important;
+}
+
+.page-content iframe .card {
+	transition: none !important;
+	/* min-width: 100%; */
+}
+
+.page-content iframe .card-body {
+	transition: none !important;
+}
+
+#database,
+#stream,
+#balance,
+#logs html,
+body {
+	height: calc(100vh - 50px);
+	overflow: hidden;
+}
+
+#logs {
+	height: 100vh;
+}
+#logs-iframe {
+	height: 95%;
+}
+
+#database-iframe,
+#stream-iframe,
+#balance-iframe,
+#logs-iframe html,
+body {
+	/* height: calc(100vh - 50px); */
+	height: 100%;
+	overflow: hidden;
+}
+
+/* Общие стили для всех страниц dashboard */
+.page-content {
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	transition: all 0.3s ease;
+	overflow: hidden;
+	display: none;
+	position: relative; /* Для позиционирования скелетонов */
+}
+
+/* Стили для специфических элементов dashboard */
+.main-content {
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	transition:
+		margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		background-color 0.3s ease,
+		color 0.3s ease;
+	margin-left: 250px;
+	min-height: 100vh;
+	min-width: 0;
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	/* overflow-y: hidden; */
+}
+
+.sidebar.collapsed ~ .main-content {
+	margin-left: 70px;
+}
+
+.content-body {
+	display: flex;
+    flex-direction: column;
+    height: calc(100vh - 57px); /* Высота экрана минус высота шапки */
+    margin-top: 57px; /* Сдвигаем ВЕСЬ контент вниз на высоту шапки */
+    position: relative;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease;
+	min-width: 0;
+}
+
+.page-content.active {
+	/* display: block; */
+	height: 100% !important;
+    display: flex !important;
+    flex-direction: column;
+    padding-top: 0 !important;
+    overflow: hidden;
+}
+
+#iframe-preloader {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgb(0, 0, 0);
+	display: none;
+	justify-content: center;
+	align-items: center;
+	z-index: 9999;
+	opacity: 1;
+	transition: opacity 0.3s ease;
+}
+
+#iframe-preloader.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.dashboard-header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 57px;
+    z-index: 1001; /* Выше чем контент */
+}
+
+#database-iframe {
+    flex-grow: 1;
+    border: none;
+    height: calc(100vh - 57px) !important;
+    width: 100% !important;
+}

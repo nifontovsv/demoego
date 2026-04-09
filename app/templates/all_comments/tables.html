@@ -1,0 +1,293 @@
+<!-- Компоненты таблиц и мобильных карточек -->
+
+<!-- Десктопная таблица -->
+{% macro desktop_table(entries, content_type='comments') %}
+<div class="table-responsive desktop-only">
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th>Дата публикации</th>
+				<th>
+					{% if content_type == 'complaints' %}Дата жалобы{% else %}Дата
+					обработки{% endif %}
+				</th>
+				<th>Платформа</th>
+				<th>Имя пользователя</th>
+				<th id="postTextHeader">
+					{% if content_type == 'comments' %}Текст поста{% else %}Адрес точки{%
+					endif %}
+				</th>
+				<th id="commentHeader">
+					{% if content_type == 'reviews' or content_type == 'complaints'
+					%}Отзыв{% else %}Комментарий{% endif %}
+				</th>
+				<th>
+					{% if content_type == 'complaints' %}Текст жалобы{% else %}Ответ
+					бота{% endif %}
+				</th>
+				{% if content_type == 'complaints' %}
+				<th>Ответ модератора</th>
+				{% endif %}
+				<th>Тональность</th>
+				<th>Статус</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for entry in entries %}
+			<tr
+				{% if entry.pending_id %}data-pending-id="{{ entry.pending_id }}"{% endif %}
+				{% if entry.comment_id %}data-comment-id="{{ entry.comment_id }}"{% endif %}
+				{% if entry.platform %}data-platform="{{ entry.platform }}"{% endif %}
+				{% if entry.category %}data-category="{{ entry.category }}"{% endif %}
+				data-status="{{ (entry.status or '')|lower }}"
+				data-tonality="{{ (entry.tonality if entry.tonality is not none else '') }}"
+			>
+				<td>
+					{% if entry.date_processed %} {% if entry.date_processed is string %}
+					{% set date_str = entry.date_processed %} {% else %} {% set date_str =
+					entry.date_processed.strftime('%Y-%m-%d %H:%M:%S') %} {% endif %} {%
+					set date_parts = date_str.split(' ') %} {% if date_parts|length >= 2
+					%}
+					<div>{{ date_parts[0] }}</div>
+					<div>{{ date_parts[1] }}</div>
+					{% else %} {{ date_str }} {% endif %} {% else %} - {% endif %}
+				</td>
+				<td>
+					{% if entry.date_response and entry.date_response != 'None' %} {% if
+					entry.date_response is string %} {% set date_str = entry.date_response
+					%} {% else %} {% set date_str = entry.date_response.strftime('%Y-%m-%d
+					%H:%M:%S') %} {% endif %} {% set date_parts = date_str.split(' ') %}
+					{% if date_parts|length >= 2 %}
+					<div>{{ date_parts[0] }}</div>
+					<div>{{ date_parts[1] }}</div>
+					{% else %} {{ date_str }} {% endif %} {% else %}
+					<span class="not-published">Не опубликован</span>
+					{% endif %}
+				</td>
+				<td>{{ entry.platform if entry.platform else 'N/A' }}</td>
+				<td data-username="true">
+					{{ entry.username if entry.username and entry.username != 'None' else
+					'-' }}
+				</td>
+				<td data-post-text="true">
+					{% if entry.post_text %}{{ entry.post_text }}{% else %} - {% endif %}
+				</td>
+				<td data-comment-text="true">{{ entry.original_comment }}</td>
+				<td data-response-text="true">{{ entry.bot_response }}</td>
+				{% if content_type == 'complaints' %}
+				<td data-moderator-response="true">
+					{{ entry.moderator_response or '-' }}
+				</td>
+				{% endif %}
+				<td>
+					{% if entry.tonality is not none and entry.tonality != '' %}{% set tone = entry.tonality|int %}{% else %}{% set tone = 0 %}{% endif %}
+					{% if tone >= 0 and tone <= 10 %}{% if tone == 0 %}
+					<div><span class="badge bg-secondary">не определено ({{ tone }})</span></div>
+					{% elif tone >= 8 %}
+					<div><span class="badge bg-success">позитив ({{ tone }})</span></div>
+					{% elif tone >= 6 %}
+					<div><span class="badge bg-warning">нейтрал ({{ tone }})</span></div>
+					{% else %}
+					<div><span class="badge bg-danger">негатив ({{ tone }})</span></div>
+					{% endif %}{% if entry.rating is not none and entry.rating != '' %} {% set r = (entry.rating|default(0))|int %} {% if r >= 1 and r <= 5 %}
+					<div><span class="rating-stars" aria-label="Рейтинг {{ r }} из 5">{{ ('★' * r) + ('☆' * (5 - r)) }}</span></div>
+					{% endif %}{% endif %}{% endif %}
+				</td>
+				<td>
+					<span
+						class="badge status-cell {% if content_type == 'complaints' %}{% if entry.status == 'Согласование' %} bg-success {% elif entry.status and 'В работе' in entry.status %} bg-warning {% elif entry.status == 'Отклонена' %} bg-danger {% elif entry.status == 'Удалён по жалобе' %} bg-secondary {% else %} bg-light text-dark {% endif %}{% else %}{% if entry.status == 'согласован' %} bg-success {% elif entry.status == 'в обработке' %} bg-warning {% elif entry.status == 'отклонён' %} bg-danger {% elif entry.status == 'отредактирован и отправлен' %} bg-info {% elif entry.status == 'отредактирован' %} bg-secondary {% else %} bg-light text-dark {% endif %}{% endif %}"
+					>
+						{{ entry.status }}
+					</span>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+{% endmacro %}
+
+<!-- Мобильные карточки -->
+{% macro mobile_cards(entries, content_type='comments') %}
+<div class="mobile-cards mobile-only">
+	{% for entry in entries %}
+	<div
+		class="mobile-card"
+		{% if entry.pending_id %}data-pending-id="{{ entry.pending_id }}"{% endif %}
+		{% if entry.comment_id %}data-comment-id="{{ entry.comment_id }}"{% endif %}
+		{% if entry.platform %}data-platform="{{ entry.platform }}"{% endif %}
+		{% if entry.category %}data-category="{{ entry.category }}"{% endif %}
+		data-status="{{ (entry.status or '')|lower }}"
+		data-tonality="{{ (entry.tonality if entry.tonality is not none else '') }}"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					{% if content_type == 'complaints' %}Дата жалобы:{% else
+					%}Обработано:{% endif %}
+				</div>
+				<div class="date-value">
+					{% if entry.date_processed %} {% if entry.date_processed is string %}
+					{% set date_str = entry.date_processed %} {% else %} {% set date_str =
+					entry.date_processed.strftime('%Y-%m-%d %H:%M:%S') %} {% endif %} {{
+					date_str }} {% else %} - {% endif %}
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform {{ entry.platform|lower|replace('2gis', 'gis2')|replace('telegram', 'telegram')|replace('tg', 'telegram') if entry.platform else '' }}"
+			>
+				{% if entry.platform == 'vk' %}
+				<i class="bi bi-chat-fill"></i> VK {% elif entry.platform == 'tg' or
+				entry.platform == 'telegram' %} <i class="bi bi-telegram"></i> TG
+				{% elif entry.platform == 'max' %}
+				<i class="bi bi-chat-dots-fill"></i> MAX
+				{% elif entry.platform == '2gis' %} <i class="bi bi-geo-alt-fill"></i> 2GIS
+				{% elif entry.platform == 'yandex' %}
+				<i class="bi bi-star-fill"></i> Яндекс {% else %} {{ entry.platform if
+				entry.platform else 'N/A' }} {% endif %}
+			</div>
+		</div>
+
+		{% if entry.username and entry.username != 'None' %}
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>{{ entry.username }}</div>
+			</div>
+		</div>
+		{% endif %} {% if entry.post_text %}
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-{{ loop.index }}"
+				>
+					<div class="text-content-inner">{{ entry.post_text }}</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %} {% if entry.original_comment %}
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">{{ entry.original_comment }}</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %} {% if entry.bot_response %} {% if entry.tonality is not none and entry.tonality != '' %}{% set tone = entry.tonality|int %}{% else %}{% set tone = 0 %}{% endif %} {% if tone >= 0 and tone <= 10 %} {% if tone == 0 %} {% set
+		tonality_class = 'undefined' %} {% elif tone >= 8 %} {% set
+		tonality_class = 'positive' %} {% elif tone >= 6 %} {% set tonality_class =
+		'neutral' %} {% else %} {% set tonality_class = 'negative' %} {% endif %} {%
+		else %} {% set tonality_class = 'undefined' %} {% endif %}
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>{% if content_type == 'complaints' %}ТЕКСТ ЖАЛОБЫ:{% else %}ОТВЕТ:{%
+					endif %}</strong
+				>
+				<div class="mobile-card-response" data-tonality="{{ tonality_class }}">
+					<div class="mobile-response-header">
+						{% if entry.date_response and entry.date_response != 'None' %}
+						<small class="response-date">
+							{% if entry.date_response is string %} {% set date_str =
+							entry.date_response %} {% else %} {% set date_str =
+							entry.date_response.strftime('%Y-%m-%d %H:%M:%S') %} {% endif %}
+							Ответ: {{ date_str }}
+						</small>
+						{% else %}
+						<small class="response-date not-published">Не опубликован</small>
+						{% endif %}
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">{{ entry.bot_response }}</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %} {% if content_type == 'complaints' and entry.moderator_response
+		%}
+		<div class="data-block">
+			<i class="bi bi-chat-quote"></i>
+			<div>
+				<div class="mobile-card-moderator-response">
+					{{ entry.moderator_response }}
+				</div>
+			</div>
+		</div>
+		{% endif %}
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				{% if entry.tonality is not none and entry.tonality != '' %}{% set tone = entry.tonality|int %}{% else %}{% set tone = 0 %}{% endif %}
+				{% if tone >= 0 and tone <= 10 %}{% if tone == 0 %}
+				<div><span class="badge bg-secondary">не определено ({{ tone }})</span></div>
+				{% elif tone >= 8 %}
+				<div><span class="badge bg-success">позитив ({{ tone }})</span></div>
+				{% elif tone >= 6 %}
+				<div><span class="badge bg-warning">нейтрал ({{ tone }})</span></div>
+				{% else %}
+				<div><span class="badge bg-danger">негатив ({{ tone }})</span></div>
+				{% endif %}{% if entry.rating is not none and entry.rating != '' %} {% set r = (entry.rating|default(0))|int %} {% if r >= 1 and r <= 5 %}
+				<div><span class="rating-stars" aria-label="Рейтинг {{ r }} из 5">{{ ('★' * r) + ('☆' * (5 - r)) }}</span></div>
+				{% endif %}{% endif %}{% endif %}
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell {% if content_type == 'complaints' %}{% if entry.status == 'Согласование' %} bg-success {% elif entry.status and 'В работе' in entry.status %} bg-warning {% elif entry.status == 'Отклонена' %} bg-danger {% elif entry.status == 'Удалена' %} bg-secondary {% else %} bg-light text-dark {% endif %}{% else %}{% if entry.status == 'согласован' %} bg-success {% elif entry.status == 'в обработке' %} bg-warning {% elif entry.status == 'отклонён' %} bg-danger {% elif entry.status == 'отредактирован и отправлен' %} bg-info {% elif entry.status == 'отредактирован' %} bg-secondary {% else %} bg-light text-dark {% endif %}{% endif %}"
+				>
+					{{ entry.status }}
+				</span>
+			</div>
+		</div>
+	</div>
+	{% endfor %}
+</div>
+{% endmacro %}

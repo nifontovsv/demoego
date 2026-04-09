@@ -1,0 +1,71 @@
+.billing-page-container {
+	padding: 1rem !important;
+}
+.billing-container {
+	background-color: var(--bg-secondary);
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 0 10px var(--shadow-black-light);
+	width: 300px;
+	text-align: center;
+	border: 1px solid var(--border-color);
+	transition: all 0.3s ease;
+}
+.billing-container h1 {
+	margin-bottom: 20px;
+	font-size: 24px;
+	color: var(--text-primary);
+}
+.billing-container label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: bold;
+	color: var(--text-secondary);
+}
+.billing-container select,
+.billing-container input {
+	width: 100%;
+	padding: 8px;
+	margin-bottom: 16px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	font-size: 14px;
+}
+.billing-container button {
+	width: 100%;
+	padding: 10px;
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+	border: none;
+	border-radius: 4px;
+	font-size: 16px;
+	cursor: pointer;
+}
+.billing-container button:hover {
+	background-color: var(--bg-secondary);
+}
+.flash-messages {
+	margin-bottom: 16px;
+}
+.flash-messages .message {
+	padding: 10px;
+	margin-bottom: 10px;
+	border-radius: 4px;
+	font-size: 14px;
+}
+.flash-messages .success {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+}
+.flash-messages .error {
+	background-color: rgba(220, 53, 69, 0.1);
+	color: var(--color-red-danger);
+	border: 1px solid var(--border-color);
+}
+.form-select {
+	border: none;
+	background: var(--bg-tertiary);
+	color: var(--text-primary);
+	cursor: pointer;
+}

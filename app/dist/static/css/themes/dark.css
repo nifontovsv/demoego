@@ -1,0 +1,12 @@
+/* Стили для элементов с фиксированными цветами */
+.bg-dark {
+	background-color: var(--bg-secondary) !important;
+	color: var(--text-primary) !important;
+}
+
+.text-dark {
+	color: var(--text-primary) !important;
+}
+
+/* Кнопки Bootstrap используют глобальные стили из buttons.css */
+/* Эти правила больше не нужны, т.к. основные стили определены в buttons.css */

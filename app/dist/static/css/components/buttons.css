@@ -1,0 +1,641 @@
+/* ==========================================
+   СТИЛИ КНОПОК И БЕЙДЖЕЙ
+   ========================================== */
+
+/* Базовые стили кнопок */
+.btn {
+	transition: all 0.3s ease;
+	border-radius: 6px;
+	font-weight: 500;
+	position: relative;
+	overflow: hidden;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+	/* box-shadow: var(--hover-shadow); */
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+/* Кнопка Primary (Нейтральная) */
+.btn-primary {
+	background: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	box-shadow: var(--box-shadow);
+}
+
+.btn-primary:hover {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: var(--hover-shadow);
+	color: var(--text-primary);
+}
+
+.btn-primary:active,
+.btn-primary.active {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+/* Кнопка Success (Нейтральная) */
+.btn-success {
+	background: var(--bg-green);
+	border: 1px solid var(--border-color);
+	color: #ffffff;
+}
+
+.btn-success:hover {
+	background: var(--bg-green-hover);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-green);
+	color: #ffffff;
+}
+
+.btn-success:active,
+.btn-success.active {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-green);
+}
+
+/* Кнопка Info (Нейтральная) */
+.btn-info {
+	background: var(--bg-blue);
+	border: 1px solid var(--border-color);
+	color: #ffffff;
+}
+
+.btn-info:hover {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-blue);
+	color: #ffffff;
+}
+
+.btn-info:active,
+.btn-info.active {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-blue);
+}
+
+/* Кнопка Warning (Нейтральная) */
+.btn-warning {
+	background: var(--bg-yellow);
+	border: 1px solid var(--border-color);
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.btn-warning:hover {
+	background: var(--bg-yellow-hover);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-yellow);
+	color: #ffffff;
+}
+
+.btn-warning:active,
+.btn-warning.active {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow-yellow);
+}
+
+/* Кнопка Danger (Красная - оставляем для важных действий) */
+.btn-danger {
+	background: var(--bg-red);
+	border: 1px solid #dc3545;
+	color: #ffffff;
+}
+
+.btn-danger:hover {
+	background: var(--bg-red-hover);
+	border-color: #bd2130;
+	box-shadow: var(--box-shadow-red);
+	color: #ffffff;
+}
+
+.btn-danger:active,
+.btn-danger.active {
+	background: #bd2130;
+	border-color: #b21f2d;
+	box-shadow: var(--box-shadow-red);
+}
+
+/* Кнопка Secondary (Серая) */
+.btn-secondary {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	box-shadow: var(--box-shadow);
+}
+
+.btn-secondary:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	box-shadow: var(--hover-shadow);
+	color: var(--text-primary);
+}
+
+.btn-secondary:active,
+.btn-secondary.active {
+	background: var(--bg-primary);
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+/* Кнопка Light */
+.btn-light {
+	background: #ffffff;
+	border: 1px solid var(--border-color);
+	color: #333;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn-light:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	color: #333;
+}
+
+/* Кнопка Dark */
+.btn-dark {
+	background: #2c2c2c;
+	border: 1px solid #1a1a1a;
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.btn-dark:hover {
+	background: #1a1a1a;
+	border-color: #0d0d0d;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+	color: #ffffff;
+}
+
+/* ==========================================
+   OUTLINE КНОПКИ
+   ========================================== */
+
+.btn-outline-primary {
+	color: var(--text-primary);
+	border-color: var(--border-color);
+	background: transparent;
+}
+
+.btn-outline-primary:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.btn-outline-success {
+	color: var(--text-primary);
+	border-color: var(--border-color);
+	background: transparent;
+}
+
+.btn-outline-success:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.btn-outline-info {
+	color: var(--text-primary);
+	border-color: var(--border-color);
+	background: transparent;
+}
+
+.btn-outline-info:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.btn-outline-warning {
+	color: var(--text-primary);
+	border-color: var(--border-color);
+	background: transparent;
+}
+
+.btn-outline-warning:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.btn-outline-danger {
+	color: #dc3545;
+	border-color: #dc3545;
+	background: transparent;
+}
+
+.btn-outline-danger:hover {
+	background: #dc3545;
+	border-color: #dc3545;
+	color: #ffffff;
+}
+
+/* ==========================================
+   БЕЙДЖИ (BADGES)
+   ========================================== */
+
+.badge {
+	padding: 0.35em 0.65em;
+	font-size: 0.85em;
+	font-weight: 600;
+	border-radius: 4px;
+	display: inline-block;
+	text-align: center;
+	white-space: nowrap;
+	vertical-align: baseline;
+	transition: all 0.3s ease;
+}
+
+/* Badge Primary (Нейтральный) */
+.badge-primary,
+.bg-primary.badge {
+	background: var(--bg-tertiary) !important;
+	color: var(--text-primary) !important;
+	box-shadow: var(--box-shadow);
+}
+
+/* Badge Success (Нейтральный) */
+.badge-success,
+.bg-success.badge {
+	background: var(--bg-green) !important;
+	color: #ffffff !important;
+	box-shadow: var(--box-shadow);
+}
+
+/* Badge Info (Нейтральный) */
+.badge-info,
+.bg-info.badge {
+	background: var(--bg-tertiary) !important;
+	color: var(--text-primary) !important;
+	box-shadow: var(--box-shadow);
+}
+
+/* Badge Warning (Нейтральный) */
+.badge-warning,
+.bg-warning.badge {
+	background: var(--bg-yellow) !important;
+	color: #ffffff !important;
+	font-weight: 700;
+	box-shadow: var(--box-shadow);
+}
+
+/* Badge Danger (Красный) */
+.badge-danger,
+.bg-danger.badge {
+	background: var(--bg-red) !important;
+	color: #ffffff !important;
+	box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+/* Badge Secondary (Серый) */
+.badge-secondary,
+.bg-secondary.badge {
+	background: var(--bg-secondary) !important;
+	color: var(--text-primary) !important;
+	box-shadow: var(--box-shadow);
+}
+
+/* Badge Light */
+.badge-light,
+.bg-light.badge {
+	background: #f8f9fa !important;
+	color: #333 !important;
+	border: 1px solid var(--border-color);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Badge Dark */
+.badge-dark,
+.bg-dark.badge {
+	background: #2c2c2c !important;
+	color: #ffffff !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Pill badges (округлые) */
+.badge.rounded-pill {
+	border-radius: 50rem;
+}
+
+/* Hover эффекты для бейджей */
+a.badge:hover,
+button.badge:hover {
+	opacity: 0.9;
+	transform: translateY(-1px);
+	box-shadow: var(--hover-shadow);
+}
+
+/* Вспомогательные классы Bootstrap для бейджей */
+.bg-primary {
+	background-color: var(--bg-tertiary) !important;
+}
+
+.bg-success {
+	background-color: var(--bg-tertiary) !important;
+}
+
+.bg-info {
+	background-color: var(--bg-tertiary) !important;
+}
+
+.bg-warning {
+	background-color: var(--bg-tertiary) !important;
+}
+
+.bg-danger {
+	background-color: #dc3545 !important;
+}
+
+.bg-secondary {
+	background-color: var(--bg-secondary) !important;
+}
+
+.bg-light {
+	background-color: #f8f9fa !important;
+}
+
+.bg-dark {
+	background-color: #1a1a1a !important;
+}
+
+/* Text colors для бейджей */
+.text-primary {
+	color: var(--text-primary) !important;
+}
+
+.text-success {
+	color: var(--text-primary) !important;
+}
+
+.text-info {
+	color: var(--text-primary) !important;
+}
+
+.text-warning {
+	color: var(--text-primary) !important;
+}
+
+.text-danger {
+	color: #dc3545 !important;
+}
+
+/* Border colors */
+.border-primary {
+	border-color: var(--border-color) !important;
+}
+
+.border-success {
+	border-color: var(--border-color) !important;
+}
+
+.border-info {
+	border-color: var(--border-color) !important;
+}
+
+.border-warning {
+	border-color: var(--border-color) !important;
+}
+
+.border-danger {
+	border-color: #dc3545 !important;
+}
+
+/* ==========================================
+   СТИЛИ ДЛЯ ГРУПП КНОПОК
+   ========================================== */
+
+.btn-group {
+	gap: 5px;
+}
+
+.btn-group .btn {
+	white-space: nowrap;
+}
+
+.btn-group[role='group'] {
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.btn-close {
+	filter: brightness(0) invert(1);
+	opacity: 0.8;
+}
+
+.btn-close:hover {
+	opacity: 1;
+}
+
+.btn-group[role='group'] {
+	justify-content: center;
+}
+
+/* Старые стили expand-btn удалены - теперь используется универсальный text_expander */
+
+/* ==========================================
+   СПЕЦИАЛЬНАЯ КНОПКА ПРИМЕНЕНИЯ ФИЛЬТРОВ
+   ========================================== */
+
+.btn-apply-filters {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+	transform-origin: center;
+	will-change: transform, box-shadow;
+	min-width: fit-content;
+	flex-shrink: 0;
+	padding: 8px 16px;
+	margin-left: 0;
+	background: var(--bg-green) !important;
+}
+
+.btn-apply-filters.highlight {
+	box-shadow: var(--hover-shadow);
+	animation: modernPulse 2s ease-in-out infinite;
+	background: var(--bg-green) !important;
+	border-color: var(--border-color) !important;
+	color: var(--text-primary) !important;
+	z-index: 1;
+	padding: 8px 16px;
+	width: auto;
+	min-width: fit-content;
+	font-weight: normal;
+}
+
+.btn-apply-filters.highlight::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.15),
+		transparent
+	);
+	animation: shimmer 2s infinite;
+	pointer-events: none;
+}
+
+@keyframes modernPulse {
+	0%,
+	100% {
+		box-shadow: var(--box-shadow);
+	}
+	50% {
+		box-shadow: var(--hover-shadow);
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		left: -100%;
+	}
+	100% {
+		left: 100%;
+	}
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.5;
+		transform: scale(1.2);
+	}
+}
+
+/* Предотвращаем смещение кнопок в контейнере */
+.d-flex.gap-2 {
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.d-flex.gap-2 .btn {
+	flex-shrink: 0;
+	position: relative;
+}
+
+/* Стили для отключенного состояния переключателя */
+.btn-group .btn.disabled,
+.btn-group label.disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.btn-group .btn.disabled:hover,
+.btn-group label.disabled:hover {
+	background-color: inherit !important;
+	border-color: inherit !important;
+	color: inherit !important;
+}
+
+/* ==========================================
+   МОБИЛЬНЫЕ СТИЛИ ДЛЯ КНОПОК
+   ========================================== */
+
+@media (max-width: 768px) {
+	/* Touch-friendly размер кнопок */
+	.btn {
+		padding: 0.75rem 1rem;
+		font-size: 1rem;
+		border-radius: 8px;
+		-webkit-tap-highlight-color: transparent;
+		user-select: none;
+	}
+
+	/* Меньшие кнопки */
+	.btn-sm {
+		min-height: 38px;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.9rem;
+	}
+
+	/* Большие кнопки */
+	.btn-lg {
+		min-height: 52px;
+		padding: 1rem 1.5rem;
+		font-size: 1.1rem;
+	}
+
+	/* Группы кнопок на мобильных */
+	.btn-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.btn-group .btn {
+		flex: 1;
+		min-width: 120px;
+	}
+
+	/* Стопка кнопок на очень маленьких экранах */
+	@media (max-width: 380px) {
+		.btn-group {
+			flex-direction: column;
+		}
+
+		.btn-group .btn {
+			width: 100%;
+		}
+	}
+
+	/* Бейджи на мобильных */
+	.badge {
+		padding: 0.4rem 0.75rem;
+		font-size: 0.85rem;
+		border-radius: 6px;
+	}
+
+	/* Закрытие модальных окон */
+	.btn-close {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0.75rem;
+	}
+
+	/* Кнопка применения фильтров на мобильных */
+	.btn-apply-filters {
+		margin-left: 0;
+		width: 100%;
+		min-height: 44px;
+	}
+
+	/* Улучшенная обратная связь при нажатии */
+	.btn:active {
+		transform: scale(0.98);
+		transition: transform 0.1s ease;
+	}
+
+	/* Убираем hover эффекты на touch устройствах */
+	@media (hover: none) {
+		.btn:hover {
+			transform: none;
+		}
+
+		.btn:active {
+			transform: scale(0.98);
+			opacity: 0.9;
+		}
+	}
+}

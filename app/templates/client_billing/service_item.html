@@ -1,0 +1,59 @@
+{% macro service_item(service_id, service_name, service_icon, service_color,
+settings) %}
+<!-- {{ service_name }} -->
+<div class="service-item" data-service="{{ service_id }}">
+	<div class="service-header" onclick="toggleService('{{ service_id }}')">
+		<div class="service-info">
+			<h6 class="fw-bold text-{{ service_color }} mb-0">
+				<i class="{{ service_icon }} me-2"></i>{{ service_name }}
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="{{ service_id }}-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="{{ service_id }}-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="{{ service_id }}-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="{{ service_id
+			}}_autonomous" name="{{ service_id }}_autonomous" {% if settings and
+			settings[service_id ~ '_autonomous'] %}checked{% endif %} />
+			<label class="form-check-label" for="{{ service_id }}_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input {{ service_id }}-checkbox"
+				type="checkbox" id="{{ service_id }}_positive" name="{{ service_id
+				}}_positive" {% if settings and settings[service_id ~
+				'_approve_positive'] %}checked{% endif %} />
+				<label class="form-check-label" for="{{ service_id }}_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input {{ service_id }}-checkbox"
+				type="checkbox" id="{{ service_id }}_neutral" name="{{ service_id
+				}}_neutral" {% if settings and settings[service_id ~ '_approve_neutral']
+				%}checked{% endif %} />
+				<label class="form-check-label" for="{{ service_id }}_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input {{ service_id }}-checkbox"
+				type="checkbox" id="{{ service_id }}_negative" name="{{ service_id
+				}}_negative" {% if settings and settings[service_id ~
+				'_approve_negative'] %}checked{% endif %} />
+				<label class="form-check-label" for="{{ service_id }}_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+{% endmacro %}

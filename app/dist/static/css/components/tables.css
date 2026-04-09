@@ -1,0 +1,575 @@
+/* Стили для таблиц */
+.table {
+	color: var(--text-primary, #ffffff);
+	transition: color 0.3s ease;
+}
+
+.table th {
+	background-color: var(--bg-tertiary, #3f3f3f);
+	color: var(--text-primary, #ffffff);
+	border-color: var(--border-color, #555555);
+}
+
+.table td {
+	border-color: var(--border-color, #555555);
+	color: var(--text-primary, #ffffff);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+	background-color: var(--bg-tertiary, #3f3f3f);
+}
+
+/* Стили для таблиц - объединенные */
+table {
+	background-color: var(--bg-tertiary, #3f3f3f) !important;
+	color: var(--text-primary, #ffffff) !important;
+}
+
+table th,
+table td {
+	/* Убрано inherit для Safari - фон задается через tbody tr */
+	/* background-color: inherit !important; */
+	color: var(--text-primary, #ffffff) !important;
+	border-color: var(--border-color, #555555) !important;
+}
+
+table thead th {
+	background-color: var(--bg-tertiary, #3f3f3f) !important;
+	color: var(--text-primary, #ffffff) !important;
+	border-color: var(--border-color, #555555) !important;
+}
+
+/* Явные стили для ячеек tbody - критично для Safari */
+table tbody td {
+	/* Цвет текста согласно теме (адаптируется для светлой/темной) */
+	color: var(--text-primary, #ffffff) !important;
+	background-color: transparent !important; /* Прозрачный, чтобы использовать фон от tr */
+
+	/* КРИТИЧНО ДЛЯ SAFARI: гарантируем видимость */
+	opacity: 1 !important;
+	visibility: visible !important;
+	display: table-cell !important;
+}
+
+/* Чередующиеся цвета строк таблицы */
+table tbody tr:nth-child(odd) {
+	background-color: var(--bg-secondary, #333333) !important;
+	color: var(--text-primary, #ffffff) !important;
+	transition: background-color 0.2s ease;
+
+	/* КРИТИЧНО ДЛЯ SAFARI: гарантируем видимость строк */
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+table tbody tr:nth-child(even) {
+	background-color: var(--bg-tertiary, #3f3f3f) !important;
+	color: var(--text-primary, #ffffff) !important;
+	transition: background-color 0.2s ease;
+
+	/* КРИТИЧНО ДЛЯ SAFARI: гарантируем видимость строк */
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+table tbody tr:hover {
+	background-color: var(--bg-primary, #2a2a2a) !important;
+	transition: background-color 0.2s ease;
+}
+
+/* Принудительные стили для текста в таблице */
+table *:not(tr):not(td):not(th) {
+	color: var(--text-primary, #ffffff) !important;
+}
+
+/* КРИТИЧНО ДЛЯ SAFARI: гарантируем видимость всех элементов внутри ячеек */
+table tbody td *,
+table tbody td div,
+table tbody td span,
+table tbody td strong,
+table tbody td .badge {
+	opacity: 1 !important;
+	visibility: visible !important;
+	/* Цвет текста согласно теме (адаптируется для светлой/темной) */
+	color: var(--text-primary, #ffffff) !important;
+}
+
+/* Специальные правила для Safari/WebKit */
+@supports (-webkit-overflow-scrolling: touch) or
+	(-webkit-overflow-scrolling: auto) {
+	.table-responsive {
+		/* Переопределяем для Safari */
+		-webkit-overflow-scrolling: auto !important;
+		will-change: auto;
+		/* Принудительная видимость контейнера */
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+
+	table tbody td,
+	table tbody tr {
+		/* Принудительная видимость в Safari */
+		-webkit-transform: translateZ(0);
+		transform: translateZ(0);
+		/* Гарантируем видимость */
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+
+	/* Гарантируем, что текст в ячейках всегда виден - принудительно белый */
+	table tbody td *,
+	table tbody td div,
+	table tbody td span {
+		opacity: 1 !important;
+		visibility: visible !important;
+		color: var(--text-primary, #ffffff) !important;
+	}
+
+	/* Цвет для ячеек согласно теме */
+	table tbody td {
+		color: var(--text-primary, #ffffff) !important;
+	}
+}
+
+/* Стили для контейнера таблицы */
+.table-responsive,
+.table-container {
+	background-color: var(--bg-tertiary, #3f3f3f) !important;
+	box-shadow: var(--box-shadow, 0 4px 6px rgba(255, 255, 255, 0.2));
+
+	/* Дополнительные исправления для Safari */
+	position: relative;
+	width: 100%;
+	min-height: 200px;
+}
+
+.table-responsive table,
+.table-container table {
+	background-color: var(--bg-tertiary, #3f3f3f) !important;
+	color: var(--text-primary, #ffffff) !important;
+
+	/* Гарантируем видимость таблицы в Safari */
+	display: table !important;
+	width: 100% !important;
+}
+
+.post-text-container {
+	position: relative;
+}
+
+.post-text {
+	white-space: pre-wrap;
+	max-height: 200px;
+	padding: 10px;
+	border-radius: 5px;
+	margin: 5px 0;
+	word-break: break-word;
+}
+
+/* Стили для адаптивной таблицы с внутренним скроллом */
+.table-responsive {
+	overflow-x: auto; /* Горизонтальный скролл при необходимости */
+	overflow-y: auto; /* Вертикальный скролл для прокрутки строк */
+	display: block; /* Важно для правильной работы скролла */
+
+	/* ИСПРАВЛЕНИЕ ДЛЯ SAFARI: отменяем устаревшее свойство из Bootstrap */
+	-webkit-overflow-scrolling: auto !important; /* Заменяем deprecated 'touch' на 'auto' */
+}
+
+/* Стили для скроллбара таблицы (горизонтальный и вертикальный) */
+.table-responsive::-webkit-scrollbar {
+	width: 8px; /* Ширина вертикального скроллбара */
+	height: 8px; /* Высота горизонтального скроллбара */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+	background: var(--bg-tertiary, #3f3f3f);
+	border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+	background: var(--bg-tertiary, #3f3f3f);
+	border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+	background: var(--bg-secondary, #333333);
+}
+
+.table {
+	table-layout: auto; /* Используем auto для корректного распределения ширины столбцов 5-7 */
+	width: 100%;
+	background-color: var(--bg-secondary, #333333);
+}
+
+/* Фиксированная высота для всех строк таблицы */
+.table tbody tr {
+	height: 160px;
+}
+
+.table tbody td {
+	vertical-align: middle;
+	padding: 8px;
+	height: 160px;
+	word-break: break-word;
+	position: relative;
+}
+
+.table tbody td > * {
+	max-height: 140px;
+	overflow: hidden;
+	word-break: break-word;
+}
+
+/* Старые стили expandable-content удалены - теперь используется универсальный text_expander */
+
+.table th,
+.table td {
+	word-wrap: break-word;
+	word-break: break-word;
+	vertical-align: middle;
+	padding: 4px;
+	text-align: center;
+	font-size: 14px;
+	white-space: normal;
+	overflow: visible;
+}
+
+.table thead {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	box-shadow: 0 5px 4px var(--shadow-black-light);
+}
+
+/* КРИТИЧНО ДЛЯ SAFARI: отключаем sticky для thead - это скрывает tbody */
+@supports (-webkit-overflow-scrolling: touch) or
+	(-webkit-overflow-scrolling: auto) {
+	.table thead {
+		position: relative !important;
+		z-index: auto !important;
+	}
+}
+
+.table thead::before {
+	content: '';
+	position: absolute;
+	top: -1px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--bg-tertiary, #3f3f3f);
+	z-index: -1;
+}
+/* Заголовки таблицы */
+.table th {
+	font-weight: 600;
+	background-color: var(--bg-tertiary, #3f3f3f);
+	border: 2px solid var(--border-color, #555555);
+	text-align: center;
+	font-size: 14px;
+	white-space: normal;
+	overflow: visible;
+	/* position: relative; */
+}
+
+/* Фиксированные ширины столбцов */
+/* Комментарии/отзывы: 9 колонок. Жалобы: 10 колонок (добавлен «Ответ модератора»). */
+/* Столбцы 1-4: по 120px */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+	width: 120px;
+} /* Дата публикации */
+.table th:nth-child(2),
+.table td:nth-child(2) {
+	width: 120px;
+} /* Дата обработки / Дата жалобы */
+.table th:nth-child(3),
+.table td:nth-child(3) {
+	width: 120px;
+} /* Платформа */
+.table th:nth-child(4),
+.table td:nth-child(4) {
+	width: 120px;
+} /* Имя пользователя */
+/* Столбцы 5-7: растягиваются на оставшуюся ширину */
+.table th:nth-child(5),
+.table td:nth-child(5) {
+	width: auto;
+	min-width: 120px;
+} /* Текст поста / Адрес точки */
+.table th:nth-child(6),
+.table td:nth-child(6) {
+	width: auto;
+	min-width: 120px;
+} /* Комментарий / Отзыв */
+.table th:nth-child(7),
+.table td:nth-child(7) {
+	width: auto;
+	min-width: 120px;
+} /* Ответ бота / Текст жалобы */
+.table th:nth-child(8),
+.table td:nth-child(8) {
+	width: 120px;
+} /* Ответ модератора (жалобы) или Тональность (9 кол.) */
+.table th:nth-child(9),
+.table td:nth-child(9) {
+	width: 120px;
+} /* Тональность (жалобы) или Статус (9 кол.) */
+.table th:nth-child(10),
+.table td:nth-child(10) {
+	width: 120px;
+} /* Статус (только при 10 колонках — жалобы) */
+
+/* Улучшенное отображение ячеек с текстом */
+.table td:nth-child(5),
+.table td:nth-child(6),
+.table td:nth-child(7) {
+	line-height: 1.4;
+	font-size: 14px;
+	text-align: center;
+	white-space: normal;
+	overflow: visible;
+}
+
+/* Стили для столбца с датой */
+.table td:nth-child(1),
+.table td:nth-child(2) {
+	font-size: 14px;
+	padding: 8px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.table td:nth-child(1) div:first-child,
+.table td:nth-child(2) div:first-child {
+	font-weight: 500;
+	margin-bottom: 2px;
+	color: var(--text-primary);
+	font-size: 14px;
+}
+
+.table td:nth-child(1) div:last-child,
+.table td:nth-child(2) div:last-child {
+	font-size: 14px;
+	color: var(--text-secondary);
+}
+
+/* Стили для столбца платформы */
+.table td:nth-child(3) {
+	text-align: center;
+	font-size: 14px;
+}
+
+/* Стили для столбца тональности (9 кол.: кол. 8) и колонки «Ответ модератора» (10 кол.: кол. 8) */
+.table th:nth-child(8),
+.table td:nth-child(8) {
+	text-align: center;
+	font-size: 14px !important;
+	padding: 8px;
+}
+
+/* Стили для столбца имени пользователя */
+.table th:nth-child(4),
+.table td:nth-child(4) {
+	text-align: center;
+	font-size: 14px;
+	padding: 8px;
+	white-space: normal;
+	overflow: visible;
+}
+
+/* Специальные стили для бейджей тональности */
+.table td:nth-child(6) .badge {
+	font-size: 12px;
+	padding: 3px 6px;
+}
+
+/* Стили для столбца статуса (9 кол.: кол. 9; 10 кол. — жалобы: кол. 10) */
+.table th:nth-child(9),
+.table td:nth-child(9),
+.table th:nth-child(10),
+.table td:nth-child(10) {
+	text-align: center;
+	font-size: 12px;
+	padding: 6px;
+}
+
+/* Компактные бейджи для статусов */
+.table .badge {
+	font-size: 12px;
+	padding: 3px 6px;
+	white-space: normal;
+	text-align: center;
+}
+
+/* Стили для текста в ячейках таблицы - исправлено */
+.table td {
+	/* Убираем display: inline-block, который ломает таблицу */
+	vertical-align: middle;
+	word-wrap: break-word;
+	text-align: center;
+	white-space: normal;
+	overflow: visible;
+}
+
+/* ===== ДЕСКТОПНАЯ ТАБЛИЦА ALL_COMMENTS - EXPAND/COLLAPSE ===== */
+
+/* Минимальная высота для контейнера таблицы - сохраняет высоту даже с одной строкой */
+.table-responsive.desktop-only {
+	min-height: 750px !important;
+}
+
+/* Фиксированная высота строк таблицы */
+.table-responsive.desktop-only .table tbody tr {
+	height: 200px !important;
+	transition: height 0.4s ease;
+}
+
+/* Минимальная высота для tbody - сохраняет высоту таблицы даже с одной строкой */
+.table-responsive.desktop-only .table tbody {
+	min-height: 750px !important;
+}
+
+/* Ячейки таблицы с вертикальным выравниванием */
+.table-responsive.desktop-only .table tbody td {
+	vertical-align: middle !important;
+	padding: 0.75rem !important;
+	max-height: 200px;
+	overflow: hidden;
+	position: relative;
+}
+
+/* Контейнер для текста с expand/collapse */
+.desktop-text-content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	transition: max-height 0.4s ease;
+}
+
+.desktop-text-content .text-content-inner {
+	transition: max-height 0.4s ease;
+	overflow: hidden;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	position: relative;
+}
+
+/* Свернутое состояние */
+.desktop-text-content.collapsed {
+	max-height: 150px;
+}
+
+.desktop-text-content.collapsed .text-content-inner {
+	max-height: 150px;
+	overflow: hidden;
+}
+
+/* Градиентная маска для свернутого текста */
+.desktop-text-content.collapsed .text-content-inner::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 40px;
+	background: linear-gradient(
+		to bottom,
+		transparent,
+		var(--bg-secondary, #333333)
+	);
+	pointer-events: none;
+}
+
+/* Развернутое состояние - большая высота для длинных текстов */
+.desktop-text-content:not(.collapsed) {
+	max-height: 5000px;
+}
+
+.desktop-text-content:not(.collapsed) .text-content-inner {
+	max-height: 5000px;
+	overflow: visible;
+}
+
+/* Убираем ограничения для элементов внутри развёрнутого контента */
+.desktop-text-content:not(.collapsed) * {
+	max-height: none !important;
+	overflow: visible !important;
+}
+
+/* Строка с развернутым контентом - высота подстраивается */
+.table-responsive.desktop-only .table tbody tr.expanded {
+	height: auto !important;
+	max-height: none !important;
+}
+
+/* Ячейка с развернутым контентом */
+.table-responsive.desktop-only .table tbody tr.expanded td {
+	max-height: none !important;
+	overflow: visible !important;
+}
+
+/* Кнопка expand/collapse */
+.desktop-text-content .expand-control {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem;
+	cursor: pointer;
+	background: transparent;
+	border: none;
+	width: 100%;
+	margin-top: 0.5rem;
+	transition: opacity 0.3s ease;
+	flex-shrink: 0;
+}
+
+/* Иконка стрелочки */
+.desktop-text-content .expand-icon {
+	width: 18px;
+	height: 18px;
+	color: var(--text-secondary);
+	transition:
+		transform 0.3s ease,
+		color 0.3s ease;
+	animation: bounce-vertical 1.5s ease-in-out infinite;
+}
+
+/* Поворот иконки при развороте */
+.desktop-text-content:not(.collapsed) .expand-icon {
+	transform: rotate(180deg);
+	animation: none;
+}
+
+/* Hover эффекты */
+.desktop-text-content .expand-control:hover .expand-icon {
+	color: var(--bg-red);
+	transform: scale(1.1);
+}
+
+.desktop-text-content:not(.collapsed) .expand-control:hover .expand-icon {
+	color: var(--bg-red);
+	transform: rotate(180deg) scale(1.1);
+}
+
+/* Отключение hover эффектов на мобильных устройствах */
+body.mobile-device .desktop-text-content .expand-control:hover .expand-icon,
+body.mobile-device
+	.desktop-text-content:not(.collapsed)
+	.expand-control:hover
+	.expand-icon {
+	color: inherit !important;
+	transform: inherit !important;
+}
+
+/* Анимация bounce для иконки */
+@keyframes bounce-vertical {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-3px);
+	}
+}

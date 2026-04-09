@@ -1,0 +1,23 @@
+/* QR public form (клиентская форма по токену) */
+
+body {
+	padding: 1rem;
+	max-width: 400px;
+	margin: 0 auto;
+}
+
+.star {
+	cursor: pointer;
+	font-size: 2rem;
+	color: #ddd;
+}
+
+.star.active,
+.star:hover {
+	color: #ffc107;
+}
+
+#review-text-group {
+	display: none;
+}
+

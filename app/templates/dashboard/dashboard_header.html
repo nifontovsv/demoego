@@ -1,0 +1,121 @@
+<!-- Компонент шапки dashboard -->
+
+{% macro dashboard_header(current_user, balance=0) %}
+<div class="dashboard-header">
+	<div class="container-fluid">
+		<div class="d-flex justify-content-between align-items-center">
+			<!-- Кнопка Hamburger (только на мобильных) -->
+			<button class="hamburger-btn" id="hamburgerBtn">
+				<i class="bi bi-list"></i>
+			</button>
+
+			<!-- Хлебные крошки -->
+			<div class="breadcrumbs">
+				<nav aria-label="breadcrumb">
+					<ol class="breadcrumb mb-0">
+						<li class="breadcrumb-item active" id="current-page">
+							<i class="bi bi-house-fill me-1"></i>
+							<span>Главная</span>
+						</li>
+					</ol>
+				</nav>
+			</div>
+
+			<div class="dashboard-controls">
+				<!-- Иконка кошелька: по клику — переход на вкладку «Баланс»; при наведении — тултип с тарифами -->
+				<div class="header-balance-wrapper" id="headerBalanceWrapper" aria-label="Перейти в раздел «Баланс»" role="button" tabindex="0">
+					<div class="header-balance">
+						<i class="bi bi-wallet2 header-balance-icon"></i>
+						<span class="header-balance-value">{{ "%g"|format((balance|default(0))|float) }}</span>
+						<span class="header-balance-currency">₽</span>
+					</div>
+					<div class="header-balance-tooltip" role="tooltip">
+						<div class="header-balance-tooltip__title">Текущий тариф</div>
+						<table class="header-balance-tooltip__table">
+							<tr><td>Обработка спама</td><td>{{ (config.BILLING_COST_SPAM | int) if (config.BILLING_COST_SPAM == config.BILLING_COST_SPAM | int) else config.BILLING_COST_SPAM }} ₽</td></tr>
+							<tr><td>Обработка комментария</td><td>{{ (config.BILLING_COST_COMMENT | int) if (config.BILLING_COST_COMMENT == config.BILLING_COST_COMMENT | int) else config.BILLING_COST_COMMENT }} ₽</td></tr>
+							<tr><td>Обработка 1 отзыва</td><td>{{ (config.BILLING_COST_REVIEW | int) if (config.BILLING_COST_REVIEW == config.BILLING_COST_REVIEW | int) else config.BILLING_COST_REVIEW }} ₽</td></tr>
+							<tr><td>Формирование жалобы</td><td>{{ (config.BILLING_COST_COMPLAINT | int) if (config.BILLING_COST_COMPLAINT == config.BILLING_COST_COMPLAINT | int) else config.BILLING_COST_COMPLAINT }} ₽</td></tr>
+							<tr><td>Удаление отзыва по жалобе</td><td>{{ (config.BILLING_COST_DELETED_COMPLAINT | int) if (config.BILLING_COST_DELETED_COMPLAINT == config.BILLING_COST_DELETED_COMPLAINT | int) else config.BILLING_COST_DELETED_COMPLAINT }} ₽</td></tr>
+							<tr><td>Порог отрицательного баланса</td><td>{{ "%g" % config.BILLING_MIN_BALANCE }} ₽</td></tr>
+						</table>
+					</div>
+				</div>
+				<!-- Переключатель темы -->
+				<div class="theme-toggle">
+					<button
+						id="theme-toggle"
+						class="theme-toggle-btn"
+						type="button"
+						aria-label="Переключить тему"
+						title="Переключить тему"
+					>
+						<i class="bi bi-sun-fill theme-icon-sun"></i>
+						<i class="bi bi-moon-fill theme-icon-moon"></i>
+					</button>
+				</div>
+
+				<div
+					class="dashboard-user"
+					data-bs-toggle="modal"
+					data-bs-target="#userProfileModal"
+				>
+					<div class="user-info">
+						<span class="user-name">{{ current_user.id }}</span>
+					</div>
+					<div class="user-avatar">
+						<img
+							src="{{ url_for('static', filename='images/default-avatar.svg') }}"
+							alt="Avatar"
+							class="avatar-img"
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Модальное окно «Текущий тариф» (для мобильных по клику на баланс). Уникальный класс tariff-modal чтобы стили не перекрывались. -->
+<div class="modal fade tariff-modal" id="tariffModal" tabindex="-1" aria-labelledby="tariffModalTitle" aria-hidden="true" data-bs-backdrop="true" data-bs-keyboard="true">
+	<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable tariff-modal__dialog">
+		<div class="modal-content tariff-modal__content">
+			<div class="modal-header tariff-modal__header">
+				<h5 class="modal-title tariff-modal__title" id="tariffModalTitle">
+					<i class="bi bi-wallet2 me-2"></i>
+					Текущий тариф
+				</h5>
+				<button type="button" class="btn-close tariff-modal__close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body tariff-modal__body">
+				<table class="table table-sm table-borderless tariff-modal__table">
+					<tbody>
+						<tr><td>Обработка спама</td><td class="text-end">{{ (config.BILLING_COST_SPAM | int) if (config.BILLING_COST_SPAM == config.BILLING_COST_SPAM | int) else config.BILLING_COST_SPAM }} ₽</td></tr>
+						<tr><td>Обработка комментария</td><td class="text-end">{{ (config.BILLING_COST_COMMENT | int) if (config.BILLING_COST_COMMENT == config.BILLING_COST_COMMENT | int) else config.BILLING_COST_COMMENT }} ₽</td></tr>
+						<tr><td>Обработка 1 отзыва</td><td class="text-end">{{ (config.BILLING_COST_REVIEW | int) if (config.BILLING_COST_REVIEW == config.BILLING_COST_REVIEW | int) else config.BILLING_COST_REVIEW }} ₽</td></tr>
+						<tr><td>Формирование жалобы</td><td class="text-end">{{ (config.BILLING_COST_COMPLAINT | int) if (config.BILLING_COST_COMPLAINT == config.BILLING_COST_COMPLAINT | int) else config.BILLING_COST_COMPLAINT }} ₽</td></tr>
+						<tr><td>Удаление отзыва по жалобе</td><td class="text-end">{{ (config.BILLING_COST_DELETED_COMPLAINT | int) if (config.BILLING_COST_DELETED_COMPLAINT == config.BILLING_COST_DELETED_COMPLAINT | int) else config.BILLING_COST_DELETED_COMPLAINT }} ₽</td></tr>
+						<tr><td>Порог отрицательного баланса</td><td class="text-end">{{ "%g" % config.BILLING_MIN_BALANCE }} ₽</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+(function() {
+	function initTariffModal() {
+		var modalEl = document.getElementById('tariffModal');
+		if (modalEl && modalEl.parentNode !== document.body) {
+			document.body.appendChild(modalEl);
+		}
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initTariffModal);
+	} else {
+		initTariffModal();
+	}
+})();
+</script>
+{% endmacro %}

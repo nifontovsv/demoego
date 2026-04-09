@@ -1,0 +1,452 @@
+/* ================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ LOGS
+   Mobile-first подход для устройств 320px - 768px
+   ================================================ */
+
+/* ===== БАЗОВЫЕ НАСТРОЙКИ ДЛЯ МОБИЛЬНЫХ ===== */
+@media (max-width: 768px) {
+	/* Предотвращение горизонтального скролла */
+	body {
+		overflow-x: hidden;
+		max-width: 100vw;
+	}
+
+	/* Контейнер логов */
+	.logs-page-container {
+		display: flex;
+		flex-direction: column;
+		padding: 0.5rem !important;
+		margin: 0 !important;
+		max-width: 100% !important;
+	}
+
+	/* Заголовок и кнопка обновления */
+	.logs-page-container > .d-flex {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 0.75rem;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.logs-page-container h4 {
+		font-size: 1.25rem;
+		margin: 0;
+		color: var(--text-primary);
+	}
+
+	/* Кнопка обновления */
+	#refreshLogsBtn {
+		min-height: 44px;
+		padding: 0.5rem 1rem;
+		font-size: 0.9rem;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		white-space: nowrap;
+	}
+
+	/* Убираем синий фон при клике и фокусе */
+	#refreshLogsBtn:active,
+	#refreshLogsBtn:focus,
+	#refreshLogsBtn:focus-visible,
+	#refreshLogsBtn.btn-primary:active,
+	#refreshLogsBtn.btn-primary:focus,
+	#refreshLogsBtn.btn-primary:focus-visible {
+		background-color: transparent !important;
+		border-color: var(--border-color) !important;
+		box-shadow: none !important;
+		color: var(--text-primary) !important;
+	}
+
+	/* Состояние hover */
+	#refreshLogsBtn:hover,
+	#refreshLogsBtn.btn-primary:hover {
+		opacity: 0.8;
+		background-color: var(--bg-secondary) !important;
+		border-color: var(--border-color) !important;
+	}
+
+	#refreshLogsBtn i {
+		font-size: 1.1rem;
+	}
+
+	/* Карточка логов */
+	.logs-card {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		margin-bottom: 0.5rem;
+		border-radius: 12px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+	}
+
+	body[data-theme='dark'] .logs-card,
+	[data-theme='dark'] .logs-card {
+		background: var(--bg-secondary);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	}
+
+	.logs-card .card-body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		padding: 0.75rem;
+	}
+
+	/* Контейнер с содержимым логов */
+	.log-container {
+		background: var(--bg-tertiary);
+		border-radius: 8px;
+		padding: 0.75rem;
+		overflow: auto;
+		flex: 1;
+		min-height: 0;
+		-webkit-overflow-scrolling: touch;
+		position: relative;
+	}
+
+	/* Иконка копирования на мобильных */
+	.copy-logs-icon {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		width: 36px;
+		height: 36px;
+		min-height: 36px;
+		padding: 0;
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 8px;
+		color: var(--text-primary);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		z-index: 10;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		transition: all 0.3s ease;
+	}
+
+	.copy-logs-icon:active {
+		transform: scale(0.95);
+	}
+
+	.copy-logs-icon i {
+		font-size: 16px;
+	}
+
+	body[data-theme='dark'] .copy-logs-icon,
+	[data-theme='dark'] .copy-logs-icon {
+		background: var(--bg-tertiary);
+	}
+
+	body[data-theme='dark'] .log-container,
+	[data-theme='dark'] .log-container {
+		background: var(--bg-primary);
+	}
+
+	/* Содержимое логов */
+	.log-content {
+		margin: 0;
+		color: var(--text-primary);
+		font-size: 0.75rem;
+		line-height: 1.5;
+		font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+		white-space: pre-wrap;
+		word-wrap: break-word;
+		word-break: break-word;
+	}
+
+	body[data-theme='dark'] .log-content,
+	[data-theme='dark'] .log-content {
+		color: var(--text-primary);
+	}
+
+	/* Подсветка разных типов логов */
+	.log-content:has([ERROR]),
+	.log-content:has([CRITICAL]) {
+		color: #dc3545;
+	}
+
+	.log-content:has([WARNING]) {
+		color: #ffc107;
+	}
+
+	.log-content:has([INFO]) {
+		color: #17a2b8;
+	}
+
+	.log-content:has([DEBUG]) {
+		color: #6c757d;
+	}
+
+	/* ===== ПАГИНАЦИЯ ===== */
+	.pagination-wrapper {
+		flex-shrink: 0;
+		margin-top: 0.5rem !important;
+		padding: 0;
+	}
+
+	/* Мобильная пагинация с вертикальной структурой */
+	.logs-page-container .pagination-controls-combined {
+		gap: 0.5rem;
+		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	/* Первая строка: селектор и пагинация (в колонку на мобильных) */
+	.logs-page-container .pagination-controls-combined > div:first-child {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.logs-page-container .per-page-selector {
+		justify-content: center;
+	}
+
+	.logs-page-container .per-page-selector label {
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--text-primary);
+	}
+
+	.logs-page-container .per-page-selector select {
+		min-height: 44px;
+		padding: 0.75rem;
+		font-size: 1rem;
+		border: 1px solid var(--border-color);
+		border-radius: 4px;
+		background: var(--bg-primary);
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+		text-align: center;
+	}
+
+	.logs-page-container .per-page-selector select:hover {
+		border-color: var(--border-color);
+		background: var(--bg-secondary);
+	}
+
+	.logs-page-container .per-page-selector select:focus {
+		outline: none;
+		border-color: var(--border-color);
+		box-shadow: var(--box-shadow);
+	}
+
+	/* Вторая строка: информация о количестве записей */
+	.logs-page-container .pagination-info {
+		text-align: center;
+		width: 100%;
+		font-size: 0.9375rem;
+		color: var(--text-secondary);
+		margin-top: 0.25rem;
+	}
+
+	/* Скрываем десктопную пагинацию */
+	.pagination {
+		display: none !important;
+	}
+
+	/* Мобильная пагинация */
+	.mobile-pagination-numbers {
+		display: flex !important;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.mobile-pagination-numbers .page-link {
+		min-width: 44px;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px;
+		font-weight: 500;
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		transition: all 0.3s ease;
+		padding: 0.5rem;
+	}
+
+	.mobile-pagination-numbers .page-link:hover {
+		background: var(--bg-tertiary);
+		border-color: var(--bg-green);
+	}
+
+	.mobile-pagination-numbers .page-link.active {
+		background: linear-gradient(
+			135deg,
+			var(--bg-green) 0%,
+			var(--bg-green-hover) 100%
+		);
+		border-color: var(--bg-green);
+		color: var(--text-primary);
+		font-weight: 500;
+	}
+
+	.mobile-pagination-numbers .page-link.disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	/* ===== СКРОЛЛБАР ===== */
+	.log-container::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+
+	.log-container::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.log-container::-webkit-scrollbar-thumb {
+		background: var(--border-color);
+		border-radius: 3px;
+	}
+
+	.log-container::-webkit-scrollbar-thumb:hover {
+		background: var(--text-secondary);
+	}
+
+	/* Для Firefox */
+	.log-container {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-color) transparent;
+	}
+
+	/* ===== СОСТОЯНИЕ ЗАГРУЗКИ ===== */
+	.loading-logs {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 2rem;
+		color: var(--text-secondary);
+	}
+
+	.loading-logs i {
+		font-size: 2rem;
+		margin-bottom: 1rem;
+		animation: spin 1s linear infinite;
+	}
+
+	@keyframes spin {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.loading-logs p {
+		font-size: 0.9rem;
+		margin: 0;
+	}
+
+	/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+	.empty-logs {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 3rem 1rem;
+		color: var(--text-secondary);
+		text-align: center;
+	}
+
+	.empty-logs i {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		opacity: 0.5;
+	}
+
+	.empty-logs p {
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	/* ===== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (< 380px) ===== */
+	@media (max-width: 380px) {
+		.logs-page-container h4 {
+			font-size: 1.1rem;
+		}
+
+		#refreshLogsBtn {
+			padding: 0.5rem;
+			font-size: 0.85rem;
+		}
+
+		#refreshLogsBtn span {
+			display: none;
+		}
+
+		.log-content {
+			font-size: 0.7rem;
+		}
+
+		.mobile-pagination-numbers .page-link {
+			min-width: 38px;
+			min-height: 38px;
+			font-size: 0.85rem;
+		}
+
+		/* Иконка копирования на очень маленьких экранах */
+		.copy-logs-icon {
+			width: 32px;
+			height: 32px;
+			min-height: 32px;
+			top: 6px;
+			right: 6px;
+		}
+
+		.copy-logs-icon i {
+			font-size: 14px;
+		}
+	}
+
+	/* ===== АЛЬБОМНАЯ ОРИЕНТАЦИЯ ===== */
+	@media (max-height: 500px) and (orientation: landscape) {
+		.logs-page-container {
+			height: calc(100vh - 50px);
+		}
+
+		.logs-page-container h4 {
+			font-size: 1rem;
+		}
+
+		.log-content {
+			font-size: 0.7rem;
+			line-height: 1.4;
+		}
+	}
+}
+
+/* ===== TABLET (769px - 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+	.log-content {
+		font-size: 0.8rem;
+	}
+}
+
+/* ===== DESKTOP (769px+) ===== */
+@media (min-width: 769px) {
+	.mobile-pagination-numbers {
+		display: none !important;
+	}
+
+	.pagination {
+		display: flex !important;
+	}
+}

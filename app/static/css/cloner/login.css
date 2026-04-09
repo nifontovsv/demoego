@@ -1,0 +1,47 @@
+@import url('./base.css');
+
+.cloner-login-page {
+  min-height: calc(100vh - 120px);
+  padding: 56px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloner-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  border-radius: var(--cloner-radius-lg);
+  border: 1px solid var(--cloner-border);
+  background: var(--cloner-bg);
+  box-shadow: var(--cloner-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cloner-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cloner-gap);
+}
+
+.cloner-login-card .cloner-form-row .cloner-input-group {
+  min-width: 100%;
+}
+
+.cloner-login-card .cloner-form-actions {
+  justify-content: center;
+}
+
+.cloner-login-card .cloner-button {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .cloner-login-card {
+    padding: 24px 18px;
+  }
+}
+

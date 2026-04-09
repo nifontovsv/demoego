@@ -1,0 +1,127 @@
+/* Эффект фонарика для вкладок навигации */
+
+/* Убираем нижнюю линию у nav-tabs (переопределяем Bootstrap) */
+.nav-tabs {
+	border-bottom: none !important;
+}
+
+/* Базовые стили для вкладок с эффектом */
+.nav-tabs .nav-link.tab-filter {
+	position: relative;
+	overflow: hidden;
+	transition: all 0.3s ease;
+}
+
+/* Контент вкладки должен быть поверх градиента */
+.nav-tabs .nav-link.tab-filter > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* Эффект подчеркивания снизу */
+.nav-tabs .nav-link.tab-filter::after {
+	content: '';
+	position: absolute;
+	bottom: 0px;
+	left: 0;
+	height: 2px;
+	width: 0;
+	background: rgba(220, 53, 69, 0.3);
+	transition: width 0.3s cubic-bezier(0.65, 0.05, 0.36, 1);
+	z-index: 1;
+}
+
+.nav-tabs .nav-link.tab-filter:hover::after {
+	width: 100%;
+}
+
+/* Эффект тени при наведении */
+.nav-tabs .nav-link.tab-filter:hover {
+	color: #fff;
+	/* box-shadow: 0px 0px 14px 1px rgba(255, 255, 255, 0.3); */
+}
+
+/* Стили для активной вкладки */
+.nav-tabs .nav-link.tab-filter.active {
+	border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+	box-shadow: 0px 0px 14px 1px rgba(220, 53, 69, 0.3);
+}
+
+/* Темная тема */
+.dark-theme .nav-tabs .nav-link.tab-filter:hover,
+body[data-theme='dark'] .nav-tabs .nav-link.tab-filter:hover,
+[data-theme='dark'] .nav-tabs .nav-link.tab-filter:hover {
+	color: #fff;
+	/* box-shadow: 0px 0px 14px 1px rgba(220, 53, 69, 0.3); */
+}
+
+/* Светлая тема */
+body[data-theme='light'] .nav-tabs .nav-link.tab-filter:hover,
+[data-theme='light'] .nav-tabs .nav-link.tab-filter:hover {
+	color: #333;
+	/* box-shadow: 0px 0px 14px 1px rgba(220, 53, 69, 0.3); */
+}
+
+body[data-theme='light'] .nav-tabs .nav-link.tab-filter::after {
+	background: rgba(220, 53, 69, 0.3);
+}
+
+body[data-theme='light'] .nav-tabs .nav-link.tab-filter.active {
+	border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+}
+
+/* Глобальные стили для эффекта фонарика */
+
+/* Базовая анимация для градиента */
+@keyframes spotlight-pulse {
+	0%,
+	100% {
+		opacity: 0.8;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+/* Стили для градиентного слоя */
+.spotlight-gradient {
+	pointer-events: none;
+	position: absolute;
+	inset: -1px;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+	border-radius: inherit;
+	z-index: 0;
+	will-change: opacity, background;
+}
+
+/* Улучшенная производительность для элементов с эффектом */
+[data-spotlight-applied] {
+	will-change: transform;
+	backface-visibility: hidden;
+	-webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Анимация для подсветки при первом наведении */
+.spotlight-gradient.first-hover {
+	animation: spotlight-pulse 0.5s ease-in-out;
+}
+
+/* Оптимизация для мобильных устройств */
+@media (max-width: 768px) {
+	.spotlight-gradient {
+		display: none; /* Отключаем эффект на мобильных для производительности */
+	}
+}
+
+/* Оптимизация для устройств с низкой производительностью */
+@media (prefers-reduced-motion: reduce) {
+	.spotlight-gradient {
+		transition: none;
+		animation: none;
+	}
+
+	[data-spotlight-applied] {
+		will-change: auto;
+	}
+}

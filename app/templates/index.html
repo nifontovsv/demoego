@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% from "dashboard/sidebar_toggle.html" import sidebar_toggle with context %}
+{% from "dashboard/sidebar.html" import sidebar with context %}
+{% from "dashboard/dashboard_header.html" import dashboard_header with context %}
+{% from "dashboard/analytics_tabs.html" import analytics_tabs with context %}
+{% from "client_billing/tab_navigation.html" import tabs_nav with context %}
+{% from "client_billing/settings_modal.html" import settings_modal with context %}
+{% from "all_comments/tables.html" import desktop_table, mobile_cards with context %}
+{% from "balance_history/history_filters.html" import history_filters with context %}
+{% from "balance_history/history_table.html" import history_table with context %}
+
+{% block title %}Ego — демо кабинет{% endblock %}
+
+{% block content %}
+{{ sidebar_toggle() }}
+<div class="dashboard-container demo-dashboard">
+  {{ sidebar(current_user) }}
+
+  <main class="main-content">
+    {{ dashboard_header(current_user, balance) }}
+
+    <div class="content-body demo-body">
+      <div class="demo-mode-badge">
+        <i class="bi bi-lightning-charge"></i>
+        Демо-режим
+      </div>
+
+      <div id="home" class="page-content active">
+        <div class="analytics-container">
+          <div class="container-fluid">
+            {{ analytics_tabs() }}
+
+            <div class="analytics-content-block">
+              <div class="tab-content analytics-tab-content">
+                <div class="tab-pane fade show active" id="overview-tab" role="tabpanel">
+                  <div class="overview-section">
+                    <h2>Общая статистика</h2>
+                    <div class="row mb-3 analytics-draggable" data-group="overview">
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card balance guide-target" data-guide="overview-balance" id="metric-balance">
+                          <div class="metric-icon"><i class="bi bi-wallet2"></i></div>
+                          <div class="metric-value">{{ analytics.balance }} ₽</div>
+                          <div class="metric-label">💰 Баланс</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card today">
+                          <div class="metric-icon"><i class="bi bi-chat-dots"></i></div>
+                          <div class="metric-value">{{ analytics.comments_today }}</div>
+                          <div class="metric-label">📝 Комментариев сегодня</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card week">
+                          <div class="metric-icon"><i class="bi bi-graph-up"></i></div>
+                          <div class="metric-value">{{ analytics.comments_week }}</div>
+                          <div class="metric-label">📊 Комментариев за неделю</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card pending">
+                          <div class="metric-icon"><i class="bi bi-clock"></i></div>
+                          <div class="metric-value" id="pending-counter">{{ analytics.pending_count }}</div>
+                          <div class="metric-label">⏳ Ожидают</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card processed">
+                          <div class="metric-icon"><i class="bi bi-check-circle"></i></div>
+                          <div class="metric-value">{{ analytics.processed_comments_count }}</div>
+                          <div class="metric-label">✅ Обработано комментариев</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card qr-overview-card processed">
+                          <div class="qr-summary-header">
+                            <div class="qr-summary-title"><i class="bi bi-bar-chart-fill"></i>QR-отзывы</div>
+                          </div>
+                          <div class="qr-summary-grid">
+                            <div class="qr-overview-summary-item">
+                              <div class="qr-summary-label">Отправок</div>
+                              <div class="qr-summary-value">{{ analytics.qr_submits }}</div>
+                            </div>
+                            <div class="qr-overview-summary-item">
+                              <div class="qr-summary-label">Позитив / негатив</div>
+                              <div class="qr-summary-sentiment"><span class="qr-positive">{{ analytics.qr_positive }}</span><span class="qr-separator">/</span><span class="qr-negative">{{ analytics.qr_negative }}</span></div>
+                            </div>
+                          </div>
+                          <div class="qr-overview-summary-footer">Открыто форм: <strong>{{ analytics.qr_opens }}</strong></div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card processed">
+                          <div class="metric-icon"><i class="bi bi-check-circle"></i></div>
+                          <div class="metric-value">{{ analytics.reviews_processed }}</div>
+                          <div class="metric-label">Обработано отзывов</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card today">
+                          <div class="metric-icon"><i class="bi bi-calendar3"></i></div>
+                          <div class="metric-value">{{ analytics.reviews_today }}</div>
+                          <div class="metric-label">Отзывов сегодня</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card week">
+                          <div class="metric-icon"><i class="bi bi-graph-up"></i></div>
+                          <div class="metric-value">{{ analytics.reviews_week }}</div>
+                          <div class="metric-label">Отзывов за неделю</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="social-tab" role="tabpanel">
+                  <div class="social-analytics-grid analytics-draggable" data-group="social">
+                    <div class="analytics-column analytics-column-1">
+                      <div class="analytics-card guide-target" id="social-top-users" data-guide="analytics-drag">
+                        <h3><i class="bi bi-trophy"></i> Топ-10 по активности</h3>
+                        <p class="text-muted small">Последние 3 месяца или с момента подключения</p>
+                        <div class="platform-selector-wrapper mb-3"><label class="form-label">Платформа:</label><select class="form-select"><option>Все платформы</option><option>VK</option><option>Telegram</option><option>MAX</option></select></div>
+                        <div class="period-selector-wrapper mb-3"><label class="form-label">Период анализа:</label><select class="form-select"><option>1 месяц</option><option selected>3 месяца</option><option>6 месяцев</option></select></div>
+                        <div class="table-responsive"><table class="table top-users-table"><thead><tr><th>#</th><th>Участник</th><th>Платформа</th><th>Комментариев</th></tr></thead><tbody>{% for row in analytics.top_users %}<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td></tr>{% endfor %}</tbody></table></div>
+                        <div class="paid-actions mt-3"><button class="btn btn-paid"><i class="bi bi-heart"></i> Анализ адвокатов бренда</button><button class="btn btn-paid btn-danger ms-2"><i class="bi bi-exclamation-triangle"></i> Анализ деструкторов</button></div>
+                      </div>
+                      <div class="analytics-card"><h3><i class="bi bi-star"></i> Скрытые лидеры мнений</h3><p class="text-muted small">Выявление влиятельных участников сообщества</p><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Выявить лидеров</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-graph-up-arrow"></i> Прогноз настроения аудитории</h3><p class="text-muted small">Прогноз на следующий месяц по позитиву и негативу</p><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Построить прогноз</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-shield-exclamation"></i> Критические угрозы</h3><p class="text-muted small">Анализ потенциальных угроз репутации</p><div class="placeholder-card-body"><button class="btn btn-danger btn-sm">Выявить угрозы</button></div></div>
+                    </div>
+                    <div class="analytics-column analytics-column-2">
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-pie-chart"></i> Общий фон тональности</h3>
+                        <div class="d-flex justify-content-between gap-3 mb-3"><div class="flex-fill"><label class="form-label">Период</label><input class="form-control" value="Все время" /></div><div class="flex-fill"><label class="form-label">Сеть</label><input class="form-control" value="Все" /></div></div>
+                        <div class="chart-box"><canvas id="socialTonalityChart"></canvas></div>
+                        <div class="chart-note">Донатовый круг по сектору отражает учтённые комментарии</div>
+                      </div>
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-file-earmark-text"></i> Ключевые посты</h3>
+                        <p class="text-muted small">Посты с максимальной активностью</p>
+                        {% for post in analytics.key_posts %}
+                        <div class="post-card-demo">
+                          <div class="post-card-demo__header"><span class="post-badge">{{ post.platform }}</span><span class="post-id">ID: {{ post.post_id }}</span></div>
+                          <div class="post-card-demo__title">{{ post.title }}</div>
+                          <div class="post-card-demo__meta"><strong>{{ post.max_comments }}</strong> комментариев обработано Эго · <strong>{{ post.total_comments }}</strong> всего комментариев</div>
+                        </div>
+                        {% endfor %}
+                        <div class="demo-chip-row"><span class="demo-chip">Причины негатива</span><span class="demo-chip">Причины позитива</span><span class="demo-chip">Причины вовлеченности</span></div>
+                      </div>
+                    </div>
+                    <div class="analytics-column analytics-column-3">
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-link-45deg"></i> Подключено каналов</h3>
+                        <div class="mini-metric-grid three"><div class="mini-metric-card"><div>VK</div><strong>1</strong></div><div class="mini-metric-card"><div>Telegram</div><strong>1</strong></div><div class="mini-metric-card"><div>MAX</div><strong>1</strong></div></div>
+                      </div>
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-graph-up"></i> Метрики</h3>
+                        <div class="metric-list-demo"><div><span>Комментариев обработано</span><strong>{{ analytics.social_metrics.comments_processed }}</strong></div><div><span>Спама удалено</span><strong>{{ analytics.social_metrics.spam_deleted }}</strong></div><div><span>Участников заблокировано</span><strong>{{ analytics.social_metrics.blocked_users }}</strong></div><div><span>Новых участников</span><strong>{{ analytics.social_metrics.new_participants }}</strong></div><div><span>Вышедших участников</span><strong>{{ analytics.social_metrics.exited_participants }}</strong></div></div>
+                      </div>
+                      <div class="analytics-card"><h3><i class="bi bi-clock"></i> Скорость реакции</h3><div class="big-center-metric">2.97 сек<div class="metric-sub">в среднем</div></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-cloud"></i> Облако тем</h3><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Показать облако тем</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-lightbulb"></i> Рекомендации по контенту</h3><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Сгенерировать рекомендации</button></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="reviews-tab" role="tabpanel">
+                  <div class="reviews-analytics-grid analytics-draggable" data-group="reviews">
+                    <div class="analytics-card wide-card">
+                      <h3><i class="bi bi-bar-chart-fill"></i> QR-отзывы</h3>
+                      <div class="review-grid-top"><div class="metric-soft"><span>Отправок</span><strong>{{ analytics.qr_submits }}</strong></div><div class="metric-soft"><span>Позитив / негатив</span><strong>{{ analytics.qr_positive }} / {{ analytics.qr_negative }}</strong></div><div class="metric-soft"><span>Открыто форм</span><strong>{{ analytics.qr_opens }}</strong></div></div>
+                      <button class="btn btn-success btn-sm w-100 mt-2">Подробнее</button>
+                    </div>
+                    <div class="analytics-card">
+                      <h3><i class="bi bi-pie-chart"></i> Тональность отзывов</h3>
+                      <div class="chart-box"><canvas id="reviewsTonalityChart"></canvas></div>
+                    </div>
+                    <div class="analytics-card"><h3><i class="bi bi-link-45deg"></i> Подключено точек</h3><div class="mini-metric-grid two"><div class="mini-metric-card"><div>2GIS</div><strong>{{ analytics.review_metrics.points_2gis }}</strong></div><div class="mini-metric-card"><div>Яндекс</div><strong>{{ analytics.review_metrics.points_yandex }}</strong></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-graph-up-arrow"></i> Динамика рейтинга</h3><div class="chart-box"><canvas id="ratingDynamicsChart"></canvas></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-stars"></i> Глубокий AI-анализ</h3><div class="analysis-form-demo"><label>Платформа</label><input class="form-control" value="Все платформы" /><label class="mt-2">Год</label><input class="form-control" value="2026" /><label class="mt-2">Месяцы</label><div class="months-list">Январь · Февраль · Март · Апрель · Май · Июнь · Июль · Август</div><button class="btn btn-success btn-sm w-100 mt-3">Запустить полный анализ</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-star-half"></i> Карточки с крайними рейтингами</h3><div class="rating-extremes"><div class="extreme-card bad"><span>Худший</span><strong>3.45</strong><div>Без названия · 1 отзыв</div></div><div class="extreme-card good"><span>Лучший</span><strong>5.0</strong><div>Без названия · 0 отзывов</div></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-shield-exclamation"></i> Критические угрозы</h3><div class="placeholder-card-body"><button class="btn btn-danger btn-sm w-100">Выявить угрозы</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-trash"></i> Негатив удалено</h3><div class="big-center-metric danger">{{ analytics.review_metrics.negative_deleted }}<div class="metric-sub">удалено отзывов</div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-exclamation-circle"></i> Карточки, заслуживающие внимания</h3><div class="attention-card"><div class="attention-card__top"><span class="badge bg-warning text-dark">Без названия</span><span>⭐ 1.00</span></div><div>Отзывы: 1 · Позитив: 0 · Негатив: 1</div><button class="btn btn-primary btn-sm mt-2">Заказать отзыв</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-droplet"></i> Самые активные карточки</h3><div class="table-responsive"><table class="table"><thead><tr><th>Название</th><th>Площадка</th><th>Отзывов</th></tr></thead><tbody>{% for row in analytics.active_cards %}<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>{% endfor %}</tbody></table></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-clock"></i> Скорость реакции</h3><div class="big-center-metric">1.00 сек<div class="metric-sub">в среднем</div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-star"></i> Средние рейтинги</h3><div class="mini-metric-grid three"><div class="mini-metric-card"><div>2GIS</div><strong>{{ analytics.review_metrics.average_2gis }}</strong></div><div class="mini-metric-card"><div>Яндекс</div><strong>{{ analytics.review_metrics.average_yandex }}</strong></div><div class="mini-metric-card"><div>Общий</div><strong>{{ analytics.review_metrics.average_total }}</strong></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-graph-up"></i> Прогноз рейтинга</h3><button class="btn btn-success btn-sm w-100">Построить прогноз</button></div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="vip-tab" role="tabpanel">
+                  <div class="cross-grid analytics-draggable" data-group="cross">
+                    <div class="analytics-card guide-target" id="cross-card-1"><h3><i class="bi bi-gem"></i> Сравнение тональности</h3><div class="chart-box"><canvas id="crossTonalityChart"></canvas></div><div class="chart-note">Динамика позитивных и негативных сигналов по соцсетям и отзывам.</div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-bounding-box"></i> Каналы риска</h3><ul class="simple-list"><li>Отзывы с рейтингом 1–2 на Яндексе</li><li>Негатив в Telegram после постов о запуске</li><li>Жалобы на карточки без названия</li></ul></div>
+                    <div class="analytics-card"><h3><i class="bi bi-lightning-charge"></i> Сценарии действий</h3><div class="demo-chip-row"><span class="demo-chip">Подключить автономку</span><span class="demo-chip">Усилить согласование</span><span class="demo-chip">Пересобрать шаблоны ответов</span></div></div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="history-tab" role="tabpanel">
+                  <div class="analytics-card history-card-full">
+                    <h3><i class="bi bi-clock-history"></i> История анализов</h3>
+                    <div class="table-responsive"><table class="table"><thead><tr><th>Дата</th><th>Тип анализа</th><th>Охват</th><th>Статус</th></tr></thead><tbody>{% for row in analytics.history_rows %}<tr><td>{{ row.date }}</td><td>{{ row.type }}</td><td>{{ row.scope }}</td><td><span class="badge bg-success">{{ row.status }}</span></td></tr>{% endfor %}</tbody></table></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stream" class="page-content">
+        <div class="client-billing-page">
+          <div class="card p-2 shadow">
+            <div class="stream-top-bar">
+              <div class="demo-info-line"><span class="demo-dot"></span> Все действия внутри демо отрабатывают только в браузере и никуда не отправляются.</div>
+            </div>
+            {{ tabs_nav() }}
+            <div class="tab-content" id="responseTabsContent">
+              <div class="tab-pane fade show active" id="all" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper guide-target" id="stream-search-target" data-guide="stream-review"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по потоку" data-stream-search="all"></div>
+                  <div class="controls-toolbar-block">
+                    <select class="form-select demo-select" data-platform-filter="all"><option value="">Все платформы</option><option value="vk">VK</option><option value="telegram">Telegram</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select>
+                    <button class="sort-toggle-btn active">Новые</button>
+                    <button class="sort-toggle-btn">Старые</button>
+                    <button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button>
+                  </div>
+                </div>
+                {% set pending_responses = stream['all'] %}{% set is_complaint = false %}{% set single_item = false %}
+                {% include 'snippets/pending_responses_snippet.html' %}
+              </div>
+              <div class="tab-pane fade" id="comments" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по комментариям" data-stream-search="comments"></div>
+                  <div class="controls-toolbar-block"><select class="form-select demo-select" data-platform-filter="comments"><option value="">Все платформы</option><option value="vk">VK</option><option value="telegram">Telegram</option><option value="max">MAX</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                {% set pending_responses = stream['comments'] %}{% set is_complaint = false %}{% set single_item = false %}
+                {% include 'snippets/pending_responses_snippet.html' %}
+              </div>
+              <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по отзывам" data-stream-search="reviews"></div>
+                  <div class="controls-toolbar-block"><select class="form-select demo-select" data-platform-filter="reviews"><option value="">Все платформы</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn guide-target" id="stream-settings-target" data-guide="settings-modal" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                {% set pending_responses = stream['reviews'] %}{% set is_complaint = false %}{% set single_item = false %}
+                {% include 'snippets/pending_responses_snippet.html' %}
+              </div>
+              <div class="tab-pane fade" id="complaints" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по жалобам" data-stream-search="complaints"></div>
+                  <div class="controls-toolbar-block complaint-toolbar-block"><label class="demo-checkbox-pill complaint-filter-pill"><input type="checkbox" id="complaintsInWorkFilter" data-complaint-status-filter="inwork"> <span>В работе</span></label><label class="demo-checkbox-pill complaint-filter-pill active"><input type="checkbox" id="complaintsApprovalFilter" data-complaint-status-filter="approval" checked> <span>Согласование</span></label><select class="form-select demo-select" data-tonality-filter="complaints"><option value="">Все тональности</option><option value="positive">Позитив</option><option value="neutral">Нейтрал</option><option value="negative">Негатив</option></select><select class="form-select demo-select" data-platform-filter="complaints"><option value="">Все платформы</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                {% set pending_responses = stream['complaints'] %}{% set is_complaint = true %}{% set single_item = false %}
+                {% include 'snippets/pending_responses_snippet.html' %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {{ settings_modal(settings, overall_status) }}
+      </div>
+
+      <div id="balance" class="page-content">
+        <div class="balance-history-page guide-target" id="balance-target" data-guide="balance-filters">
+          <div class="container-fluid">
+            {{ history_filters('', '', '', totals, current_user, balance) }}
+            {{ history_table(balance_history) }}
+          </div>
+        </div>
+      </div>
+
+      <div id="database" class="page-content">
+        <div class="container-fluid all-comments-page-container guide-target" id="database-target" data-guide="database-search">
+          <div class="controls-toolbar database-toolbar">
+            <div class="database-search-row">
+              <select class="form-select database-select" id="databaseSearchBy">
+                <option value="keyword">По ключевому слову</option>
+                <option value="username">По имени пользователя</option>
+                <option value="address">По адресу точки</option>
+              </select>
+              <input class="form-control database-search-input" id="databaseSearchInput" placeholder="Введите текст для поиска..." />
+              <button class="btn btn-outline-secondary" id="databaseClearBtn" type="button"><i class="bi bi-x"></i></button>
+              <button class="btn btn-light" id="databaseSearchBtn" type="button"><i class="bi bi-search"></i></button>
+            </div>
+            <div class="database-filters-row">
+              <div class="segmented-tabs" id="databaseTabFilters">
+                <button class="seg active" type="button" data-db-tab="comment">Комментарии</button>
+                <button class="seg active" type="button" data-db-tab="review">Отзывы</button>
+                <button class="seg" type="button" data-db-tab="complaint">Жалобы</button>
+              </div>
+              <button class="btn btn-light filter-pill" id="databaseFilterToggle" type="button"><i class="bi bi-funnel-fill"></i> Фильтры <i class="bi bi-chevron-down"></i></button>
+              <button class="btn btn-success" id="exportDbBtn" type="button">Выгрузить в Excel</button>
+            </div>
+            <div class="database-advanced-filters d-none" id="databaseAdvancedFilters">
+              <div class="database-advanced-grid">
+                <div>
+                  <label class="form-label">Платформа</label>
+                  <select class="form-select" id="databasePlatformFilter">
+                    <option value="">Все платформы</option>
+                    <option value="vk">VK</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="2gis">2GIS</option>
+                    <option value="yandex">Яндекс</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Тональность</label>
+                  <select class="form-select" id="databaseToneFilter">
+                    <option value="">Все тональности</option>
+                    <option value="positive">Позитив</option>
+                    <option value="neutral">Нейтрал</option>
+                    <option value="negative">Негатив</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Статус</label>
+                  <select class="form-select" id="databaseStatusFilter">
+                    <option value="">Все статусы</option>
+                    <option value="согласован">Согласован</option>
+                    <option value="отклонён">Отклонён</option>
+                    <option value="ожидает">Ожидает</option>
+                    <option value="в обработке">В обработке</option>
+                  </select>
+                </div>
+                <div class="database-filter-actions">
+                  <button class="btn btn-success" id="databaseApplyFiltersBtn" type="button">Применить</button>
+                  <button class="btn btn-outline-secondary" id="databaseResetFiltersBtn" type="button">Сбросить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {{ desktop_table(db_entries, content_type='reviews') }}
+          {{ mobile_cards(db_entries, content_type='reviews') }}
+          <div class="demo-pagination" id="databasePagination">
+            <div class="left" id="databasePaginationInfo">Показано 0 из 0 записей</div>
+            <div class="right">
+              <button class="btn btn-light btn-sm" id="databasePrevBtn" type="button" disabled>« Предыдущая</button>
+              <button class="btn btn-success btn-sm" type="button" data-page="1">1</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="2">2</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="3">3</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="4">4</button>
+              <button class="btn btn-light btn-sm" id="databaseNextBtn" type="button">Следующая »</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-floating-controls">
+  <button class="btn btn-dark btn-sm" id="toggleGuideBtn"><i class="bi bi-magic"></i> Подсказки: ВКЛ</button>
+  <button class="btn btn-outline-dark btn-sm" id="resetDemoBtn"><i class="bi bi-arrow-counterclockwise"></i> Сброс</button>
+</div>
+
+<div id="guideOverlay" class="guide-overlay hidden">
+  <div class="guide-spotlight"></div>
+  <div class="guide-card">
+    <div class="guide-card__step">Шаг <span id="guideStepIndex">1</span>/<span id="guideStepTotal">1</span></div>
+    <h3 id="guideTitle">Подсказка</h3>
+    <p id="guideText">Описание</p>
+    <div class="guide-actions"><button class="btn btn-light btn-sm" id="guideSkipBtn">Выключить подсказки</button><button class="btn btn-success btn-sm" id="guideNextBtn">Далее</button></div>
+  </div>
+</div>
+{% endblock %}

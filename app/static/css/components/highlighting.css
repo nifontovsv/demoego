@@ -1,0 +1,302 @@
+/* ==========================================
+   СТИЛИ ПОДСВЕТКИ ТЕКСТА (НЕЙТРАЛЬНАЯ ПАЛИТРА)
+   ========================================== */
+
+/* Базовая подсветка найденных слов */
+.highlight {
+	background: rgba(255, 255, 255, 0.15);
+	color: var(--text-primary);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-weight: 600;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	transition: all 0.2s ease;
+	position: relative;
+	animation: highlight-appear 0.3s ease-out;
+}
+
+.highlight:hover {
+	background: rgba(255, 255, 255, 0.25);
+	box-shadow: var(--hover-shadow);
+	transform: scale(1.02);
+}
+
+/* Подсветка ключевых слов */
+.highlight-keyword {
+	background: rgba(255, 255, 255, 0.15);
+	color: var(--text-primary);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-weight: 600;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	transition: all 0.2s ease;
+	position: relative;
+	animation: highlight-appear 0.3s ease-out;
+}
+
+.highlight-keyword:hover {
+	background: rgba(255, 255, 255, 0.25);
+	box-shadow: var(--hover-shadow);
+	transform: scale(1.02);
+}
+
+/* Подсветка текста поста */
+.highlight-post-text {
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--text-primary);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-weight: 600;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	transition: all 0.2s ease;
+	position: relative;
+	animation: highlight-appear 0.3s ease-out;
+}
+
+.highlight-post-text:hover {
+	background: rgba(255, 255, 255, 0.2);
+	box-shadow: var(--hover-shadow);
+	transform: scale(1.02);
+}
+
+/* Подсветка для поиска (search highlight) */
+.search-highlight,
+mark.search-highlight {
+	background: rgba(255, 255, 255, 0.2);
+	color: var(--text-primary);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-weight: 600;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	animation: search-pulse 2s ease-in-out infinite;
+}
+
+/* Анимация появления подсветки */
+@keyframes highlight-appear {
+	0% {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.05);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Пульсирующая анимация для активного поиска */
+@keyframes search-pulse {
+	0%,
+	100% {
+		box-shadow: var(--box-shadow);
+	}
+	50% {
+		box-shadow: var(--hover-shadow);
+	}
+}
+
+/* ==========================================
+   СТИЛИ ДЛЯ СВЕТЛОЙ ТЕМЫ
+   ========================================== */
+
+body[data-theme='light'] .highlight,
+[data-theme='light'] .highlight {
+	background: rgba(0, 0, 0, 0.08);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+body[data-theme='light'] .highlight:hover,
+[data-theme='light'] .highlight:hover {
+	background: rgba(0, 0, 0, 0.12);
+	box-shadow: var(--hover-shadow);
+}
+
+body[data-theme='light'] .highlight-keyword,
+[data-theme='light'] .highlight-keyword {
+	background: rgba(0, 0, 0, 0.08);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+body[data-theme='light'] .highlight-keyword:hover,
+[data-theme='light'] .highlight-keyword:hover {
+	background: rgba(0, 0, 0, 0.12);
+	box-shadow: var(--hover-shadow);
+}
+
+body[data-theme='light'] .highlight-post-text,
+[data-theme='light'] .highlight-post-text {
+	background: rgba(0, 0, 0, 0.06);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+body[data-theme='light'] .highlight-post-text:hover,
+[data-theme='light'] .highlight-post-text:hover {
+	background: rgba(0, 0, 0, 0.1);
+	box-shadow: var(--hover-shadow);
+}
+
+body[data-theme='light'] .search-highlight,
+body[data-theme='light'] mark.search-highlight,
+[data-theme='light'] .search-highlight,
+[data-theme='light'] mark.search-highlight {
+	background: rgba(0, 0, 0, 0.1);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+/* Улучшенная анимация для светлой темы */
+body[data-theme='light'] .search-highlight,
+body[data-theme='light'] mark.search-highlight,
+[data-theme='light'] .search-highlight,
+[data-theme='light'] mark.search-highlight {
+	animation: search-pulse-light 2s ease-in-out infinite;
+}
+
+@keyframes search-pulse-light {
+	0%,
+	100% {
+		box-shadow: var(--box-shadow);
+	}
+	50% {
+		box-shadow: var(--hover-shadow);
+		background: rgba(0, 0, 0, 0.15);
+	}
+}
+
+/* Контекстная подсветка для светлой темы */
+body[data-theme='light'] .comment-text .highlight,
+body[data-theme='light'] td[data-comment-text] .highlight,
+[data-theme='light'] .comment-text .highlight,
+[data-theme='light'] td[data-comment-text] .highlight {
+	background: rgba(0, 0, 0, 0.1);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+	box-shadow: var(--box-shadow);
+}
+
+body[data-theme='light'] .review-text .highlight,
+body[data-theme='light'] td[data-review-text] .highlight,
+[data-theme='light'] .review-text .highlight,
+[data-theme='light'] td[data-review-text] .highlight {
+	background: rgba(0, 0, 0, 0.1);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+	box-shadow: var(--box-shadow);
+}
+
+body[data-theme='light'] .username-text .highlight,
+body[data-theme='light'] td[data-username] .highlight,
+[data-theme='light'] .username-text .highlight,
+[data-theme='light'] td[data-username] .highlight {
+	background: rgba(0, 0, 0, 0.1);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+	box-shadow: var(--box-shadow);
+}
+
+/* Активная подсветка для светлой темы */
+body[data-theme='light'] .highlight.active,
+body[data-theme='light'] .highlight-keyword.active,
+body[data-theme='light'] .highlight-post-text.active,
+body[data-theme='light'] .search-highlight.active,
+[data-theme='light'] .highlight.active,
+[data-theme='light'] .highlight-keyword.active,
+[data-theme='light'] .highlight-post-text.active,
+[data-theme='light'] .search-highlight.active {
+	animation: highlight-active-light 1s ease-in-out infinite;
+}
+
+@keyframes highlight-active-light {
+	0%,
+	100% {
+		box-shadow: var(--box-shadow);
+		transform: scale(1);
+	}
+	50% {
+		box-shadow: var(--hover-shadow);
+		transform: scale(1.05);
+	}
+}
+
+/* Дополнительные варианты подсветки */
+
+/* Подсветка для комментариев */
+.comment-text .highlight,
+td[data-comment-text] .highlight {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/* Подсветка для отзывов */
+.review-text .highlight,
+td[data-review-text] .highlight {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/* Подсветка для имени пользователя */
+.username-text .highlight,
+td[data-username] .highlight {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/* Усиленная подсветка для активного результата поиска */
+.highlight.active,
+.highlight-keyword.active,
+.highlight-post-text.active,
+.search-highlight.active {
+	animation: highlight-active 1s ease-in-out infinite;
+	z-index: 10;
+}
+
+@keyframes highlight-active {
+	0%,
+	100% {
+		box-shadow: var(--box-shadow);
+		transform: scale(1);
+	}
+	50% {
+		box-shadow: var(--hover-shadow);
+		transform: scale(1.05);
+	}
+}
+
+/* Оптимизация для устройств с низкой производительностью */
+@media (prefers-reduced-motion: reduce) {
+	.highlight,
+	.highlight-keyword,
+	.highlight-post-text,
+	.search-highlight {
+		animation: none;
+		transition: none;
+	}
+
+	.highlight:hover,
+	.highlight-keyword:hover,
+	.highlight-post-text:hover {
+		transform: none;
+	}
+}
+
+/* Мобильная оптимизация */
+@media (max-width: 768px) {
+	.highlight,
+	.highlight-keyword,
+	.highlight-post-text,
+	.search-highlight {
+		padding: 1px 4px;
+		font-size: 0.95em;
+	}
+}

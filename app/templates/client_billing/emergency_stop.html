@@ -1,0 +1,13 @@
+{% macro emergency_stop_toggle(overall_status) %}
+<div class="d-grid gap-2 d-md-block">
+	<!-- Переключатель экстренной остановки -->
+	<div class="bot-control">
+		<h3>Экстренная остановка ботов</h3>
+		<div class="toggle-switch">
+			<input type="checkbox" id="botToggle" {% if overall_status == "stopped"
+			%}checked{% endif %} />
+			<label for="botToggle"></label>
+		</div>
+	</div>
+</div>
+{% endmacro %}

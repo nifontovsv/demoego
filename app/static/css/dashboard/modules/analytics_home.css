@@ -1,0 +1,3124 @@
+/* Импорт мобильных стилей */
+@import url('analytics_home_mobile.css');
+
+/* Современный дизайн для аналитики */
+.analytics-container {
+	background: var(--bg-primary);
+	height: 100%;
+	padding: 1rem 0;
+	overflow: hidden;
+	transition: background 0.3s ease;
+}
+
+.analytics-header {
+	color: var(--text-primary);
+	text-align: center;
+	margin-bottom: 1.5rem;
+	transition: color 0.3s ease;
+}
+
+.analytics-header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	margin-bottom: 0.5rem;
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+.analytics-header p {
+	font-size: 1rem;
+	color: var(--text-secondary);
+	transition: color 0.3s ease;
+}
+
+/* Современные карточки метрик */
+.metric-card {
+	background: var(--bg-tertiary);
+	backdrop-filter: blur(10px);
+	border-radius: 15px;
+	padding: 1.5rem;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+/* На вкладке "Обзор" карточки не кликабельны — чтобы не вводить в заблуждение */
+.overview-section .metric-card {
+	cursor: default;
+}
+
+/* QR-отзывы на вкладке "Обзор" должны выглядеть как стандартные metric-карточки */
+.overview-section .metric-card.qr-overview-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-summary-header {
+	margin-bottom: 0.6rem;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-summary-title {
+	font-size: 1.05rem;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-summary-grid {
+	gap: 0.45rem;
+	margin-bottom: 0.45rem;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-overview-summary-item {
+	padding: 0.55rem 0.7rem;
+	border-radius: 12px;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-summary-label {
+	font-size: 0.75rem;
+	margin-bottom: 0.25rem;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-summary-value {
+	font-size: 1.35rem;
+}
+
+.overview-section .metric-card.qr-overview-card .qr-overview-summary-footer {
+	margin-top: auto;
+	padding: 0.45rem 0.7rem;
+	border-radius: 10px;
+	font-size: 0.85rem;
+}
+
+/* Заголовок QR-отзывов на "Обзор" (карточка found) должен читаться
+   на светлом фоне в темной теме */
+.overview-section .metric-card.qr-overview-card.processed .qr-summary-title {
+	color: #263754;
+}
+
+/* Растягиваем карточки в строке "Общая статистика" до одинаковой высоты */
+.overview-section .row.mb-3 > .col-md-3.mb-4 {
+	display: flex;
+}
+
+.overview-section .row.mb-3 > .col-md-3.mb-4 > .metric-card {
+	flex: 1;
+}
+
+/* .metric-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: linear-gradient(90deg, #afafaf, #e0e0e0);
+} */
+/* background: linear-gradient(90deg, #ff4f47, #ff9d14); */
+
+.metric-card:hover {
+	transform: translateY(-5px);
+	box-shadow: var(--hover-shadow);
+}
+
+.metric-card.balance {
+	background: #e6f1fd;
+	color: var(--text-primary);
+}
+
+.metric-card.balance .metric-value,
+.metric-card.balance .metric-label,
+.metric-card.balance .metric-icon {
+	color: #000 !important;
+}
+
+.metric-card.today {
+	background: #edeefc;
+	color: var(--text-primary);
+}
+
+.metric-card.today .metric-value,
+.metric-card.today .metric-label,
+.metric-card.today .metric-icon {
+	color: #000 !important;
+}
+
+.metric-card.week {
+	background: #e6f1fd;
+	color: var(--text-primary);
+}
+
+.metric-card.week .metric-value,
+.metric-card.week .metric-label,
+.metric-card.week .metric-icon {
+	color: #000 !important;
+}
+
+.metric-card.pending {
+	background: #edeefc;
+	color: var(--text-primary);
+}
+
+.metric-card.pending .metric-value,
+.metric-card.pending .metric-label,
+.metric-card.pending .metric-icon {
+	color: #000 !important;
+}
+
+.metric-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.2);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.2rem;
+	margin-bottom: 0.5rem;
+}
+
+.metric-value {
+	font-size: 1.8rem;
+	font-weight: 700;
+	margin-bottom: 0.25rem;
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+.metric-label {
+	font-size: 0.9rem;
+	opacity: 0.9;
+	font-weight: 500;
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+/* Современные карточки статистики */
+.stats-card {
+	background: var(--bg-secondary);
+	backdrop-filter: blur(10px);
+	border-radius: 15px;
+	padding: 1.5rem;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+	border: 1px solid var(--border-color);
+	margin-bottom: 1rem;
+	transition: all 0.3s ease;
+}
+
+.stats-card h5 {
+	color: var(--text-primary);
+	font-weight: 600;
+	margin-bottom: 1rem;
+	font-size: 1rem;
+	transition: color 0.3s ease;
+}
+
+.stat-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--border-color);
+	transition: border-color 0.3s ease;
+}
+
+.stat-item:last-child {
+	border-bottom: none;
+}
+
+.stat-badge {
+	padding: 0.3rem 0.8rem;
+	border-radius: 50px;
+	font-weight: 600;
+	font-size: 0.8rem;
+}
+
+.stat-badge.vk {
+	background: linear-gradient(
+		135deg,
+		var(--text-primary),
+		var(--text-secondary)
+	);
+	color: var(--text-primary);
+}
+
+.stat-badge.tg {
+	background: linear-gradient(135deg, var(--text-secondary), #1f628e);
+	color: var(--text-primary);
+}
+
+.stat-badge.gis2 {
+	background: linear-gradient(135deg, #04a45a, #04a45a);
+	color: var(--text-primary);
+}
+
+.stat-badge.yandex {
+	background: linear-gradient(135deg, #ff4f47, #ff9d14);
+	color: var(--text-primary);
+}
+
+.stat-badge.positive {
+	background: linear-gradient(135deg, #04a45a, #04a45a);
+	color: var(--text-primary);
+}
+
+.stat-badge.neutral {
+	background: linear-gradient(135deg, #1f628e, var(--text-secondary));
+	color: var(--text-primary);
+}
+
+.stat-badge.negative {
+	background: linear-gradient(135deg, #ff4f47, #ff9d14);
+	color: var(--text-primary);
+}
+
+.stat-count {
+	font-weight: 700;
+	font-size: 1.1rem;
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.metric-card {
+	animation: fadeInUp 0.6s ease-out;
+}
+
+.metric-card:nth-child(2) {
+	animation-delay: 0.1s;
+}
+
+.metric-card:nth-child(3) {
+	animation-delay: 0.2s;
+}
+
+.metric-card:nth-child(4) {
+	animation-delay: 0.3s;
+}
+
+.analytics-header h1 {
+	font-size: 1.5rem;
+	color: var(--text-primary);
+}
+
+.stats-card {
+	padding: 1rem;
+	background: var(--bg-tertiary);
+}
+
+/* ========================================
+   ТРЁХКОЛОНОЧНАЯ СЕТКА ДЛЯ СОЦСЕТЕЙ
+   ======================================== */
+
+.social-analytics-grid {
+	display: grid;
+	grid-template-columns:
+		minmax(300px, 1.1fr)
+		minmax(300px, 1.1fr)
+		minmax(260px, 0.9fr);
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+	align-items: start;
+}
+
+.analytics-column {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	min-height: 200px;
+	min-width: 0;
+	transition: background 0.3s ease;
+}
+
+.analytics-column-3 {
+	min-width: 260px;
+}
+
+/* Скрываем карточки до восстановления порядка */
+.analytics-column.cards-loading .analytics-card,
+.analytics-column.cards-loading .paid-feature-card {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: none;
+}
+
+/* Показываем карточки после восстановления */
+.analytics-column.cards-ready .analytics-card,
+.analytics-column.cards-ready .paid-feature-card {
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+		transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Каскадная анимация для карточек */
+.analytics-column.cards-ready .analytics-card:nth-child(2),
+.analytics-column.cards-ready .paid-feature-card:nth-child(2) {
+	transition-delay: 0.05s;
+}
+
+.analytics-column.cards-ready .analytics-card:nth-child(3),
+.analytics-column.cards-ready .paid-feature-card:nth-child(3) {
+	transition-delay: 0.1s;
+}
+
+.analytics-column.cards-ready .analytics-card:nth-child(4),
+.analytics-column.cards-ready .paid-feature-card:nth-child(4) {
+	transition-delay: 0.15s;
+}
+
+.analytics-column.cards-ready .analytics-card:nth-child(5),
+.analytics-column.cards-ready .paid-feature-card:nth-child(5) {
+	transition-delay: 0.2s;
+}
+
+.analytics-column.cards-ready .analytics-card:nth-child(6),
+.analytics-column.cards-ready .paid-feature-card:nth-child(6) {
+	transition-delay: 0.25s;
+}
+
+/* Drag & Drop стили */
+.analytics-column.sortable-drag-over {
+	background: rgba(0, 123, 255, 0.05);
+	border-radius: 12px;
+}
+
+[data-theme='dark'] .analytics-column.sortable-drag-over,
+.dark-theme .analytics-column.sortable-drag-over {
+	background: rgba(0, 123, 255, 0.1);
+}
+
+/* Заголовки колонок */
+.column-title {
+	display: none;
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin: 0 0 0.5rem 0;
+	padding-bottom: 0.75rem;
+	border-bottom: 2px solid var(--border-color);
+	transition: all 0.3s ease;
+}
+
+/* Карточки с платными функциями */
+.paid-feature-card,
+.analytics-card {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	padding: 1.5rem;
+	transition:
+		height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+		box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+	will-change: height;
+}
+
+.paid-feature-card:hover,
+.analytics-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
+}
+
+/* Изменение тени при сворачивании */
+.analytics-card.collapsed,
+.paid-feature-card.collapsed {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.analytics-card.collapsed:hover,
+.paid-feature-card.collapsed:hover {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+	transform: translateY(-1px);
+}
+
+/* Кнопка информации о карточке */
+.card-info-btn {
+	position: absolute;
+	top: 1rem;
+	right: 6rem; /* Слева от drag-handle */
+	width: 32px;
+	height: 32px;
+	border: none;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-secondary);
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	z-index: 5;
+	opacity: 0;
+	transform: scale(0.8);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-card:hover .card-info-btn,
+.paid-feature-card:hover .card-info-btn {
+	opacity: 0.6;
+	transform: scale(1);
+}
+
+.card-info-btn:hover {
+	opacity: 1 !important;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	transform: scale(1.05);
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.card-info-btn i {
+	font-size: 1rem;
+	pointer-events: none;
+}
+
+/* Темная тема для card-info-btn */
+[data-theme='dark'] .card-info-btn,
+.dark-theme .card-info-btn {
+	background: var(--bg-primary);
+	color: var(--text-secondary);
+	border: 1px solid var(--border-color);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .card-info-btn:hover,
+.dark-theme .card-info-btn:hover {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border-color: var(--border-color);
+}
+
+/* Drag Handle - иконка для перетаскивания карточки */
+.drag-handle {
+	position: absolute;
+	top: 1rem;
+	right: 3.5rem; /* Справа от кнопки сворачивания */
+	width: 32px;
+	height: 32px;
+	border: none;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-secondary);
+	cursor: grab;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	z-index: 5;
+	opacity: 0;
+	transform: scale(0.8);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.drag-handle:active {
+	cursor: grabbing;
+}
+
+.analytics-card:hover .drag-handle,
+.paid-feature-card:hover .drag-handle {
+	opacity: 0.6;
+	transform: scale(1);
+}
+
+.drag-handle:hover {
+	opacity: 1 !important;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	transform: scale(1.05);
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.drag-handle i {
+	font-size: 1.1rem;
+	pointer-events: none;
+}
+
+/* Анимация при активном перетаскивании */
+.sortable-chosen .drag-handle {
+	background: var(--primary-color);
+	color: white;
+	opacity: 1 !important;
+	transform: scale(1);
+}
+
+/* Темная тема для drag-handle */
+[data-theme='dark'] .drag-handle,
+.dark-theme .drag-handle {
+	background: var(--bg-primary);
+	color: var(--text-secondary);
+	border: 1px solid var(--border-color);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .drag-handle:hover,
+.dark-theme .drag-handle:hover {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border-color: var(--border-color);
+}
+
+/* Кнопка сворачивания/разворачивания карточки */
+.card-collapse-btn {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	width: 32px;
+	height: 32px;
+	border: none;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	z-index: 5;
+	opacity: 0;
+	transform: scale(0.8);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-card:hover .card-collapse-btn,
+.paid-feature-card:hover .card-collapse-btn {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.card-collapse-btn:hover {
+	background: var(--primary-color);
+
+	transform: scale(1.15);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-collapse-btn:active {
+	transform: scale(1.05);
+	transition: transform 0.1s ease;
+}
+
+.card-collapse-btn i {
+	font-size: 1rem;
+	transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	will-change: transform;
+}
+
+/* Анимация привлечения внимания при первом наведении на карточку */
+@keyframes pulseButton {
+	0%,
+	100% {
+		transform: scale(1);
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	}
+	50% {
+		transform: scale(1.08);
+		box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+	}
+}
+
+.analytics-card:hover .card-collapse-btn,
+.paid-feature-card:hover .card-collapse-btn {
+	animation: pulseButton 0.6s ease-out;
+}
+
+/* Эффект ripple при клике */
+.card-collapse-btn::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.5);
+	transform: translate(-50%, -50%);
+	transition:
+		width 0.6s,
+		height 0.6s;
+}
+
+.card-collapse-btn:active::before {
+	width: 100%;
+	height: 100%;
+	transition:
+		width 0s,
+		height 0s;
+}
+
+/* Свернутая карточка */
+.analytics-card.collapsed {
+	height: 100px !important;
+	min-height: auto;
+	max-height: 100px;
+	overflow: hidden;
+	padding-bottom: 1rem;
+	position: relative;
+}
+
+.paid-feature-card.collapsed {
+	height: 100px !important;
+	min-height: auto;
+	max-height: 100px;
+	overflow: hidden;
+	padding-bottom: 1rem;
+	position: relative;
+}
+
+/* Состояние анимации - убираем hover эффекты */
+.analytics-card.animating,
+.paid-feature-card.animating {
+	pointer-events: none;
+}
+
+.analytics-card.animating .card-collapse-btn,
+.paid-feature-card.animating .card-collapse-btn {
+	pointer-events: auto;
+}
+
+/* Градиент затухания для свернутых карточек */
+.analytics-card::after,
+.paid-feature-card::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 50px;
+	background: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0) 0%,
+		var(--bg-secondary) 90%
+	);
+	pointer-events: none;
+	z-index: 2;
+	opacity: 0;
+	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.analytics-card.collapsed::after,
+.paid-feature-card.collapsed::after {
+	opacity: 1;
+	transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+/* Темная тема для градиента */
+[data-theme='dark'] .analytics-card::after,
+[data-theme='dark'] .paid-feature-card::after,
+.dark-theme .analytics-card::after,
+.dark-theme .paid-feature-card::after {
+	background: linear-gradient(to bottom, transparent, var(--bg-secondary));
+}
+
+.analytics-card.collapsed .card-collapse-btn,
+.paid-feature-card.collapsed .card-collapse-btn {
+	opacity: 1;
+}
+
+.analytics-card.collapsed .card-collapse-btn i,
+.paid-feature-card.collapsed .card-collapse-btn i {
+	transform: rotate(180deg);
+}
+
+/* Контент карточки */
+.analytics-card-content {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	transition:
+		opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+		transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+	transform-origin: top center;
+	will-change: opacity, transform;
+}
+
+.analytics-card.collapsed .analytics-card-content,
+.paid-feature-card.collapsed .analytics-card-content {
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(-10px) scale(0.98);
+	transition:
+		opacity 0.25s cubic-bezier(0.4, 0, 1, 1),
+		transform 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Заголовок карточки - всегда видим */
+.analytics-card h3,
+.paid-feature-card h3 {
+	position: relative;
+	z-index: 1;
+	margin-bottom: 1rem;
+	padding-right: 120px; /* Увеличено для info-btn (32px) + drag-handle (32px) + collapse button (32px) + отступы */
+}
+
+/* Темная тема для кнопки сворачивания */
+[data-theme='dark'] .card-collapse-btn,
+.dark-theme .card-collapse-btn {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .card-collapse-btn:hover,
+.dark-theme .card-collapse-btn:hover {
+	background: var(--primary-color);
+	color: white;
+	border-color: var(--primary-color);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Темная тема - тени для карточек */
+[data-theme='dark'] .analytics-card,
+[data-theme='dark'] .paid-feature-card,
+.dark-theme .analytics-card,
+.dark-theme .paid-feature-card {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .analytics-card:hover,
+[data-theme='dark'] .paid-feature-card:hover,
+.dark-theme .analytics-card:hover,
+.dark-theme .paid-feature-card:hover {
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .analytics-card.collapsed,
+[data-theme='dark'] .paid-feature-card.collapsed,
+.dark-theme .analytics-card.collapsed,
+.dark-theme .paid-feature-card.collapsed {
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .analytics-card.collapsed:hover,
+[data-theme='dark'] .paid-feature-card.collapsed:hover,
+.dark-theme .analytics-card.collapsed:hover,
+.dark-theme .paid-feature-card.collapsed:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+   DRAG & DROP СТИЛИ
+   ======================================== */
+
+/* Карточка при перетаскивании */
+.sortable-ghost {
+	opacity: 0.4;
+	background: var(--primary-color) !important;
+	border: 2px dashed var(--primary-color) !important;
+}
+
+.sortable-drag {
+	opacity: 1;
+	cursor: grabbing !important;
+	transform: rotate(3deg) scale(1.05);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+	z-index: 9999;
+	transition: none !important;
+}
+
+/* Курсор при наведении на карточку */
+.analytics-card.sortable-item,
+.paid-feature-card.sortable-item {
+	cursor: grab;
+}
+
+.analytics-card.sortable-item:active,
+.paid-feature-card.sortable-item:active {
+	cursor: grabbing;
+}
+
+/* Placeholder при перетаскивании */
+.sortable-chosen {
+	background: var(--bg-tertiary);
+	border: 2px dashed var(--primary-color);
+	opacity: 0.5;
+}
+
+/* Анимация при вставке */
+.sortable-fallback {
+	opacity: 0;
+}
+
+/* Индикатор drop-зоны */
+.analytics-column.sortable-over {
+	background: rgba(0, 123, 255, 0.08);
+	border-radius: 12px;
+	padding: 0.5rem;
+	margin: -0.5rem;
+}
+
+[data-theme='dark'] .analytics-column.sortable-over,
+.dark-theme .analytics-column.sortable-over {
+	background: rgba(0, 123, 255, 0.12);
+}
+
+/* Старый код для drag-handle удален - используется новый код выше (строка 378) */
+
+/* Глобальный стиль при перетаскивании */
+body.is-dragging {
+	cursor: grabbing !important;
+	user-select: none;
+}
+
+body.is-dragging * {
+	cursor: grabbing !important;
+}
+
+/* Темная тема для drag & drop */
+[data-theme='dark'] .sortable-ghost,
+.dark-theme .sortable-ghost {
+	background: rgba(0, 123, 255, 0.3) !important;
+	border: 2px dashed rgba(0, 123, 255, 0.6) !important;
+}
+
+[data-theme='dark'] .sortable-chosen,
+.dark-theme .sortable-chosen {
+	background: var(--bg-primary);
+	border: 2px dashed rgba(0, 123, 255, 0.6);
+}
+
+[data-theme='dark'] .sortable-drag,
+.dark-theme .sortable-drag {
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+	.card-collapse-btn {
+		opacity: 1;
+		transform: scale(1);
+		width: 28px;
+		height: 28px;
+		top: 0.75rem;
+		right: 0.75rem;
+	}
+
+	.analytics-card.collapsed,
+	.paid-feature-card.collapsed {
+		height: 80px !important;
+		min-height: auto;
+		max-height: 80px;
+	}
+
+	.analytics-card h3,
+	.paid-feature-card h3 {
+		font-size: 1rem;
+		padding-right: 100px; /* Увеличено для info-btn + drag-handle */
+	}
+
+	.card-collapse-btn i {
+		font-size: 0.875rem;
+	}
+
+	/* Кнопка информации на мобильных */
+	.card-info-btn {
+		opacity: 0.5;
+		transform: scale(1);
+		width: 28px;
+		height: 28px;
+		top: 0.75rem;
+		right: 5.5rem;
+	}
+
+	/* Drag & Drop на мобильных - всегда видимый */
+	.drag-handle {
+		opacity: 0.5;
+		transform: scale(1);
+		width: 28px;
+		height: 28px;
+		top: 0.75rem;
+		right: 3rem;
+	}
+
+	.drag-handle:active {
+		opacity: 1;
+	}
+
+	.sortable-drag {
+		transform: rotate(2deg) scale(1.03);
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+	}
+
+	/* Увеличенная область для touch */
+	.analytics-column {
+		padding: 0.5rem;
+		margin: -0.5rem;
+	}
+}
+
+/* При наведении на карточку - изменяем фон внутренних блоков */
+.analytics-card:hover .rating-card,
+.analytics-card:hover
+	.text-center.p-2.border.rounded:not(.bg-primary):not(.text-white),
+.analytics-card:hover .metric-item,
+.analytics-card:hover .attention-card-item,
+.analytics-card:hover .form-control .rating-threshold-input,
+.analytics-card:hover .response-time-display,
+.analytics-card:hover .period-selector-wrapper,
+.analytics-card:hover .mode-selector .form-select,
+.analytics-card:hover .channel-item,
+.analytics-card:hover .user-item,
+.analytics-card:hover .common-rating,
+.analytics-card:hover .post-card,
+.analytics-card:hover .chart-container,
+.analytics-card:hover .locations-stats .location-item,
+.analytics-card:hover .analytics-card-content .topic-input-wrapper,
+.analytics-card:hover .analytics-card-content .rating-threshold-input,
+.paid-feature-card:hover .rating-card,
+.paid-feature-card:hover
+	.text-center.p-2.border.rounded:not(.bg-primary):not(.text-white),
+.paid-feature-card:hover .metric-item,
+.paid-feature-card:hover .attention-card,
+.paid-feature-card:hover .response-time-display,
+.paid-feature-card:hover .period-selector-wrapper,
+.paid-feature-card:hover .mode-selector,
+.paid-feature-card:hover .channel-item,
+.paid-feature-card:hover .user-item,
+.paid-feature-card:hover .posts-preview,
+.paid-feature-card:hover .platforms-selector,
+.paid-feature-card:hover .topic-input-wrapper .form-control,
+.paid-feature-card:hover .post-card {
+	background: var(--bg-primary) !important;
+	transition: background 0.3s ease;
+}
+
+/* Селектор платформы при наведении на карточку - primary фон */
+.analytics-card:hover .platform-selector-wrapper .form-select.platform-selector,
+.paid-feature-card:hover
+	.platform-selector-wrapper
+	.form-select.platform-selector {
+	background-color: var(--bg-primary) !important;
+	transition: background-color 0.3s ease;
+}
+
+.analytics-card:hover
+	.analytics-card-content
+	.topic-input-wrapper
+	.form-control,
+.analytics-card:hover
+	.analytics-card-content
+	.period-selector-wrapper
+	.form-control,
+.analytics-card:hover .posts-preview .post-item {
+	background: var(--bg-tertiary) !important;
+	transition: background 0.3s ease;
+}
+
+.analytics-card:hover .analytics-card-content .middle-rating-platforms {
+	background-color: var(--bg-tertiary) !important;
+}
+
+/* Таблицы при наведении */
+/* .analytics-card:hover .table thead,
+.analytics-card:hover .table tbody,
+.paid-feature-card:hover .table thead,
+.paid-feature-card:hover .table tbody {
+	background: var(--bg-primary) !important;
+	transition: background 0.3s ease;
+} */
+
+/* Строки таблицы при наведении на карточку */
+/* .analytics-card:hover .table tbody tr,
+.paid-feature-card:hover .table tbody tr {
+	background: transparent !important;
+} */
+
+/* =============================================================================
+   Таблица топ-участников - особые стили
+   ============================================================================= */
+
+/* Перебиваем общие стили из tables.css для top-users-table */
+.top-users-table tbody tr {
+	height: auto !important; /* Высота по контенту вместо фиксированной 160px */
+	min-height: auto !important;
+}
+
+.top-users-table tbody td {
+	height: auto !important; /* Высота по контенту вместо фиксированной 160px */
+	padding: 0.75rem 0.5rem !important; /* Компактный padding */
+	vertical-align: middle !important;
+	word-break: break-word;
+	max-height: none !important; /* Убираем ограничение max-height */
+}
+
+.top-users-table tbody td > * {
+	max-height: none !important; /* Убираем ограничение для содержимого */
+	overflow: visible !important;
+}
+
+/* Заголовки таблицы */
+.top-users-table thead th {
+	padding: 0.75rem 0.5rem !important;
+	font-size: 0.6rem !important;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	background: var(--bg-tertiary) !important;
+	color: var(--text-secondary) !important;
+	border-bottom: 2px solid var(--border-color) !important;
+	white-space: nowrap;
+}
+
+/* Первая колонка (номер) - минимальная ширина */
+.top-users-table thead th:first-child,
+.top-users-table tbody td:first-child {
+	width: 40px;
+	text-align: center;
+	font-weight: 600;
+	color: var(--text-secondary);
+}
+
+/* Колонка с участником */
+.top-users-table tbody td:nth-child(2) {
+	font-weight: 500;
+	color: var(--text-primary);
+	max-width: 200px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Колонка с платформой */
+.top-users-table tbody td:nth-child(3) {
+	width: 100px;
+	text-align: center;
+}
+
+/* Колонка с количеством комментариев */
+.top-users-table tbody td:nth-child(4) {
+	width: 120px;
+	text-align: center;
+	font-weight: 600;
+	color: var(--primary-color);
+}
+
+/* Hover эффект для строк */
+.top-users-table tbody tr:hover {
+	background: var(--bg-primary) !important;
+	transition: background 0.2s ease;
+}
+
+/* Badge для платформы */
+.top-users-table .badge {
+	padding: 0.35rem 0.65rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	border-radius: 6px;
+}
+
+/* Темная тема */
+[data-theme='dark'] .top-users-table thead th,
+.dark-theme .top-users-table thead th {
+	background: var(--bg-secondary) !important;
+}
+
+/* Также применяем к результирующим областям и списку карточек */
+.analytics-card:hover .result-area,
+.analytics-card:hover .paid-result,
+.paid-feature-card:hover .result-area,
+.paid-feature-card:hover .paid-result,
+.paid-feature-card:hover .attention-cards-list {
+	background: var(--bg-primary) !important;
+	transition: background 0.3s ease;
+}
+
+.paid-feature-card h3,
+.analytics-card h3 {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+	padding-right: 120px; /* Защита от перекрытия иконками (info-btn + drag-handle + collapse-btn) */
+}
+
+.paid-feature-card .text-muted.small,
+.analytics-card .text-muted.small {
+	font-size: 0.85rem;
+	margin-bottom: 1rem;
+}
+
+/* Области результатов */
+.result-area {
+	background: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	padding: 1rem;
+	animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.result-area h5 {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.75rem;
+}
+
+/* Селектор периода */
+.period-selector-wrapper {
+	background: var(--bg-tertiary);
+	padding: 0.75rem;
+	border-radius: 8px;
+}
+
+.period-selector-wrapper label {
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+}
+
+#topics-cloud-period {
+	cursor: pointer !important;
+}
+
+.period-selector-wrapper .form-control {
+	background: var(--bg-primary) !important;
+}
+
+.period-selector {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	font-size: 0.9rem;
+}
+
+/* Кнопки платных функций */
+.btn-paid {
+	background: linear-gradient(135deg, #28a745, #20c997) !important;
+	color: white !important;
+	border: none !important;
+	padding: 0.75rem 1.25rem;
+	border-radius: 10px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+}
+
+.btn-paid:hover {
+	background: linear-gradient(135deg, #20cc48, #1fca97) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+	color: white !important;
+}
+
+.btn-paid.btn-danger {
+	background: -webkit-linear-gradient(
+		90deg,
+		#000000,
+		#731212,
+		#8a0303
+	) !important;
+	background: linear-gradient(90deg, #000000, #731212, #8a0303) !important;
+	box-shadow: 0 2px 8px rgba(220, 53, 69, 0.25);
+	color: white !important;
+}
+
+.btn-paid.btn-danger:hover {
+	background: linear-gradient(90deg, #000000, #b21b1b, #8a0303) !important;
+	box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+	color: white !important;
+}
+
+.paid-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+/* Исправление цветов кнопок в светлой теме */
+:root:not([data-theme='dark']) .btn-primary {
+	background-color: #667eea !important;
+	border-color: #667eea !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-primary:hover {
+	background-color: #5568d3 !important;
+	border-color: #5568d3 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-success {
+	background-color: #28a745 !important;
+	border-color: #28a745 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-success:hover {
+	background-color: #218838 !important;
+	border-color: #218838 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-info {
+	background-color: #17a2b8 !important;
+	border-color: #17a2b8 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-info:hover {
+	background-color: #138496 !important;
+	border-color: #138496 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-warning {
+	background-color: #ffc107 !important;
+	border-color: #ffc107 !important;
+	color: #212529 !important;
+}
+
+:root:not([data-theme='dark']) .btn-warning:hover {
+	background-color: #e0a800 !important;
+	border-color: #e0a800 !important;
+	color: #212529 !important;
+}
+
+:root:not([data-theme='dark']) .btn-danger {
+	background-color: #dc3545 !important;
+	border-color: #dc3545 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-danger:hover {
+	background-color: #c82333 !important;
+	border-color: #c82333 !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-secondary {
+	background-color: #6c757d !important;
+	border-color: #6c757d !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-secondary:hover {
+	background-color: #5a6268 !important;
+	border-color: #5a6268 !important;
+	color: white !important;
+}
+
+/* Outline кнопки в светлой теме */
+:root:not([data-theme='dark']) .btn-outline-primary {
+	background-color: transparent !important;
+	border-color: #667eea !important;
+	color: #667eea !important;
+}
+
+:root:not([data-theme='dark']) .btn-outline-primary:hover {
+	background-color: #667eea !important;
+	border-color: #667eea !important;
+	color: white !important;
+}
+
+:root:not([data-theme='dark']) .btn-outline-success {
+	background-color: transparent !important;
+	border-color: #28a745 !important;
+	color: #28a745 !important;
+}
+
+:root:not([data-theme='dark']) .btn-outline-success:hover {
+	background-color: #28a745 !important;
+	border-color: #28a745 !important;
+	color: white !important;
+}
+
+/* Цветовые схемы для карточек метрик "Обработано" и "Найдено" */
+.metric-card.processed {
+	border-left: 3px solid #28a745;
+	background: #d4edda;
+}
+
+.metric-card.processed .metric-value,
+.metric-card.processed .metric-label {
+	color: #000 !important;
+}
+
+.metric-card.processed .metric-icon {
+	color: #28a745 !important;
+}
+
+.metric-card.found {
+	border-left: 3px solid #17a2b8;
+	background: #d1ecf1;
+}
+
+.metric-card.found .metric-value,
+.metric-card.found .metric-label {
+	color: #000 !important;
+}
+
+.metric-card.found .metric-icon {
+	color: #17a2b8 !important;
+}
+
+/* Темная тема - сохраняем оригинальные светлые фоны для каждой карточки */
+[data-theme='dark'] .metric-card.balance,
+[data-theme='dark'] .metric-card.week {
+	background: #e6f1fd;
+}
+
+[data-theme='dark'] .metric-card.today,
+[data-theme='dark'] .metric-card.pending {
+	background: #edeefc;
+}
+
+[data-theme='dark'] .metric-card.processed {
+	background: #d4edda;
+}
+
+[data-theme='dark'] .metric-card.found {
+	background: #d1ecf1;
+}
+
+[data-theme='dark'] .metric-card.balance .metric-value,
+[data-theme='dark'] .metric-card.balance .metric-label,
+[data-theme='dark'] .metric-card.balance .metric-icon,
+[data-theme='dark'] .metric-card.today .metric-value,
+[data-theme='dark'] .metric-card.today .metric-label,
+[data-theme='dark'] .metric-card.today .metric-icon,
+[data-theme='dark'] .metric-card.week .metric-value,
+[data-theme='dark'] .metric-card.week .metric-label,
+[data-theme='dark'] .metric-card.week .metric-icon,
+[data-theme='dark'] .metric-card.pending .metric-value,
+[data-theme='dark'] .metric-card.pending .metric-label,
+[data-theme='dark'] .metric-card.pending .metric-icon {
+	color: #000 !important;
+}
+
+[data-theme='dark'] .metric-card.processed {
+	background: #d4edda;
+}
+
+[data-theme='dark'] .metric-card.processed .metric-value,
+[data-theme='dark'] .metric-card.processed .metric-label {
+	color: #000 !important;
+}
+
+[data-theme='dark'] .metric-card.processed .metric-icon {
+	color: #28a745 !important;
+}
+
+[data-theme='dark'] .metric-card.found {
+	background: #d1ecf1;
+}
+
+[data-theme='dark'] .metric-card.found .metric-value,
+[data-theme='dark'] .metric-card.found .metric-label {
+	color: #000 !important;
+}
+
+[data-theme='dark'] .metric-card.found .metric-icon {
+	color: #17a2b8 !important;
+}
+
+/* Подключенные каналы */
+.channels-stats {
+	display: flex;
+	gap: 1rem;
+}
+
+.channel-item {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.channel-item:hover {
+	background: var(--bg-primary);
+	transform: translateY(-2px);
+}
+
+.channel-icon {
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5rem;
+	color: var(--text-primary);
+}
+
+.channel-info {
+	flex: 1;
+}
+
+.channel-label {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+
+.channel-count {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+/* Кликабельные метрики */
+.metrics-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.metric-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+	transform: translateX(-5px);
+	background: var(--bg-primary);
+}
+
+.metric-item .metric-icon {
+	width: 35px;
+	height: 35px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	font-size: 1.2rem;
+	color: var(--text-primary);
+}
+
+.metric-item .metric-content {
+	flex: 1;
+}
+
+.metric-item .metric-label {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+
+.metric-item .metric-value {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.metric-item .metric-hint {
+	font-size: 0.8rem;
+	color: var(--text-secondary);
+	margin-top: 0.15rem;
+}
+
+.metric-item .bi-chevron-right {
+	color: var(--text-secondary);
+	opacity: 0.5;
+	transition: opacity 0.3s ease;
+}
+
+.metric-item:hover .bi-chevron-right {
+	opacity: 1;
+}
+
+.clickable-metric {
+	cursor: pointer;
+}
+
+.negative-metric {
+	align-items: center;
+	gap: 1rem;
+	padding: 1rem;
+	background: rgba(220, 53, 69, 0.08);
+	border: 1px solid rgba(220, 53, 69, 0.2);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.negative-metric:hover {
+	background: rgba(220, 53, 69, 0.12);
+	border-color: rgba(220, 53, 69, 0.35);
+}
+
+.negative-metric .metric-icon {
+	background: rgba(220, 53, 69, 0.15);
+	color: #dc3545;
+	font-size: 1.4rem;
+}
+
+.negative-metric-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	line-height: 1.1;
+}
+
+/* Скорость реакции */
+.mode-selector {
+	margin-bottom: 1rem;
+}
+
+.mode-selector .form-select {
+	cursor: pointer;
+}
+
+/* Лейблы форм в карточках аналитики */
+.analytics-card .form-label,
+.analytics-card .form-label.small {
+	color: var(--text-secondary) !important;
+}
+
+.modal-body .mb-3 .form-label {
+	color: var(--text-secondary) !important;
+}
+
+#deleted-type-filter {
+	cursor: pointer;
+}
+
+.tonality-filters {
+	background: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	padding: 0.75rem;
+}
+
+.tonality-custom-range .form-control[readonly] {
+	background-color: var(--bg-primary);
+}
+
+#deleted-spam-platform-filter,
+#deleted-spam-username-filter {
+	background: var(--bg-tertiary);
+}
+
+.deleted-reviews-table {
+	table-layout: auto;
+}
+
+.deleted-reviews-table .col-review,
+.deleted-reviews-table td.deleted-col-review {
+	width: 45%;
+	min-width: 260px;
+}
+
+.deleted-reviews-table .col-reason,
+.deleted-reviews-table .col-type,
+.deleted-reviews-table td.deleted-col-reason,
+.deleted-reviews-table td.deleted-col-type {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.deleted-reviews-table td.deleted-col-reason .badge {
+	white-space: normal;
+}
+
+.response-time-display {
+	text-align: center;
+	padding: 1.5rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+.response-value {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.response-label {
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+	margin-top: 0.25rem;
+}
+
+/* Облако тем */
+.cloud-visualization {
+	min-height: 200px;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	padding: 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.topics-details {
+	margin-top: 1rem;
+}
+
+.topic-section {
+	margin-bottom: 1rem;
+}
+
+.topic-section h6 {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+}
+
+.topic-section ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.topic-section ul li {
+	padding: 0.25rem 0;
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+}
+
+/* Списки */
+.leaders-list,
+.recommendations-list,
+.threats-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.leaders-list li,
+.recommendations-list li {
+	padding: 0.75rem;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	margin-bottom: 0.5rem;
+	border-left: 3px solid #007bff;
+}
+
+.threats-list .threat-item {
+	padding: 1rem;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	margin-bottom: 0.75rem;
+	border-left: 3px solid #dc3545;
+}
+
+/* Посты превью */
+.posts-preview {
+	min-height: 150px;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	padding: 1rem;
+	transition: all 0.3s ease-in-out;
+}
+
+.post-item {
+	padding: 0.75rem;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	margin-bottom: 0.5rem;
+	transition: all 0.3s ease;
+}
+
+.post-item:hover {
+	transform: translateX(5px);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-stats {
+	display: grid;
+	gap: 0.45rem;
+	padding: 0.75rem 0.9rem;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.post-stats .small {
+	margin: 0;
+	color: var(--text-secondary);
+	line-height: 1.35;
+}
+
+.post-stats strong {
+	color: var(--text-primary);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.post-stats .bi-info-circle {
+	color: var(--text-muted, var(--text-secondary)) !important;
+}
+
+/* График прогноза */
+.forecast-info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* Индикатор статуса оплаты */
+.paid-status-badge {
+	display: inline-block;
+	padding: 0.25rem 0.75rem;
+	border-radius: 12px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	margin-left: 0.5rem;
+}
+
+.paid-status-badge.paid {
+	background: #d4edda;
+	color: #155724;
+}
+
+.paid-status-badge.unpaid {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+/* ============ Вкладка Отзывы: трёхколоночная сетка ============ */
+
+.reviews-analytics-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+/* Карточки худшего/лучшего рейтинга */
+.rating-cards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-top: 0.75rem;
+}
+
+.rating-card {
+	padding: 1rem;
+	border-radius: 8px;
+	border: 1px solid var(--border-color);
+	background: var(--bg-tertiary);
+}
+
+.rating-card.worst {
+	border-left: 3px solid #dc3545;
+}
+
+.rating-card.best {
+	border-left: 3px solid #28a745;
+}
+
+.rating-card h6 {
+	font-size: 0.9rem;
+	margin: 0.5rem 0 0.25rem;
+	color: var(--text-primary);
+}
+
+.common-rating {
+	color: var(--text-primary) !important;
+}
+
+.common-rating .small {
+	color: var(--text-secondary) !important;
+}
+
+/* Карточки, заслуживающие внимания */
+.attention-cards-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	max-height: 400px;
+	overflow-y: auto;
+}
+
+.attention-card-item {
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	border-left: 3px solid #ffc107;
+}
+
+.attention-card-item h6 {
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--text-primary);
+}
+
+.attention-card-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+}
+
+.attention-card-rating {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.rating-threshold-input {
+	width: 120px;
+	display: inline-block;
+}
+
+.rating-distribution {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+}
+
+.recommendation {
+	margin-top: 0.5rem;
+}
+
+/* Скорость реакции */
+.response-time-display {
+	text-align: center;
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+.response-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--primary-color);
+}
+
+.response-label {
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+	margin-top: 0.25rem;
+}
+
+/* Подключенные точки */
+.locations-stats {
+	display: flex;
+	gap: 1rem;
+}
+
+.location-item {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.location-item:hover {
+	background: var(--bg-primary);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.location-icon {
+	font-size: 1.5rem;
+	color: var(--primary-color);
+}
+
+.location-info {
+	flex: 1;
+}
+
+.location-label {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	margin-bottom: 0.25rem;
+}
+
+.location-count {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+/* Платные функции - результаты */
+.topic-section {
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+.topic-section h6 {
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin-bottom: 0.75rem;
+	color: var(--text-primary);
+}
+
+.topic-section ul {
+	margin: 0;
+	padding-left: 1.5rem;
+}
+
+.topic-section li {
+	margin-bottom: 0.5rem;
+	color: var(--text-secondary);
+}
+
+/* Селектор месяцев для глубокого анализа */
+#deep-analysis-months {
+	min-height: 120px;
+}
+
+#deep-analysis-months option {
+	padding: 0.5rem;
+}
+
+/* Общие стили для чекбоксов в аналитике */
+.analytics-container .form-check .form-check-input {
+	float: none;
+	margin-left: 0;
+	margin-right: 0.5rem;
+	cursor: pointer;
+}
+
+.analytics-container .form-check-label {
+	margin-left: 0;
+	cursor: pointer;
+}
+
+/* Платформы для прогноза */
+.platforms-selector {
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+.platforms-selector .form-check {
+	padding: 0.5rem;
+}
+
+.forecast-info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.75rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+/* ============ Кросс-аналитика ============ */
+
+.cross-analytics-container {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	max-width: 1200px;
+	margin: 1.5rem auto 0;
+}
+
+.topic-input-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1rem;
+	background: var(--bg-tertiary);
+	border-radius: 8px;
+}
+
+.topic-input-wrapper input[type='text'],
+.topic-input-wrapper input[type='number'] {
+	background: var(--bg-primary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+}
+
+.topic-input-wrapper .form-control::placeholder {
+	color: var(--text-secondary);
+}
+
+.topic-input-wrapper .form-control {
+	background-color: var(--bg-primary) !important;
+}
+
+/* Таблица для повторяющихся проблем */
+#problems-table-body td {
+	vertical-align: middle;
+}
+
+.tonality-summary {
+	background: var(--bg-tertiary);
+}
+
+.quotes-section ul {
+	padding-left: 1.5rem;
+}
+
+.quotes-section li {
+	margin-bottom: 0.5rem;
+	line-height: 1.6;
+}
+
+.ai-analysis {
+	background: var(--bg-tertiary) !important;
+}
+
+[data-theme='dark'] .ai-analysis {
+	background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Индикаторы оплаты */
+.paid-indicator {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.25rem 0.75rem;
+	border-radius: 12px;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.paid-indicator.paid {
+	background: #d4edda;
+	color: #155724;
+}
+
+.paid-indicator.pending {
+	background: #fff3cd;
+	color: #856404;
+}
+
+[data-theme='dark'] .paid-indicator.paid {
+	background: rgba(40, 167, 69, 0.2);
+	color: #7eca9c;
+}
+
+[data-theme='dark'] .paid-indicator.pending {
+	background: rgba(255, 193, 7, 0.2);
+	color: #ffdb7d;
+}
+
+/* ============================================
+   КАСТОМНЫЕ МОДАЛЬНЫЕ ОКНА (ТОЛЬКО ДЛЯ АНАЛИТИКИ)
+============================================ */
+
+.analytics-container {
+	position: relative;
+	isolation: isolate;
+}
+
+/* Backdrop только для области аналитики */
+.analytics-modal-backdrop {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 1040;
+	backdrop-filter: blur(4px);
+}
+
+.analytics-modal-backdrop.show {
+	display: block;
+}
+
+/* Модальное окно внутри аналитики */
+.analytics-modal {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1050;
+	width: 90%;
+	max-width: 800px;
+	max-height: 80vh;
+	overflow: hidden;
+}
+
+.analytics-modal.show {
+	display: block;
+	animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -60%);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%);
+	}
+}
+
+/* Старый стиль для совместимости */
+.analytics-modal .modal-content {
+	background: var(--bg-primary);
+	border-radius: 16px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+	border: 1px solid var(--border-color);
+	max-height: 85vh;
+	display: flex;
+	flex-direction: column;
+	animation: modalFadeIn 0.25s ease-out;
+}
+
+/* Заголовок модального окна */
+.analytics-modal .modal-header,
+.analytics-modal .analytics-modal-content .modal-header {
+	padding: 1.5rem 2rem;
+	border-bottom: 1px solid var(--border-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-shrink: 0;
+	background: var(--bg-primary);
+	position: relative;
+}
+
+/* Заголовок */
+.analytics-modal .modal-title,
+.analytics-modal .analytics-modal-content .modal-title {
+	font-size: 1.375rem;
+	font-weight: 600;
+	margin: 0;
+	color: var(--text-primary);
+	line-height: 1.2;
+	flex: 1;
+	padding-right: 1rem; /* Отступ от кнопок */
+}
+
+/* Контейнер для кнопок - используем flex вместо absolute */
+.analytics-modal .modal-header-buttons {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.analytics-modal .modal-action-btn {
+	height: 32px;
+	padding: 0 0.75rem;
+	border-radius: 8px;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	color: var(--text-primary);
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.analytics-modal .modal-action-btn:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--text-secondary);
+}
+
+.analytics-modal .modal-action-btn:disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+
+/* Кнопка минимизации (слева от кнопки закрытия) */
+.analytics-modal .modal-minimize {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: transparent;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	color: var(--text-secondary);
+	font-size: 1rem;
+	padding: 0;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.analytics-modal .modal-minimize:hover {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+}
+
+.analytics-modal .modal-minimize:active {
+	transform: scale(0.9);
+}
+
+/* Кнопка закрытия (в самом правом верхнем углу) */
+.analytics-modal .modal-close,
+.analytics-modal .analytics-modal-content .modal-close {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: transparent;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	color: var(--text-secondary);
+	font-size: 1.25rem;
+	padding: 0;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.analytics-modal .modal-close:hover,
+.analytics-modal .analytics-modal-content .modal-close:hover {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	transform: rotate(90deg);
+}
+
+.analytics-modal .modal-close:active {
+	transform: scale(0.9) rotate(90deg);
+}
+
+/* Тело модального окна */
+.analytics-modal .modal-body,
+.analytics-modal .analytics-modal-content .modal-body {
+	overflow-y: auto;
+	flex: 1;
+	background: var(--bg-primary);
+}
+
+/* Кастомный скроллбар */
+.analytics-modal .modal-body::-webkit-scrollbar,
+.analytics-modal .analytics-modal-content .modal-body::-webkit-scrollbar {
+	width: 8px;
+}
+
+.analytics-modal .modal-body::-webkit-scrollbar-track,
+.analytics-modal .analytics-modal-content .modal-body::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.analytics-modal .modal-body::-webkit-scrollbar-thumb,
+.analytics-modal .analytics-modal-content .modal-body::-webkit-scrollbar-thumb {
+	background: var(--border-color);
+	border-radius: 4px;
+}
+
+.analytics-modal .modal-body::-webkit-scrollbar-thumb:hover,
+.analytics-modal
+	.analytics-modal-content
+	.modal-body::-webkit-scrollbar-thumb:hover {
+	background: var(--text-secondary);
+}
+
+/* Футер модального окна */
+.analytics-modal .modal-footer {
+	padding: 1.5rem 1.5rem;
+	padding-bottom: 1.5rem;
+	border-top: 1px solid var(--border-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem;
+	flex-shrink: 0;
+}
+
+/* Футер с информацией о кэше */
+#analysis-modal-footer {
+	padding: 1.5rem;
+	padding-bottom: 1.5rem;
+	display: flex;
+	align-items: center;
+}
+
+#analysis-modal-footer .d-flex {
+	gap: 1rem;
+	align-items: center;
+}
+
+#analysis-modal-footer .update-recommendation {
+	display: flex;
+	align-items: center;
+}
+
+#analysis-modal-footer .update-button {
+	display: flex;
+	align-items: center;
+}
+
+/* Размеры модальных окон */
+.analytics-modal.modal-sm {
+	max-width: 400px;
+}
+
+.analytics-modal.modal-lg {
+	max-width: 900px;
+}
+
+.analytics-modal.modal-xl {
+	max-width: 1200px;
+	width: 95%;
+}
+
+/* Темная тема */
+[data-theme='dark'] .analytics-modal .modal-content {
+	background: var(--bg-primary);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .analytics-modal-backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================================================== */
+/* МИНИМИЗИРОВАННЫЙ ВИДЖЕТ АНАЛИЗА */
+/* ========================================================================== */
+
+.analysis-minimized-widget {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	background: var(--bg-tertiary);
+	border-radius: 12px;
+	padding: 0.75rem 1rem;
+	box-shadow:
+		0 4px 20px rgba(0, 0, 0, 0.15),
+		0 0 0 1px var(--border-color);
+	display: none;
+	align-items: center;
+	gap: 1rem;
+	z-index: 9999;
+	min-width: 280px;
+	max-width: 320px;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	animation: slideInFromRight 0.4s ease-out;
+}
+
+@keyframes slideInFromRight {
+	from {
+		transform: translateX(400px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+.analysis-minimized-widget:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		0 6px 24px rgba(0, 0, 0, 0.2),
+		0 0 0 1px var(--border-color);
+}
+
+.analysis-minimized-widget.show {
+	display: flex;
+}
+
+.widget-content {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.widget-header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+}
+
+.widget-icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: linear-gradient(
+		135deg,
+		var(--primary-color),
+		var(--primary-hover)
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.widget-icon i {
+	color: white;
+	font-size: 1.1rem;
+}
+
+.widget-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.widget-title {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.25rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.widget-status {
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.widget-status .spinner-border-sm {
+	width: 12px;
+	height: 12px;
+	border-width: 2px;
+}
+
+.widget-close {
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	background: transparent;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	color: var(--text-secondary);
+	font-size: 1rem;
+	padding: 0;
+	line-height: 1;
+	flex-shrink: 0;
+	opacity: 0.6;
+}
+
+.widget-close:hover {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	opacity: 1;
+	transform: scale(1.1);
+}
+
+/* Статусы виджета */
+.widget-status.loading {
+	color: var(--primary-color);
+}
+
+.widget-status.success {
+	color: #28a745;
+}
+
+.widget-status.success .spinner-border {
+	display: none;
+}
+
+.widget-status.error {
+	color: #dc3545;
+}
+
+.widget-status.error .spinner-border {
+	display: none;
+}
+
+/* Темная тема */
+[data-theme='dark'] .analysis-minimized-widget {
+	background: var(--bg-secondary);
+	box-shadow:
+		0 4px 20px rgba(0, 0, 0, 0.4),
+		0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .analysis-minimized-widget:hover {
+	box-shadow:
+		0 6px 24px rgba(0, 0, 0, 0.5),
+		0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================================================== */
+/* ВКЛАДКА: История анализов */
+/* ========================================================================== */
+
+.history-section {
+	padding: 0;
+}
+
+.history-container-inner {
+	max-width: 100%;
+}
+
+.history-header-stats {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.stat-card-small {
+	background: var(--bg-tertiary);
+	border-radius: 12px;
+	padding: 1.25rem 2rem;
+	text-align: center;
+	border: 1px solid var(--border-color);
+	box-shadow: var(--box-shadow);
+	transition: all 0.3s ease;
+	min-width: 150px;
+}
+
+.stat-card-small:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card-small .stat-value {
+	font-size: 1.75rem;
+	font-weight: 700;
+	color: var(--accent-color);
+	margin-bottom: 0.25rem;
+}
+
+.stat-card-small .stat-label {
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+
+#analyses-grid-container .analysis-card {
+	background: var(--bg-tertiary);
+	border-radius: 12px;
+	padding: 1.25rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	border: 2px solid var(--border-color);
+	height: 100%;
+}
+
+#analyses-grid-container .analysis-card:hover {
+	border-color: var(--accent-color);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.2);
+}
+
+.analysis-card.expired {
+	opacity: 0.7;
+	border-color: #dc3545 !important;
+}
+
+.analysis-card.expired::before {
+	content: 'Истёк';
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: #dc3545;
+	color: white;
+	padding: 4px 10px;
+	border-radius: 12px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.analysis-title {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin-bottom: 0.75rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: start;
+}
+
+.analysis-cost-badge {
+	background: var(--accent-color);
+	color: var(--text-primary);
+	padding: 4px 12px;
+	border-radius: 16px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.analysis-platforms {
+	display: flex;
+	gap: 0.375rem;
+	flex-wrap: wrap;
+	margin-bottom: 0.75rem;
+}
+
+.analysis-platform-badge {
+	background: rgba(var(--accent-rgb), 0.1);
+	color: var(--accent-color);
+	padding: 4px 10px;
+	border-radius: 6px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.analysis-platform-badge.platform-vk {
+	background: linear-gradient(135deg, #0077ff, #0088ff);
+	color: white;
+	box-shadow: 0 2px 4px rgba(0, 119, 255, 0.2);
+}
+
+.analysis-platform-badge.platform-tg {
+	background: linear-gradient(135deg, #0088cc, #229ed9);
+	color: white;
+	box-shadow: 0 2px 4px rgba(0, 136, 204, 0.2);
+}
+
+.analysis-platform-badge i {
+	font-size: 0.875rem;
+}
+
+.analysis-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border-color);
+}
+
+.analysis-meta-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.875rem;
+	gap: 1rem;
+}
+
+.analysis-meta-label {
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+
+.analysis-meta-value {
+	color: var(--text-primary);
+	font-weight: 600;
+	text-align: right;
+}
+
+.analysis-preview {
+	margin-top: 0.75rem;
+	padding: 0.875rem;
+	background: var(--bg-secondary);
+	border-radius: 8px;
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+	line-height: 1.5;
+	max-height: 60px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	line-clamp: 3;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* ========================================================================== */
+/* МОДАЛЬНОЕ ОКНО ИСТОРИИ АНАЛИЗОВ - Минималистичный стиль */
+/* ========================================================================== */
+
+.analytics-modal-content {
+	position: relative;
+	background: var(--bg-primary);
+	border-radius: 16px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+	border: 1px solid var(--border-color);
+	overflow: hidden;
+	max-height: 85vh;
+	display: flex;
+	flex-direction: column;
+	animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Светлая тема - еще более легкая тень */
+[data-theme='light'] .analytics-modal-content {
+	box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+	border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Темная тема - деликатная тень */
+[data-theme='dark'] .analytics-modal-content {
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Дублирующие стили для .modal-header и .modal-title удалены - используются общие стили выше */
+
+.analytics-modal-content .modal-body {
+	overflow-y: auto;
+	flex: 1;
+	background: var(--bg-primary);
+}
+
+/* Кастомный скроллбар для модального окна */
+.analytics-modal-content .modal-body::-webkit-scrollbar {
+	width: 8px;
+}
+
+.analytics-modal-content .modal-body::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.analytics-modal-content .modal-body::-webkit-scrollbar-thumb {
+	background: var(--border-color);
+	border-radius: 4px;
+}
+
+.analytics-modal-content .modal-body::-webkit-scrollbar-thumb:hover {
+	background: var(--text-secondary);
+}
+
+/* Контент результата анализа */
+.analysis-result-content {
+	margin-top: 1.5rem;
+}
+
+.analysis-result-content h3,
+.analysis-result-content h4 {
+	color: var(--text-primary);
+	margin-top: 1.5rem;
+	margin-bottom: 0.75rem;
+	font-weight: 600;
+}
+
+.analysis-result-content h3 {
+	font-size: 1.125rem;
+}
+
+.analysis-result-content h4 {
+	font-size: 1rem;
+}
+
+.analysis-result-content p {
+	color: var(--text-primary);
+	line-height: 1.6;
+	margin-bottom: 0.75rem;
+}
+
+.analysis-result-content .user-card,
+.analysis-result-content .leader-card {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	padding: 1.25rem;
+	margin-bottom: 1rem;
+	transition: all 0.2s ease;
+}
+
+.analysis-result-content .user-card:hover,
+.analysis-result-content .leader-card:hover {
+	border-color: var(--accent-color);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.analysis-result-content .user-name,
+.analysis-result-content .leader-name {
+	font-weight: 600;
+	color: var(--text-primary);
+	font-size: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+.analysis-result-content .user-reason,
+.analysis-result-content .leader-reason {
+	color: var(--text-secondary);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+/* Стили для глубокого анализа */
+.analysis-section {
+	margin-bottom: 1.5rem;
+}
+
+.analysis-item {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	line-height: 1.6;
+	transition: all 0.2s ease;
+}
+
+.analysis-item:hover {
+	border-color: var(--accent-color);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.analysis-result-content h5 {
+	color: var(--text-primary);
+	font-weight: 600;
+	margin-bottom: 1rem;
+	font-size: 1.125rem;
+}
+
+.analysis-result-content h5 i {
+	margin-right: 0.5rem;
+}
+
+/* Минималистичный backdrop - полупрозрачный без градиентов */
+.analytics-modal-backdrop {
+	background: rgba(255, 255, 255, 0.7) !important;
+	backdrop-filter: blur(8px) !important;
+	transition:
+		opacity 0.2s ease-out,
+		backdrop-filter 0.2s ease-out !important;
+}
+
+.analytics-modal-backdrop.show {
+	animation: backdropFadeIn 0.2s ease-out;
+}
+
+@keyframes backdropFadeIn {
+	from {
+		opacity: 0;
+		backdrop-filter: blur(0px);
+	}
+	to {
+		opacity: 1;
+		backdrop-filter: blur(8px);
+	}
+}
+
+[data-theme='dark'] .analytics-modal-backdrop {
+	background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Бейджи платформ в модальном окне */
+.analytics-modal-content .analysis-platform-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.25rem 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	border-radius: 6px;
+	background: var(--accent-color);
+	color: white;
+	letter-spacing: 0.025em;
+}
+
+.analytics-modal-content .analysis-platform-badge.platform-vk {
+	background: linear-gradient(135deg, #0077ff, #0088ff);
+	box-shadow: 0 2px 4px rgba(0, 119, 255, 0.2);
+}
+
+.analytics-modal-content .analysis-platform-badge.platform-tg {
+	background: linear-gradient(135deg, #0088cc, #229ed9);
+	box-shadow: 0 2px 4px rgba(0, 136, 204, 0.2);
+}
+
+.analytics-modal-content .analysis-platform-badge i {
+	font-size: 0.875rem;
+}
+
+/* Бейдж стоимости */
+.analytics-modal-content .analysis-cost-badge {
+	display: inline-block;
+	padding: 0.375rem 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	border-radius: 8px;
+	background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+	color: var(--text-primary);
+	box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+}
+
+/* Улучшение отображения дат */
+.analytics-modal-content .text-muted {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	font-size: 0.875rem;
+	color: var(--text-secondary) !important;
+}
+
+.analytics-modal-content .text-muted i {
+	opacity: 0.7;
+}
+
+/* Responsive для модального окна */
+@media (max-width: 768px) {
+	.analytics-modal-content {
+		border-radius: 12px;
+		max-height: 90vh;
+	}
+
+	.analytics-modal-content .modal-header {
+		padding: 1.25rem 1.5rem;
+	}
+
+	.analytics-modal-content .modal-title {
+		font-size: 1.125rem;
+		padding-right: 0.75rem;
+	}
+
+	.analytics-modal-content .modal-body {
+		padding: 1.5rem;
+	}
+
+	/* Адаптация кнопок для мобильных */
+	.analytics-modal .modal-header-buttons {
+		gap: 0.375rem;
+	}
+
+	.analytics-modal .modal-minimize,
+	.analytics-modal .modal-close,
+	.analytics-modal-content .modal-close {
+		width: 28px;
+		height: 28px;
+		font-size: 0.875rem;
+	}
+
+	.analytics-modal .modal-close {
+		font-size: 1rem;
+	}
+}
+
+/* ========================================================================== */
+/* ТАБЛИЦА СТОИМОСТИ В МОДАЛЬНОМ ОКНЕ ИНФОРМАЦИИ О КАРТОЧКЕ */
+/* ========================================================================== */
+
+.analytics-modal-content .card-cost-table,
+.analytics-modal .card-cost-table,
+.card-cost-table {
+	width: 100% !important;
+	margin: 0 !important;
+	border-collapse: collapse !important;
+	table-layout: fixed !important;
+}
+
+.analytics-modal-content .card-cost-table thead th,
+.analytics-modal .card-cost-table thead th,
+.card-cost-table thead th {
+	padding: 0.5rem 0.75rem !important;
+	font-size: 0.875rem !important;
+	font-weight: 600 !important;
+	text-align: center !important;
+	background: var(--bg-tertiary) !important;
+	border: 1px solid var(--border-color) !important;
+	white-space: nowrap !important;
+	vertical-align: middle !important;
+	line-height: 1.3 !important;
+	height: auto !important;
+	min-height: auto !important;
+	max-height: none !important;
+}
+
+.analytics-modal-content .card-cost-table.table-sm thead th,
+.analytics-modal .card-cost-table.table-sm thead th,
+.card-cost-table.table-sm thead th {
+	padding: 0.5rem 0.75rem !important;
+}
+
+.analytics-modal-content .card-cost-table tbody td,
+.analytics-modal .card-cost-table tbody td,
+.card-cost-table tbody td {
+	padding: 0.4rem 0.75rem !important;
+	font-size: 0.875rem !important;
+	text-align: center !important;
+	border: 1px solid var(--border-color) !important;
+	white-space: nowrap !important;
+	vertical-align: middle !important;
+	line-height: 1.3 !important;
+	height: auto !important;
+	min-height: auto !important;
+	max-height: none !important;
+}
+
+.analytics-modal-content .card-cost-table.table-sm tbody td,
+.analytics-modal .card-cost-table.table-sm tbody td,
+.card-cost-table.table-sm tbody td {
+	padding: 0.4rem 0.75rem !important;
+}
+
+.analytics-modal-content .card-cost-table tbody tr,
+.analytics-modal .card-cost-table tbody tr,
+.card-cost-table tbody tr {
+	height: auto !important;
+	min-height: auto !important;
+	max-height: none !important;
+}
+
+.card-cost-table tbody tr:hover {
+	background: var(--bg-tertiary);
+}
+
+.card-cost-table tbody tr.table-primary {
+	background: rgba(13, 110, 253, 0.1);
+}
+
+.card-cost-table tbody tr.table-primary:hover {
+	background: rgba(13, 110, 253, 0.15);
+}
+
+/* Темная тема для таблицы стоимости */
+[data-theme='dark'] .card-cost-table thead th,
+.dark-theme .card-cost-table thead th {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+}
+
+[data-theme='dark'] .card-cost-table tbody td,
+.dark-theme .card-cost-table tbody td {
+	border-color: var(--border-color);
+}
+
+[data-theme='dark'] .card-cost-table tbody tr.table-primary,
+.dark-theme .card-cost-table tbody tr.table-primary {
+	background: rgba(13, 110, 253, 0.2);
+}

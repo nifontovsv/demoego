@@ -1,0 +1,108 @@
+<!-- Компонент фильтров для истории баланса -->
+
+{% macro history_filters(date_from, date_to, operation_type, totals, current_user, balance) %}
+{% set total_deposit = totals.total_deposit if totals and totals.total_deposit is not none else 0 %}
+{% set total_withdrawal = totals.total_withdrawal if totals and totals.total_withdrawal is not none else 0 %}
+
+<div class="card filters-and-summary-card">
+	<div class="card-body">
+		<!-- Кнопка сворачивания (только на мобильных) -->
+		<div class="filters-header mobile-only">
+			<button type="button" class="btn-toggle-filters" aria-label="Свернуть/развернуть фильтры">
+				<span class="filters-button-text">Фильтры</span>
+				<i class="bi bi-chevron-down"></i>
+			</button>
+		</div>
+		
+		<form method="get" action="{{ url_for('balance_history.show_history') }}" id="balanceFiltersForm">
+			<div class="row align-items-end filters-collapsible">
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Дата с:</label>
+						<input 
+							type="date" 
+							name="date_from" 
+							id="dateFrom"
+							class="form-control" 
+							value="{{ date_from or '' }}"
+						>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Дата по:</label>
+						<input 
+							type="date" 
+							name="date_to" 
+							id="dateTo"
+							class="form-control" 
+							value="{{ date_to or '' }}"
+						>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Тип операции:</label>
+						<select name="operation_type" id="operationType" class="form-select">
+							<option value="">Все</option>
+							<option value="Пополнение" {% if operation_type == 'Пополнение' %}selected{% endif %}>Пополнение</option>
+							<option value="Списание" {% if operation_type == 'Списание' %}selected{% endif %}>Списание</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">&nbsp;</label>
+						<div class="filter-buttons">
+							<button type="submit" id="applyFiltersBtn" class="btn btn-success btn-apply-filters" disabled>
+								<i class="bi bi-check-circle"></i> Применить
+							</button>
+							<a href="{{ url_for('balance_history.show_history') }}" class="btn btn-secondary">
+								<i class="bi bi-x-circle"></i> Сбросить
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+		
+		<!-- Разделитель -->
+		<hr class="filter-summary-divider">
+		
+		<!-- Итоги -->
+		<div class="summary-section">
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="d-flex summary-stats">
+					<div>
+						<span class="fw-bold">Итого пополнений:</span>
+						<span class="badge bg-success">{{ total_deposit }} руб.</span>
+					</div>
+					<div>
+						<span class="fw-bold">Итого списаний:</span>
+						<span class="badge bg-danger">{{ total_withdrawal }} руб.</span>
+					</div>
+				</div>
+				{% if current_user and current_user.id == 'admin' %}
+				<div class="d-flex align-items-center gap-3 summary-actions">
+					<div class="current-balance-display">
+						<span class="balance-label">Текущий баланс:</span>
+						<span class="balance-value">{{ (balance|default(0)|float)|round|int }} руб.</span>
+					</div>
+					<div class="summary-button">
+						<button
+							type="button"
+							class="btn btn-primary btn-add-balance"
+							data-bs-toggle="modal"
+							data-bs-target="#addBalanceModal"
+						>
+							<i class="bi bi-plus-circle"></i> Пополнить баланс
+						</button>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>
+{% endmacro %}
+

@@ -1,0 +1,506 @@
+<!-- pending_responses_snippet.html - универсальный шаблон для отображения pending responses -->
+
+<!-- Макрос для отображения содержимого ответа -->
+{% macro render_response_content(response) %}
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>{{ response.created_at.strftime('%d.%m.%Y %H:%M') if
+				response.created_at else 'Не указана' }}</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			{% if response.platform == 'vk' %}
+			<span class="platform-badge vk"><i class="bi bi-chat-fill"></i> VK</span>
+			{% elif response.platform == 'tg' or response.platform == 'telegram' %}
+			<span class="platform-badge telegram"
+				><i class="bi bi-telegram"></i> TG</span
+			>
+			{% elif response.platform == '2gis' %}
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			{% elif response.platform == 'yandex' %}
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			{% elif response.platform == 'google' %}
+			<span class="platform-badge google"
+				><i class="bi bi-google"></i> Google</span
+			>
+			{% else %}
+			<span class="platform-badge"
+				>{{ response.platform if response.platform else '?' }}</span
+			>
+			{% endif %}
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		{% if response.response_key is not none and response.response_key != '' %}{% set tone = response.response_key|int %}{% else %}{% set tone = 0 %}{% endif %}
+		{% if tone == 0 %}
+		<span class="badge bg-secondary">не определено ({{ tone }})</span>
+		{% elif tone >= 8 %}
+		<span class="badge bg-success">позитив ({{ tone }})</span>
+		{% elif tone >= 6 %}
+		<span class="badge bg-warning">нейтрал ({{ tone }})</span>
+		{% else %}
+		<span class="badge bg-danger">негатив ({{ tone }})</span>
+		{% endif %}
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+{% if response.post_text %}
+<div class="mb-2">
+	<strong
+		>{% if response.platform in ('2gis', 'yandex', 'flamp', 'google') %}Адрес точки{% else %}Текст поста{% endif %}:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		{{ response.post_text|safe }}
+	</div>
+</div>
+{% endif %} {% if response.rating is not none and response.rating != '' %}
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		{% set r = (response.rating|default(0))|int %}
+		{% if r >= 1 and r <= 5 %}
+		<span class="rating-stars" aria-label="Рейтинг {{ r }} из 5">{{ ('★' * r) + ('☆' * (5 - r)) }}</span>
+		{% else %}
+		{{ response.rating|safe }}
+		{% endif %}
+	</div>
+</div>
+{% endif %} {% if response.username %}
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">{{ response.username|safe }}</div>
+</div>
+{% endif %}
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">{{ response.comment_text|safe }}</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-{{ response.id }}">
+		<div id="response-text-{{ response.id }}" class="text-content">
+			<div class="text-content-inner">{{ response.bot_response|safe }}</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-{{ response.id }}" class="d-none">
+		<textarea
+			id="edit-textarea-{{ response.id }}"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+{{ response.bot_response }}</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="{{ response.id }}"
+			onclick="saveEdit({{ response.id }}); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="{{ response.id }}"
+			onclick="cancelEdit({{ response.id }}); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="{{ response.id }}"
+		data-approved="{{ response.approved }}"
+		onclick="approveResponse({{ response.id }}, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="{{ response.id }}"
+		onclick="toggleEditForm({{ response.id }}); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="{{ response.id }}"
+		onclick="rejectResponse({{ response.id }}, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+{% endmacro %}
+
+<!-- Макрос для отображения содержимого жалобы -->
+{% macro render_complaint_content(response) %}
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>{{ response.created_at.strftime('%d.%m.%Y %H:%M') if
+				response.created_at else 'Не указана' }}</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			{% if response.platform == 'vk' %}
+			<span class="platform-badge vk"><i class="bi bi-chat-fill"></i> VK</span>
+			{% elif response.platform == 'tg' or response.platform == 'telegram' %}
+			<span class="platform-badge telegram"
+				><i class="bi bi-telegram"></i> TG</span
+			>
+			{% elif response.platform == '2gis' %}
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			{% elif response.platform == 'yandex' %}
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			{% elif response.platform == 'google' %}
+			<span class="platform-badge google"
+				><i class="bi bi-google"></i> Google</span
+			>
+			{% else %}
+			<span class="platform-badge"
+				>{{ response.platform if response.platform else '?' }}</span
+			>
+			{% endif %}
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		{% if response.response_key is not none and response.response_key != '' %}{% set tone = response.response_key|int %}{% else %}{% set tone = 0 %}{% endif %}
+		{% if tone == 0 %}
+		<span class="badge bg-secondary">не определено ({{ tone }})</span>
+		{% elif tone >= 8 %}
+		<span class="badge bg-success">позитив ({{ tone }})</span>
+		{% elif tone >= 6 %}
+		<span class="badge bg-warning">нейтрал ({{ tone }})</span>
+		{% else %}
+		<span class="badge bg-danger">негатив ({{ tone }})</span>
+		{% endif %}
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+{% if response.post_text %}
+<div class="mb-2">
+	<strong
+		>{% if response.platform in ('2gis', 'yandex', 'flamp', 'google') %}Адрес точки{% else %}Текст поста{% endif %}:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		{{ response.post_text|safe }}
+	</div>
+</div>
+{% endif %} {% if response.rating is not none and response.rating != '' %}
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		{% set r = (response.rating|default(0))|int %}
+		{% if r >= 1 and r <= 5 %}
+		<span class="rating-stars" aria-label="Рейтинг {{ r }} из 5">{{ ('★' * r) + ('☆' * (5 - r)) }}</span>
+		{% else %}
+		{{ response.rating|safe }}
+		{% endif %}
+	</div>
+</div>
+{% endif %} {% if response.username %}
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">{{ response.username|safe }}</div>
+</div>
+{% endif %}
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">{{ response.comment_text|safe }}</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<!-- Блок с текстом жалобы (показывается, если report_text существует) -->
+<div id="complaint-text-block-{{ response.id }}" class="mb-3 {% if not response.report_text %}d-none{% endif %}">
+	<strong>Текст жалобы:</strong>
+	<!-- Отображение текста жалобы (режим просмотра) -->
+	<div
+		id="complaint-text-display-{{ response.id }}"
+		class="alert alert-warning text-break"
+		style="white-space: pre-wrap;"
+	>{% if response.report_text %}{{ response.report_text }}{% endif %}</div>
+
+	<!-- Форма редактирования (изначально скрыта) -->
+	<div id="complaint-edit-container-{{ response.id }}" class="d-none">
+		<textarea
+			id="complaint-textarea-{{ response.id }}"
+			class="form-control mb-2"
+			rows="6"
+		>{% if response.report_text %}{{ response.report_text }}{% endif %}</textarea>
+		<!-- Кнопки сохранения/отмены редактирования -->
+		<div class="btn-group btn-group-sm">
+			<button
+				class="btn btn-success"
+				onclick="saveComplaintEdit({{ response.id }}); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+				</svg>
+				Сохранить изменения
+			</button>
+			<button
+				class="btn btn-secondary"
+				onclick="cancelComplaintEdit({{ response.id }}); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path
+						d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+					/>
+				</svg>
+				Отменить
+			</button>
+		</div>
+	</div>
+</div>
+
+<!-- Кнопки управления для жалоб (скрыты для записей со статусом "В работе" и "Удалён") -->
+{% if response.approved not in [1, 2, 99] %}
+<div class="btn-group mt-2" id="complaint-buttons-{{ response.id }}">
+	<!-- Кнопка "Пожаловаться" (скрыта, если report_text уже существует) -->
+	<button
+		class="btn btn-danger complain-btn {% if response.report_text %}d-none{% endif %}"
+		id="complain-btn-{{ response.id }}"
+		data-id="{{ response.id }}"
+		onclick="complainResponse({{ response.id }}, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+		</svg>
+		Пожаловаться
+	</button>
+
+	<!-- Кнопка "Редактировать" (показывается, если report_text существует) -->
+	<button
+		class="btn btn-warning {% if not response.report_text %}d-none{% endif %}"
+		id="edit-complaint-btn-{{ response.id }}"
+		data-id="{{ response.id }}"
+		onclick="toggleEditComplaint({{ response.id }}); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка "Отправить жалобу" (показывается, если report_text существует) -->
+	<button
+		class="btn btn-danger {% if not response.report_text %}d-none{% endif %}"
+		id="send-report-btn-{{ response.id }}"
+		data-id="{{ response.id }}"
+		onclick="sendReport({{ response.id }}, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+		</svg>
+		Отправить жалобу
+	</button>
+
+	<!-- Кнопка отклонения (изначально видна) -->
+	<button
+		class="btn btn-secondary reject-complaint-btn"
+		id="reject-complaint-btn-{{ response.id }}"
+		data-id="{{ response.id }}"
+		onclick="rejectComplaint({{ response.id }}, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+{% endif %}
+
+<!-- Бейдж статуса для жалоб -->
+{% if response.approved == 2 %}
+<!-- Бейдж "Удалён" для удаленных жалоб -->
+<div class="complaint-status-badge bg-danger">Удалён</div>
+{% elif response.approved in [1, 99] %}
+<!-- Бейдж "В работе (N)" для отправленных жалоб -->
+<div class="complaint-status-badge bg-warning">В работе ({{ response.send_count or 1 }})</div>
+{% elif response.approved == 5 %}
+<!-- Бейдж "Повторная жалоба" (Такого клиента у нас не было) — тот же жёлтый, что и "В работе" -->
+<div class="complaint-status-badge bg-warning">Повторная жалоба</div>
+{% else %}
+<!-- Бейдж "Согласование" для жалоб, которые не в работе -->
+<div class="complaint-status-badge bg-success">Согласование</div>
+{% endif %}
+{% endmacro %}
+
+{% if not single_item %}
+<!-- Для полного списка -->
+<ul class="list-group allPend">
+	{% for response in pending_responses %}
+	<li
+		class="list-group-item"
+		id="response_{{ response.id }}"
+		data-response-id="{{ response.id }}"
+		data-platform="{{ response.platform }}"
+		data-tonality="{{ response.response_key if response.response_key is not none and response.response_key != '' else 'unknown' }}"
+		{% if is_complaint %}data-complaint-status="{% if response.approved in [1,99] %}inwork{% elif response.approved == 2 %}deleted{% else %}approval{% endif %}"{% endif %}
+		{% if is_complaint and response.approved in [1,2,99] %}data-deleted="true"{% endif %}
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-{{ response.id }}"
+				value="{{ response.id }}"
+				aria-label="Выбрать запись {{ response.id }}"
+				{% if is_complaint and response.approved in [1,2,99] %}disabled{% endif %}
+			>
+			<label for="checkbox-response-{{ response.id }}" class="checkbox-label"></label>
+		</div>
+
+		{% if is_complaint %}
+			{{ render_complaint_content(response) }}
+		{% else %}
+			{{ render_response_content(response) }}
+		{% endif %}
+	</li>
+	{% endfor %}
+</ul>
+
+{% if not pending_responses %}
+<div class="alert alert-info">Нет ответов, ожидающих подтверждения.</div>
+{% endif %}
+{% else %}
+<!-- Для отдельного элемента -->
+{% set response = pending_responses[0] if pending_responses else none %} {% if
+response %}
+<li
+	class="list-group-item"
+	id="response_{{ response.id }}"
+	data-response-id="{{ response.id }}"
+	data-platform="{{ response.platform }}"
+	data-tonality="{{ response.response_key if response.response_key is not none and response.response_key != '' else 'unknown' }}"
+	{% if is_complaint %}data-complaint-status="{% if response.approved in [1,99] %}inwork{% elif response.approved == 2 %}deleted{% else %}approval{% endif %}"{% endif %}
+	{% if is_complaint and response.approved in [1,2,99] %}data-deleted="true"{% endif %}
+>
+	<!-- Чекбокс для массового выбора (добавлено) -->
+	<div class="response-checkbox-container">
+		<input
+			type="checkbox"
+			class="response-checkbox"
+			id="checkbox-response-single-{{ response.id }}"
+			value="{{ response.id }}"
+			aria-label="Выбрать запись {{ response.id }}"
+			{% if is_complaint and response.approved in [1,2,99] %}disabled{% endif %}
+		>
+		<label for="checkbox-response-single-{{ response.id }}" class="checkbox-label"></label>
+	</div>
+
+	{% if is_complaint %}
+		{{ render_complaint_content(response) }}
+	{% else %}
+		{{ render_response_content(response) }}
+	{% endif %}
+</li>
+{% endif %}
+{% endif %}

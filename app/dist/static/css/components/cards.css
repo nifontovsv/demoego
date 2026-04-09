@@ -1,0 +1,9 @@
+/* Стили для карточек */
+.card {
+	background-color: var(--bg-primary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+	transition: all 0.3s ease;
+}
+
+/* Стили для мобильных карточек - удалены старые expandable-content стили */

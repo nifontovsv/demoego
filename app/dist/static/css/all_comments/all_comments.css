@@ -1,0 +1,67 @@
+/* Основной CSS файл - импортирует все модули */
+
+/* Мобильные стили */
+@import url('modules/all_comments_mobile.css');
+
+/* Стили фильтров и поиска */
+@import url('modules/filters_search.css');
+
+/* Стили переключателя контента - теперь в sort_toggle.css */
+
+.all-comments-page-container {
+	padding: 1rem !important;
+	overflow-y: hidden;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+/* Плавные переходы для контейнера комментариев */
+.table-responsive {
+	/* КРИТИЧНО ДЛЯ SAFARI: по умолчанию всегда видим */
+	opacity: 1 !important;
+}
+
+/* Анимация загрузки для содержимого таблицы */
+tbody.loading,
+.mobile-cards.loading {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* Плавное появление контента */
+tbody.loaded,
+.mobile-cards.loaded {
+	animation: fadeInContent 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeInContent {
+	from {
+		opacity: 0;
+		transform: translateY(10px) translateZ(0);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) translateZ(0);
+	}
+}
+
+/* Анимация обновления содержимого таблицы */
+tbody.updating,
+.mobile-cards.updating {
+	opacity: 0.6;
+	pointer-events: none;
+	animation: pulseUpdate 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseUpdate {
+	0%,
+	100% {
+		opacity: 0.6;
+	}
+	50% {
+		opacity: 0.8;
+	}
+}

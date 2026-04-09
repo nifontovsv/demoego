@@ -1,0 +1,63 @@
+/* ==========================================
+   MAIN CSS - Главный файл стилей
+   ==========================================
+*/
+
+/* 1. CSS переменные */
+@import url('variables.css');
+
+/* 2. Базовые стили */
+@import url('base.css');
+
+/* 3. Компоненты */
+@import url('components/buttons.css');
+@import url('components/forms.css');
+@import url('components/cards.css');
+@import url('components/modals.css');
+@import url('components/tables.css');
+@import url('components/pagination.css');
+@import url('components/alerts.css');
+@import url('components/toast.css');
+@import url('components/highlighting.css');
+@import url('components/loading.css');
+@import url('components/skeleton.css');
+@import url('components/animated_search.css');
+@import url('components/platform_dropdown.css');
+@import url('components/tonality_dropdown.css');
+@import url('components/status_filter.css');
+@import url('components/sort_toggle.css');
+@import url('components/controls_toolbar.css');
+@import url('components/settings_modal.css');
+@import url('components/tab_spotlight.css');
+
+/* 4. Страницы */
+@import url('all_comments/all_comments.css');
+@import url('all_comments/modules/filters_search.css');
+@import url('all_comments/modules/all_comments_mobile.css');
+@import url('client_billing/client_billing.css');
+@import url('client_billing/modules/client_billing_mobile.css');
+@import url('client_billing/modules/emergency_stop.css');
+@import url('client_billing/modules/service.css');
+@import url('dashboard/dashboard.css');
+@import url('dashboard/modules/analytics_home.css');
+@import url('dashboard/modules/analytics_home_mobile.css');
+@import url('dashboard/modules/dashboard_header.css');
+@import url('dashboard/modules/iframe.css');
+@import url('dashboard/modules/iframe_mobile.css');
+@import url('dashboard/modules/sidebar.css');
+@import url('dashboard/modules/sidebar_mobile.css');
+@import url('dashboard/modules/user_profile.css');
+@import url('billing/billing.css');
+@import url('balance_history/balance_history.css');
+@import url('balance_history/modules/balance_history_mobile.css');
+@import url('logs/logs.css');
+@import url('logs/modules/logs_mobile.css');
+@import url('login/login.css');
+@import url('qr/admin.css');
+
+/* 5. Темы */
+@import url('themes/light.css');
+@import url('themes/dark.css');
+
+/* 6. КРИТИЧНО: Safari fixes загружаются ПОСЛЕДНИМИ для максимального приоритета */
+@import url('components/safari_fixes.css');

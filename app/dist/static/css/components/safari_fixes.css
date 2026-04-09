@@ -1,0 +1,29 @@
+/* 
+ * КРИТИЧНЫЕ ИСПРАВЛЕНИЯ ДЛЯ SAFARI
+ * Этот файл содержит специфичные исправления для Safari
+ */
+
+/* Safari-специфичные исправления через медиа-запросы */
+@media not all and (min-resolution: 0.001dpcm) {
+	@supports (-webkit-appearance: none) {
+		/* Этот блок выполняется ТОЛЬКО в Safari */
+
+		/* Принудительно показываем desktop-only элементы в Safari */
+		.desktop-only,
+		.table-responsive.desktop-only {
+			display: block !important;
+			opacity: 1 !important;
+			visibility: visible !important;
+		}
+	}
+}
+
+/* КРИТИЧНО ДЛЯ SAFARI: отключаем sticky для thead - это ГЛАВНАЯ ПРОБЛЕМА! 
+ * position: sticky с z-index создавал проблему рендеринга, которая скрывала tbody
+ */
+.table thead,
+table.table thead,
+.table-responsive table thead {
+	position: relative !important;
+	z-index: auto !important;
+}

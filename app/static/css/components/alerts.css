@@ -1,0 +1,53 @@
+/* ==========================================
+   СТИЛИ ДЛЯ АЛЕРТОВ (УВЕДОМЛЕНИЙ)
+   ========================================== */
+
+.alert {
+	padding: 12px 20px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+}
+
+.alert-primary {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.alert-success {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.alert-warning {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.alert-danger {
+	background-color: rgba(220, 53, 69, 0.1);
+	border-color: #dc3545;
+	color: #dc3545;
+}
+
+.alert-info {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.alert-secondary {
+	background-color: rgba(108, 117, 125, 0.08); /* Светлый серый фон */
+	border-color: rgba(108, 117, 125, 0.2);
+	color: var(--text-primary);
+}
+
+/* Для темной темы */
+.dark-theme .alert-secondary,
+body[data-theme='dark'] .alert-secondary,
+[data-theme='dark'] .alert-secondary {
+	background-color: rgba(108, 117, 125, 0.15);
+	border-color: rgba(108, 117, 125, 0.3);
+}

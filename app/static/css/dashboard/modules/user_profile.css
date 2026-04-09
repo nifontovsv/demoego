@@ -1,0 +1,400 @@
+/* ===== МОДАЛЬНОЕ ОКНО ПРОФИЛЯ ===== */
+
+/* Стилизация модального окна */
+#userProfileModal .modal-content {
+	background: var(--bg-primary);
+	border: 1px solid var(--border-color);
+	border-radius: 16px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+}
+
+/* Заголовок модального окна с градиентом */
+#userProfileModal .modal-header {
+	background: linear-gradient(135deg, #e6f1fd 0%, #edeefc 100%);
+	border-bottom: 2px solid var(--border-color);
+	padding: 1.5rem;
+}
+
+body[data-theme='dark'] #userProfileModal .modal-header,
+[data-theme='dark'] #userProfileModal .modal-header {
+	background: linear-gradient(
+		135deg,
+		var(--bg-secondary) 0%,
+		var(--bg-tertiary) 100%
+	);
+}
+
+#userProfileModal .modal-title {
+	color: var(--text-primary);
+	font-weight: 700;
+	font-size: 1.3rem;
+	display: flex;
+	align-items: center;
+}
+
+#userProfileModal .modal-title i {
+	font-size: 1.5rem;
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Тело модального окна */
+#userProfileModal .modal-body {
+	padding: 2rem;
+	background: var(--bg-primary);
+}
+
+/* Стили для профиля */
+.user-profile {
+	padding: 0;
+}
+
+.profile-avatar-section {
+	text-align: center;
+	margin-bottom: 2rem;
+	position: relative;
+}
+
+/* Градиентный круг за аватаром */
+.profile-avatar-section::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 150px;
+	height: 150px;
+	background: linear-gradient(135deg, #e6f1fd, #edeefc);
+	border-radius: 50%;
+	z-index: 0;
+	opacity: 0.5;
+	filter: blur(20px);
+}
+
+body[data-theme='dark'] .profile-avatar-section::before,
+[data-theme='dark'] .profile-avatar-section::before {
+	background: linear-gradient(
+		135deg,
+		rgba(102, 126, 234, 0.3),
+		rgba(118, 75, 162, 0.3)
+	);
+}
+
+.profile-avatar {
+	position: relative;
+	display: inline-block;
+	z-index: 1;
+}
+
+.profile-avatar-img {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 4px solid transparent;
+	background: linear-gradient(white, white) padding-box,
+		linear-gradient(135deg, #667eea, #764ba2) border-box;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	transition: all 0.4s ease;
+}
+
+body[data-theme='dark'] .profile-avatar-img,
+[data-theme='dark'] .profile-avatar-img {
+	background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+		linear-gradient(135deg, #667eea, #764ba2) border-box;
+}
+
+.profile-avatar:hover .profile-avatar-img {
+	transform: scale(1.08) rotate(2deg);
+	box-shadow: 0 12px 32px rgba(102, 126, 234, 0.4);
+}
+
+.avatar-edit-btn {
+	position: absolute;
+	bottom: 5px;
+	right: 5px;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	border: 3px solid var(--bg-primary);
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.avatar-edit-btn:hover {
+	background: linear-gradient(135deg, #764ba2, #667eea);
+	transform: scale(1.15) rotate(15deg);
+	box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+}
+
+.profile-info {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.profile-field {
+	display: flex;
+	align-items: center;
+	padding: 1.25rem 1.5rem;
+	background: var(--bg-secondary);
+	border-radius: 12px;
+	border: 2px solid transparent;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+}
+
+/* Градиентная граница при наведении */
+.profile-field::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 12px;
+	padding: 2px;
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.profile-field:hover::before {
+	opacity: 1;
+}
+
+.profile-field:hover {
+	background: var(--bg-tertiary);
+	transform: translateX(8px);
+	box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+}
+
+.profile-label {
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	color: var(--text-primary);
+	min-width: 120px;
+	font-size: 0.95rem;
+}
+
+.profile-label i {
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	font-size: 1.1rem;
+}
+
+.profile-value {
+	color: var(--text-secondary);
+	font-size: 1rem;
+	font-weight: 500;
+	flex: 1;
+}
+
+.role-badge {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #ffffff;
+	padding: 0.4rem 1rem;
+	border-radius: 20px;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+	display: inline-block;
+	transition: all 0.3s ease;
+}
+
+.role-badge:hover {
+	transform: scale(1.05);
+	box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+/* Футер модального окна */
+#userProfileModal .modal-footer {
+	background: var(--bg-secondary);
+	border-top: 2px solid var(--border-color);
+	padding: 1.25rem 1.5rem;
+	display: flex;
+	justify-content: flex-end;
+	gap: 1rem;
+}
+
+/* Кнопка закрытия */
+#userProfileModal .btn-close {
+	filter: var(--text-primary-filter);
+	opacity: 0.8;
+	transition: all 0.3s ease;
+}
+
+#userProfileModal .btn-close:hover {
+	opacity: 1;
+	transform: rotate(90deg);
+}
+
+/* Стилизация кнопок */
+#userProfileModal .btn-secondary {
+	background: var(--bg-tertiary);
+	border: 2px solid var(--border-color);
+	color: var(--text-primary);
+	padding: 0.65rem 1.5rem;
+	font-weight: 600;
+	border-radius: 10px;
+	transition: all 0.3s ease;
+}
+
+#userProfileModal .btn-secondary:hover {
+	background: var(--bg-primary);
+	border-color: var(--text-primary);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+#userProfileModal .btn-primary {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border: none;
+	color: #ffffff;
+	padding: 0.65rem 1.5rem;
+	font-weight: 600;
+	border-radius: 10px;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#userProfileModal .btn-primary:hover {
+	background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+#userProfileModal .btn-primary:active,
+#userProfileModal .btn-secondary:active {
+	transform: translateY(0);
+}
+
+/* Анимация появления модального окна */
+#userProfileModal .modal-dialog {
+	animation: modalSlideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-50px) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* Мобильные стили для профиля */
+@media (max-width: 768px) {
+	#userProfileModal .modal-content {
+		border-radius: 12px;
+	}
+
+	#userProfileModal .modal-header {
+		padding: 1.25rem 1rem;
+	}
+
+	#userProfileModal .modal-title {
+		font-size: 1.1rem;
+	}
+
+	#userProfileModal .modal-body {
+		padding: 1.5rem 1rem;
+	}
+
+	.profile-avatar-section::before {
+		width: 130px;
+		height: 130px;
+	}
+
+	.profile-avatar-img {
+		width: 100px;
+		height: 100px;
+		border: 3px solid transparent;
+	}
+
+	.avatar-edit-btn {
+		width: 32px;
+		height: 32px;
+		font-size: 14px;
+		border: 2px solid var(--bg-primary);
+	}
+
+	.profile-field {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding: 1rem 1.25rem;
+	}
+
+	.profile-field:hover {
+		transform: translateX(4px);
+	}
+
+	.profile-label {
+		min-width: auto;
+		font-size: 0.85rem;
+	}
+
+	.profile-value {
+		font-size: 0.95rem;
+		width: 100%;
+	}
+
+	.role-badge {
+		padding: 0.35rem 0.85rem;
+		font-size: 0.75rem;
+	}
+
+	#userProfileModal .modal-footer {
+		padding: 1rem;
+		flex-direction: column-reverse;
+		gap: 0.75rem;
+	}
+
+	#userProfileModal .btn-secondary,
+	#userProfileModal .btn-primary {
+		width: 100%;
+		padding: 0.75rem;
+		justify-content: center;
+		display: flex;
+		align-items: center;
+	}
+}
+
+/* Дополнительные стили для очень маленьких экранов */
+@media (max-width: 380px) {
+	#userProfileModal .modal-title {
+		font-size: 1rem;
+	}
+
+	#userProfileModal .modal-title i {
+		font-size: 1.2rem;
+	}
+
+	.profile-avatar-img {
+		width: 90px;
+		height: 90px;
+	}
+
+	.profile-field {
+		padding: 0.85rem 1rem;
+	}
+}

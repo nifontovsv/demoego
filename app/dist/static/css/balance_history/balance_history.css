@@ -1,0 +1,882 @@
+/* Импорт мобильных стилей */
+@import url('modules/balance_history_mobile.css');
+
+.balance-history-page {
+	height: 100%;
+	overflow: hidden;
+	padding: 1rem;
+}
+
+.balance-history-page .container {
+	height: 100%;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 0.5rem;
+}
+
+/* Кнопка пополнения баланса в summary */
+.balance-history-page .btn-add-balance {
+	background: linear-gradient(
+		135deg,
+		var(--bg-green) 0%,
+		var(--bg-green-hover) 100%
+	);
+	border: none;
+	padding: 0.5rem 1rem;
+	font-weight: 500;
+	border-radius: 8px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	color: var(--text-primary);
+	box-shadow: 0 2px 8px rgba(90, 156, 94, 0.3);
+	height: 38px;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.875rem;
+	white-space: nowrap;
+}
+
+.balance-history-page .btn-add-balance i {
+	font-size: 1rem;
+	transition: transform 0.2s ease;
+}
+
+.balance-history-page .btn-add-balance:hover {
+	background: linear-gradient(
+		135deg,
+		var(--bg-green-hover) 0%,
+		var(--bg-green) 100%
+	);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 16px rgba(90, 156, 94, 0.5);
+	color: var(--text-primary);
+}
+
+.balance-history-page .btn-add-balance:hover i {
+	transform: scale(1.1) rotate(90deg);
+}
+
+.balance-history-page .btn-add-balance:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 8px rgba(90, 156, 94, 0.3);
+}
+
+/* Стилизация карточки фильтров в стиле controls-toolbar */
+.balance-history-page .card {
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: none;
+}
+
+.balance-history-page .card:hover {
+	border-color: var(--text-secondary);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] .balance-history-page .card:hover {
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+.balance-history-page .card-body {
+	padding: 0.75rem 1rem;
+}
+
+/* Разделитель между фильтрами и итогами */
+.balance-history-page .filter-summary-divider {
+	margin: 0.75rem 0;
+	border-top: 1px solid var(--border-color);
+	opacity: 0.5;
+}
+
+/* Секция итогов внутри card */
+.balance-history-page .summary-section {
+	margin: 0;
+}
+
+.balance-history-page .summary-section .summary-stats {
+	gap: 1.5rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.balance-history-page .summary-section .fw-bold {
+	color: var(--text-secondary);
+	font-size: 0.875rem;
+	font-weight: 500;
+	margin-right: 0.5rem;
+}
+
+.balance-history-page .summary-section .badge {
+	font-size: 0.875rem !important;
+	font-weight: 600;
+	padding: 0.5rem 0.75rem;
+	border-radius: 8px;
+}
+
+.balance-history-page .summary-section .badge.bg-success {
+	background: linear-gradient(
+		135deg,
+		var(--bg-green) 0%,
+		var(--bg-green-hover) 100%
+	) !important;
+	color: var(--text-primary);
+}
+
+.balance-history-page .summary-section .badge.bg-danger {
+	background: linear-gradient(
+		135deg,
+		var(--bg-red) 0%,
+		var(--bg-red-hover) 100%
+	) !important;
+	color: var(--text-primary);
+}
+
+/* Отображение текущего баланса */
+.balance-history-page .summary-actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.balance-history-page .current-balance-display {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.balance-history-page .current-balance-display .balance-label {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--text-secondary);
+}
+
+.balance-history-page .current-balance-display .balance-value {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--bg-blue);
+	background: linear-gradient(135deg, #5ec2fc 0%, #667eea 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+[data-theme='dark']
+	.balance-history-page
+	.current-balance-display
+	.balance-value {
+	background: linear-gradient(
+		135deg,
+		rgba(177, 227, 255, 0.9) 0%,
+		rgba(198, 199, 248, 0.9) 100%
+	);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Стили для формы фильтров */
+.balance-history-page .card .row {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.balance-history-page .card .row > [class*='col-'] {
+	padding-left: 0;
+	padding-right: 0;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* На больших экранах фиксируем ширину для лучшего контроля */
+@media (min-width: 992px) {
+	.balance-history-page .card .row > [class*='col-']:nth-child(1),
+	.balance-history-page .card .row > [class*='col-']:nth-child(2) {
+		flex: 0 0 calc(20% - 0.375rem);
+	}
+
+	.balance-history-page .card .row > [class*='col-']:nth-child(3) {
+		flex: 0 0 calc(25% - 0.375rem);
+	}
+
+	.balance-history-page .card .row > [class*='col-']:nth-child(4) {
+		flex: 0 0 calc(35% - 0.375rem);
+	}
+}
+
+.balance-history-page .card .form-group {
+	margin-bottom: 0;
+}
+
+.balance-history-page .card .form-label {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--text-secondary);
+	margin-bottom: 0.5rem;
+}
+
+.balance-history-page .card .form-control,
+.balance-history-page .card .form-select {
+	background-color: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	border-radius: 8px;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.875rem;
+	transition: all 0.2s ease;
+	height: 38px;
+}
+
+.balance-history-page .card .form-control:focus,
+.balance-history-page .card .form-select:focus {
+	background-color: var(--bg-tertiary);
+	border-color: var(--text-secondary);
+	color: var(--text-primary);
+	box-shadow: none;
+	outline: none;
+}
+
+/* Кнопки в фильтре */
+.balance-history-page .card .btn {
+	border-radius: 8px;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	height: 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	position: relative;
+	overflow: hidden;
+}
+
+.balance-history-page .card .btn-success {
+	background: linear-gradient(
+		135deg,
+		var(--bg-green) 0%,
+		var(--bg-green-hover) 100%
+	);
+	border: none;
+	color: var(--text-primary);
+	box-shadow: 0 2px 8px rgba(90, 156, 94, 0.2);
+}
+
+.balance-history-page .card .btn-success:not(:disabled):hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(90, 156, 94, 0.4);
+}
+
+.balance-history-page .card .btn-success:not(:disabled):active {
+	transform: translateY(0);
+	box-shadow: 0 2px 8px rgba(90, 156, 94, 0.3);
+}
+
+/* Disabled состояние кнопки */
+.balance-history-page .card .btn-success:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	background: var(--bg-tertiary);
+	box-shadow: none;
+	color: var(--text-primary);
+}
+
+/* Анимация подсветки когда кнопка активируется */
+.balance-history-page .card .btn-success.highlight {
+	animation: filterButtonPulse 2s ease-in-out infinite;
+}
+
+.balance-history-page .card .btn-success.highlight::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.3),
+		transparent
+	);
+	animation: shimmer 2s infinite;
+	pointer-events: none;
+}
+
+@keyframes filterButtonPulse {
+	0%,
+	100% {
+		box-shadow: 0 2px 8px rgba(90, 156, 94, 0.2);
+	}
+	50% {
+		box-shadow: 0 4px 16px rgba(90, 156, 94, 0.5);
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		left: -100%;
+	}
+	100% {
+		left: 100%;
+	}
+}
+
+.balance-history-page .card .btn-secondary {
+	background-color: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+}
+
+.balance-history-page .card .btn-secondary:hover {
+	background-color: var(--bg-secondary);
+	border-color: var(--text-secondary);
+	transform: translateY(-1px);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.balance-history-page .card .btn-secondary:active {
+	transform: translateY(0);
+}
+
+/* Контейнер кнопок фильтра */
+.balance-history-page .card .filter-buttons {
+	display: flex;
+	flex-direction: row;
+	gap: 0.5rem;
+	flex-wrap: nowrap;
+	align-items: stretch;
+}
+
+.balance-history-page .card .filter-buttons .btn {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Иконки в кнопках */
+.balance-history-page .card .btn i {
+	font-size: 1rem;
+	transition: transform 0.2s ease;
+}
+
+.balance-history-page .card .btn-success:not(:disabled):hover i {
+	transform: scale(1.1);
+}
+
+.balance-history-page .card .btn-success.highlight i {
+	animation: iconPulse 1s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.15);
+	}
+}
+
+.filter-card {
+	background: var(--bg-tertiary);
+	color: var(--text-primary);
+	border-radius: 8px;
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+/* Кастомная таблица истории баланса */
+.balance-history-table {
+	overflow-y: auto;
+	overflow-x: hidden;
+	transition: opacity 0.2s ease;
+	background: var(--bg-primary);
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	height: 100%;
+}
+
+.balance-history-table .custom-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 0;
+	background: transparent;
+	height: 100%;
+}
+
+/* Заголовок таблицы */
+.balance-history-table .custom-table thead {
+	position: sticky;
+	top: 0;
+	background-color: var(--bg-primary);
+	z-index: 10;
+	box-shadow: 0 1px 0 var(--border-color);
+}
+
+.balance-history-table .custom-table thead th {
+	padding: 0.6rem 0.5rem;
+	font-weight: 500;
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	text-align: left;
+	border-bottom: 1px solid var(--border-color);
+	background-color: var(--bg-primary);
+}
+
+[data-theme='dark'] .balance-history-table .custom-table thead th {
+	background-color: var(--bg-secondary);
+}
+
+/* Ячейки таблицы */
+.balance-history-table .custom-table td,
+.balance-history-table .custom-table th {
+	padding: 0.4rem 0.5rem;
+	vertical-align: middle;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* Строки таблицы */
+.balance-history-table .custom-table tbody tr {
+	height: 30px;
+	transition: background-color 0.2s ease;
+}
+
+/* Чередующиеся строки */
+.balance-history-table .custom-table tbody tr:nth-of-type(even) {
+	background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark']
+	.balance-history-table
+	.custom-table
+	tbody
+	tr:nth-of-type(even) {
+	background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Hover эффект */
+.balance-history-table .custom-table tbody tr:hover {
+	background-color: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] .balance-history-table .custom-table tbody tr:hover {
+	background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Компактные badge'и в таблице */
+.balance-history-table .custom-table .badge {
+	font-size: 0.75rem;
+	padding: 0.25rem 0.5rem;
+	font-weight: 500;
+	border-radius: 6px;
+	display: inline-block;
+}
+
+/* Улучшенная типографика для числовых значений */
+.balance-history-table .custom-table td:nth-child(3),
+.balance-history-table .custom-table td:nth-child(4) {
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+	color: var(--text-primary);
+}
+
+/* Пустое состояние */
+.balance-history-table .custom-table .empty-state-cell {
+	text-align: left;
+	color: var(--text-secondary);
+	padding: 2rem;
+	font-style: italic;
+}
+
+/* Пагинация на десктопе */
+.balance-history-page .pagination-controls-combined {
+	display: flex;
+	/* justify-content: space-between; */
+	align-items: center;
+	/* gap: 1rem; */
+	flex-wrap: wrap;
+}
+
+.balance-history-page .pagination-controls-combined > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.balance-history-page .pagination {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.balance-history-page .pagination a,
+.balance-history-page .pagination span {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	color: var(--text-primary);
+	text-decoration: none;
+	transition: all 0.2s ease;
+	background: var(--bg-secondary);
+	font-size: 0.875rem;
+}
+
+.balance-history-page .pagination a:hover:not(.disabled) {
+	background: var(--bg-tertiary);
+	border-color: var(--text-secondary);
+}
+
+.balance-history-page .pagination a.active {
+	background: linear-gradient(
+		135deg,
+		var(--bg-green) 0%,
+		var(--bg-green-hover) 100%
+	);
+	border-color: var(--bg-green);
+	color: var(--text-primary);
+	font-weight: 500;
+}
+
+.balance-history-page .pagination a.disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.balance-history-page .pagination-info {
+	color: var(--text-secondary);
+	font-size: 0.875rem;
+}
+
+.balance-history-page .per-page-selector select {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.balance-history-page .per-page-selector select:hover {
+	border-color: var(--text-secondary);
+}
+
+.balance-history-page .per-page-selector select:focus {
+	outline: none;
+	border-color: var(--bg-green);
+	box-shadow: 0 0 0 3px rgba(90, 156, 94, 0.15);
+}
+
+/* Классы для показа/скрытия на разных устройствах */
+.balance-history-page .mobile-only {
+	display: none !important;
+}
+
+.balance-history-page .desktop-only {
+	display: flex;
+}
+
+/* Скрываем заголовок фильтров на десктопе */
+.balance-history-page .filters-header {
+	display: none !important;
+}
+
+/* Скрываем кнопку переключения фильтров на десктопе */
+.balance-history-page .btn-toggle-filters {
+	display: none !important;
+}
+
+/* Явно скрываем на экранах больше 768px */
+@media (min-width: 769px) {
+	.balance-history-page .filters-header {
+		display: none !important;
+	}
+
+	.balance-history-page .btn-toggle-filters {
+		display: none !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.balance-history-page .mobile-only {
+		display: flex !important;
+	}
+
+	.balance-history-page .desktop-only {
+		display: none;
+	}
+
+	/* Показываем заголовок фильтров на мобильных */
+	.balance-history-page .filters-header {
+		display: flex !important;
+	}
+
+	/* Показываем кнопку переключения фильтров на мобильных */
+	.balance-history-page .btn-toggle-filters {
+		display: flex !important;
+	}
+}
+
+/* Адаптивные стили для summary с кнопкой */
+@media (max-width: 767px) {
+	.balance-history-page .summary-with-button .d-flex.justify-content-between {
+		flex-direction: column !important;
+		gap: 1rem;
+	}
+
+	.balance-history-page .summary-stats {
+		width: 100%;
+	}
+
+	.balance-history-page .summary-button {
+		width: 100%;
+	}
+
+	.balance-history-page .btn-add-balance {
+		width: 100%;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+	.balance-history-page .summary-stats {
+		flex: 1;
+	}
+
+	.balance-history-page .btn-add-balance {
+		white-space: nowrap;
+		min-width: 180px;
+	}
+}
+
+@media (min-width: 992px) {
+	.balance-history-page .summary-stats {
+		flex: 1;
+	}
+
+	.balance-history-page .summary-button {
+		flex-shrink: 0;
+	}
+}
+
+/* ==========================================
+   МОДАЛЬНОЕ ОКНО ПОПОЛНЕНИЯ БАЛАНСА
+   ========================================== */
+
+#addBalanceModal {
+	overflow-y: hidden;
+}
+
+#addBalanceModal .modal-dialog {
+	max-width: 600px;
+	width: 90%;
+	margin: 1.5rem auto;
+}
+
+#addBalanceModal .modal-content {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+}
+
+/* Заголовок модального окна */
+#addBalanceModal .modal-header {
+	background: linear-gradient(135deg, #5ec2fc 0%, #667eea 100%);
+	color: #2a2a2a;
+	border-bottom: none;
+	border-radius: 12px 12px 0 0;
+	padding: 1.25rem 1.5rem;
+	position: relative;
+}
+
+[data-theme='dark'] #addBalanceModal .modal-header {
+	background: linear-gradient(
+		135deg,
+		rgba(177, 227, 255, 0.25) 0%,
+		rgba(198, 199, 248, 0.25) 100%
+	);
+	color: var(--text-primary);
+	border-bottom: 1px solid var(--border-color);
+}
+
+#addBalanceModal .modal-title {
+	font-weight: 600;
+	font-size: 1.15rem;
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0;
+}
+
+#addBalanceModal .modal-title i {
+	font-size: 1.3rem;
+	opacity: 0.9;
+}
+
+#addBalanceModal .modal-header .btn-close {
+	filter: brightness(0);
+	opacity: 0.7;
+	transition: all 0.2s ease;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+[data-theme='dark'] #addBalanceModal .modal-header .btn-close {
+	filter: brightness(0) invert(1);
+	opacity: 0.8;
+}
+
+#addBalanceModal .modal-header .btn-close:hover {
+	opacity: 1;
+	transform: scale(1.1) rotate(90deg);
+}
+
+/* Тело модального окна */
+#addBalanceModal .modal-body {
+	padding: 1.75rem 1.5rem;
+	background: var(--bg-primary);
+	max-height: none;
+	overflow-y: visible;
+}
+
+/* Стили для формы */
+#addBalanceModal .billing-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+#addBalanceModal .billing-form .mb-3 {
+	margin-bottom: 0;
+}
+
+#addBalanceModal .billing-form .form-label {
+	font-weight: 600;
+	font-size: 0.95rem;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+	display: block;
+}
+
+#addBalanceModal .billing-form .form-control,
+#addBalanceModal .billing-form select.form-control {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+	min-height: 44px;
+}
+
+#addBalanceModal .billing-form .form-control:focus,
+#addBalanceModal .billing-form select.form-control:focus {
+	background-color: var(--bg-secondary);
+	border-color: var(--bg-blue);
+	color: var(--text-primary);
+	box-shadow: 0 0 0 3px rgba(177, 227, 255, 0.2);
+	outline: none;
+}
+
+#addBalanceModal .billing-form .form-control::placeholder {
+	color: var(--text-secondary);
+	opacity: 0.7;
+}
+
+#addBalanceModal .billing-form select.form-control {
+	cursor: pointer;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23858585' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1rem center;
+	padding-right: 2.5rem;
+}
+
+[data-theme='dark'] #addBalanceModal .billing-form select.form-control {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+/* Кнопка отправки формы */
+#addBalanceModal .billing-form .btn-primary {
+	width: 100%;
+	padding: 0.875rem 1.5rem;
+	font-weight: 600;
+	font-size: 1rem;
+	border-radius: 8px;
+	margin-top: 0.5rem;
+	background: linear-gradient(135deg, #5ec2fc 0%, #667eea 100%);
+	border: none;
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+	transition: all 0.3s ease;
+	min-height: 48px;
+}
+
+#addBalanceModal .billing-form .btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+	background: linear-gradient(135deg, var(--bg-purple) 0%, var(--bg-blue) 100%);
+}
+
+#addBalanceModal .billing-form .btn-primary:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Переопределяем стили для #balance внутри модального окна */
+/* Исключаем input из стилей для #balance (страница истории) */
+#addBalanceModal #balance,
+#addBalanceModal input#balance {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto !important;
+	min-height: 44px !important;
+	max-height: none !important;
+	overflow: visible !important;
+	box-sizing: border-box !important;
+	display: block !important;
+	position: static !important;
+}
+
+/* Анимация появления модального окна */
+#addBalanceModal.fade .modal-dialog {
+	transform: scale(0.95) translateY(-20px);
+	opacity: 0;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#addBalanceModal.show .modal-dialog {
+	transform: scale(1) translateY(0);
+	opacity: 1;
+}

@@ -1,0 +1,80 @@
+/* Дополнительные стили для модального окна */
+.modal-lg {
+	max-width: 800px;
+}
+
+.modal-body {
+	max-height: 70vh;
+	overflow-y: auto;
+}
+
+/* Стили для модальных окон */
+.modal-content {
+	background-color: var(--bg-secondary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.modal-header {
+	border-bottom-color: var(--border-color);
+}
+
+.modal-footer {
+	border-top-color: var(--border-color);
+}
+
+/* Стили для модального окна */
+.modal-content {
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 15px;
+	box-shadow: 0 20px 60px var(--shadow-black-30);
+}
+
+.modal-header {
+	background: linear-gradient(
+		135deg,
+		var(--text-primary),
+		var(--text-secondary)
+	);
+	color: #ffffff;
+	border-bottom: none;
+	border-radius: 15px 15px 0 0;
+	padding: 1.5rem;
+}
+
+.modal-title {
+	font-weight: 700;
+	font-size: 1.2rem;
+	margin: 0;
+}
+
+.modal-body {
+	padding: 2rem;
+}
+
+.modal-footer {
+	border-top: 1px solid var(--border-color);
+	padding: 1.5rem;
+	background: var(--bg-tertiary);
+	border-radius: 0 0 15px 15px;
+}
+
+/* Анимации для модального окна */
+.modal.fade .modal-dialog {
+	transform: scale(0.8) translateY(-50px);
+	transition: all 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+	transform: scale(1) translateY(0);
+}
+
+.modal-lg {
+	max-width: 95%;
+	margin: 10px;
+}
+
+.modal-body {
+	max-height: 60vh;
+}

@@ -1,0 +1,101 @@
+<!-- Базовые компоненты для всех страниц -->
+
+<!-- Макрос для отображения ошибок -->
+{% macro error_alert(error_message) %} {% if error_message %}
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+	<strong>Ошибка:</strong> {{ error_message }}
+	<button
+		type="button"
+		class="btn-close"
+		data-bs-dismiss="alert"
+		aria-label="Close"
+	></button>
+</div>
+{% endif %} {% endmacro %}
+
+<!-- Макрос для заголовка с количеством комментариев -->
+{% macro comments_count_header(total_comments) %}
+<h5 class="mb-3 comments-count" id="commentsCountHeader">
+	Найдено комментариев: {{ total_comments }}
+</h5>
+{% endmacro %}
+
+<!-- Макрос для кнопки экспорта -->
+{% macro export_button(onclick_function="exportToExcel()", text="Выгрузить в
+Excel", css_class="btn btn-success") %}
+<button
+	type="button"
+	id="export-excel-btn"
+	class="{{ css_class }}"
+	onclick="{{ onclick_function }}"
+>
+	{{ text }}
+</button>
+{% endmacro %}
+
+<!-- Макрос для заголовка страницы с навигацией -->
+{% macro page_header(title, export_button_html="") %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<div></div>
+	<div>{{ export_button_html|safe }}</div>
+</div>
+<h1 class="mb-4">{{ title }}</h1>
+{% endmacro %}
+
+<!-- Макрос для прелоадера -->
+{% macro preloader() %}
+<!-- Прелоадер Ego AI -->
+<div class="ego-preloader" id="egoPreloader">
+	<div class="loader-wrapper">
+		<!-- Орбиты -->
+		<div class="loader-orbits">
+			<div class="orbit orbit-1"></div>
+			<div class="orbit orbit-2"></div>
+			<div class="orbit orbit-3"></div>
+		</div>
+
+		<!-- Анимированный текст логотипа -->
+		<div class="loader-text">
+			<span class="loader-letter">E</span>
+			<span class="loader-letter">g</span>
+			<span class="loader-letter">o</span>
+			<span class="loader-letter"> </span>
+			<span class="loader-letter">A</span>
+			<span class="loader-letter">I</span>
+
+			<!-- Светящаяся маска -->
+			<div class="loader"></div>
+		</div>
+
+		<!-- Подзаголовок -->
+		<div class="loader-subtitle">Загрузка...</div>
+
+		<!-- Точки загрузки -->
+		<div class="loader-dots">
+			<div class="dot"></div>
+			<div class="dot"></div>
+			<div class="dot"></div>
+		</div>
+
+		<!-- Прогресс-бар -->
+		<div class="loader-progress">
+			<div class="loader-progress-bar"></div>
+		</div>
+	</div>
+</div>
+{% endmacro %}
+
+<!-- Макрос для контейнера toast уведомлений -->
+{% macro toast_container() %}
+<div id="toast-container" class="toast-container"></div>
+{% endmacro %}
+
+<!-- Макрос для прелоадера переключения темы -->
+{% macro theme_loader() %}
+<div id="themeLoader">
+	<div class="theme-loader-content">
+		<div class="theme-spinner"></div>
+		<div class="theme-loader-text">Смена темы...</div>
+	</div>
+</div>
+{% endmacro %}

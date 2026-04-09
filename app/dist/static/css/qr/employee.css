@@ -1,0 +1,74 @@
+/* QR employee (генерация/печать QR) */
+
+html,
+body {
+	height: 100%;
+	overflow-x: hidden;
+	overflow-y: hidden; /* скролл только внутри qr-employee-scroll */
+}
+
+.qr-employee-scroll {
+	height: 100vh;
+	max-height: 100vh;
+	overflow-y: auto;
+	min-height: 0;
+	box-sizing: border-box;
+	padding: 10px;
+  padding-top: 0;
+}
+
+.qr-employee-sticky-header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: var(--bg-primary, #ffffff);
+	border-bottom: 1px solid var(--border-color);
+	padding: 10px;
+}
+
+.qr-employee-content {
+	padding: 10px;
+}
+
+.qr-hidden {
+	display: none;
+}
+
+.qr-output-img {
+	display: block;
+	margin: 0 auto;
+	max-width: 256px;
+}
+
+.qr-image {
+	max-width: 256px;
+}
+
+#qr-results.list-group {
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+#qr-results .list-group-item {
+	cursor: pointer;
+}
+
+#qr-output img {
+	display: block;
+	margin: 0 auto;
+}
+
+/* Достаточный контраст текста и placeholder в поле поиска */
+#qr-search {
+	color: #212529;
+}
+
+#qr-search::placeholder {
+	color: #495057;
+}
+
+/* Лейбл формы в тёмной теме должен быть фиолетовым */
+[data-theme='dark'] .qr-employee-content .form-label,
+.dark-theme .qr-employee-content .form-label {
+	color: #667eea;
+}

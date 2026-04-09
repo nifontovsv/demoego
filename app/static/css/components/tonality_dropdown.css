@@ -1,0 +1,203 @@
+/* Дропдаун фильтр по тональности в стиле Headless UI */
+
+.tonality-dropdown-wrapper {
+	position: relative;
+	width: fit-content;
+	min-width: 200px;
+}
+
+.tonality-dropdown {
+	position: relative;
+}
+
+/* Кнопка дропдауна */
+.tonality-dropdown-button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-width: 200px;
+	padding: 0.5rem 0.75rem;
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	color: var(--text-primary);
+	font-size: 14px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	gap: 0.5rem;
+}
+
+.tonality-dropdown-button:hover {
+	background-color: var(--bg-tertiary);
+}
+
+.tonality-dropdown-button:focus {
+	outline: none;
+	box-shadow: var(--box-shadow-red);
+}
+
+.tonality-dropdown-button[aria-expanded='true'] {
+	box-shadow: var(--box-shadow-red);
+}
+
+.dropdown-selected-text {
+	flex: 1;
+	text-align: left;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.dropdown-chevron {
+	width: 1rem;
+	height: 1rem;
+	color: var(--text-secondary);
+	transition: transform 0.2s ease, color 0.2s ease;
+	flex-shrink: 0;
+}
+
+.tonality-dropdown-button:hover .dropdown-chevron {
+	color: var(--text-primary);
+}
+
+.tonality-dropdown-button[aria-expanded='true'] .dropdown-chevron {
+	transform: rotate(180deg);
+	color: var(--text-primary);
+}
+
+/* Выпадающее меню */
+.tonality-dropdown-menu {
+	position: absolute;
+	top: calc(100% + 0.25rem);
+	left: 0;
+	width: 100%;
+	min-width: 200px;
+	background-color: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	padding: 0.25rem;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-10px);
+	transition: all 0.2s ease;
+	z-index: 1000;
+	max-height: 300px;
+	overflow-y: auto;
+	box-shadow: var(--box-shadow);
+}
+
+.tonality-dropdown-menu.open {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+/* Скроллбар для меню */
+.tonality-dropdown-menu::-webkit-scrollbar {
+	width: 6px;
+}
+
+.tonality-dropdown-menu::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.tonality-dropdown-menu::-webkit-scrollbar-thumb {
+	background-color: var(--border-color);
+	border-radius: 3px;
+}
+
+.tonality-dropdown-menu::-webkit-scrollbar-thumb:hover {
+	background-color: var(--text-secondary);
+}
+
+/* Опция в дропдауне */
+.tonality-dropdown-option {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	user-select: none;
+	position: relative;
+}
+
+.tonality-dropdown-option:hover {
+	background-color: var(--bg-tertiary);
+}
+
+.tonality-dropdown-option.active {
+	background-color: var(--bg-tertiary);
+}
+
+/* Иконка галочки */
+.option-check-icon {
+	width: 1rem;
+	height: 1rem;
+	color: var(--text-primary);
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+}
+
+.tonality-dropdown-option.active .option-check-icon {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Текст опции */
+.option-text {
+	flex: 1;
+	font-size: 14px;
+	color: var(--text-primary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Анимация появления меню */
+@keyframes dropdownSlideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.tonality-dropdown-menu.open {
+	animation: dropdownSlideIn 0.2s ease forwards;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	.tonality-dropdown-wrapper {
+		min-width: 150px;
+	}
+
+	.tonality-dropdown-button {
+		min-width: 150px;
+		font-size: 13px;
+		padding: 0.4rem 0.6rem;
+	}
+
+	.option-text {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 480px) {
+	.tonality-dropdown-wrapper {
+		min-width: 120px;
+	}
+
+	.tonality-dropdown-button {
+		min-width: 120px;
+		font-size: 12px;
+	}
+}

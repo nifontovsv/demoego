@@ -1,0 +1,54 @@
+<!-- Компонент сайдбара -->
+
+{% macro sidebar(current_user) %}
+<nav class="sidebar" id="sidebar">
+	<div class="sidebar-header">
+		<div class="dashboard-logo">
+			<img
+				src="{{ url_for('static', filename='images/ego_logo.svg') }}"
+				alt="Ego"
+				class="logo-img logo-img-light"
+			/>
+			<img
+				src="{{ url_for('static', filename='images/ego_logo_dark.svg') }}"
+				alt="Ego"
+				class="logo-img logo-img-dark"
+			/>
+		</div>
+	</div>
+	<ul class="nav-menu">
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="home">
+				<i class="bi bi-house"></i>
+				<span>Главная</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="stream">
+				<i class="bi bi-arrow-right-circle"></i>
+				<span>Поток</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="balance">
+				<i class="bi bi-wallet2"></i>
+				<span>Баланс</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="database">
+				<i class="bi bi-database"></i>
+				<span>База</span>
+			</a>
+		</li>
+		{% if current_user and current_user.id == 'admin' %}
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="logs">
+				<i class="bi bi-file-text"></i>
+				<span>Логи</span>
+			</a>
+		</li>
+		{% endif %}
+	</ul>
+</nav>
+{% endmacro %}

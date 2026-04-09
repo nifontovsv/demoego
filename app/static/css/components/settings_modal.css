@@ -1,0 +1,902 @@
+/* Стили для модального окна настроек */
+
+/* Модальное окно настроек - центрирование по вертикали */
+#settingsModal .modal-dialog {
+	max-width: 650px;
+	width: 85%;
+	margin: 1rem auto;
+	display: flex;
+	align-items: center;
+	min-height: calc(100vh - 2rem);
+	max-height: calc(100vh - 2rem);
+	/* Убираем transition отсюда, чтобы не было конфликта */
+}
+
+/* Flexbox layout для модального контента */
+#settingsModal .modal-content {
+	display: flex;
+	flex-direction: column;
+	max-height: 100%;
+	overflow: hidden;
+	border: none;
+	border-radius: 12px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Красивый заголовок с градиентом из палитры */
+#settingsModal .modal-header {
+	background: linear-gradient(135deg, #5ec2fc 0%, #667eea 100%);
+	color: #2a2a2a;
+	border: none;
+	border-radius: 12px 12px 0 0;
+	padding: 0.875rem 1.25rem;
+	flex-shrink: 0;
+}
+
+/* Убираем градиент в светлой теме */
+body[data-theme='light'] #settingsModal .modal-header {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border: none;
+}
+
+#settingsModal .modal-title {
+	font-weight: 600;
+	font-size: 1.1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: #2a2a2a;
+}
+
+#settingsModal .modal-title i {
+	font-size: 1.2rem;
+	animation: rotate-gear 4s linear infinite;
+}
+
+/* Анимация вращения шестеренки */
+@keyframes rotate-gear {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Кнопка закрытия */
+#settingsModal .btn-close {
+	filter: brightness(0);
+	opacity: 0.6;
+	transition: all 0.2s ease;
+}
+
+#settingsModal .btn-close:hover {
+	opacity: 0.9;
+	transform: scale(1.1);
+}
+
+/* Тело модального окна */
+#settingsModal .modal-body {
+	padding: 1rem 1.25rem;
+	background-color: var(--bg-secondary);
+	max-height: 45vh;
+	overflow-y: auto;
+	padding-bottom: 0.75rem;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Стилизация скроллбара */
+#settingsModal .modal-body::-webkit-scrollbar {
+	width: 8px;
+}
+
+#settingsModal .modal-body::-webkit-scrollbar-track {
+	background: var(--bg-tertiary);
+	border-radius: 10px;
+}
+
+#settingsModal .modal-body::-webkit-scrollbar-thumb {
+	background: var(--border-color);
+	border-radius: 10px;
+	transition: background 0.2s ease;
+}
+
+#settingsModal .modal-body::-webkit-scrollbar-thumb:hover {
+	background: var(--text-secondary);
+}
+
+/* Улучшенный скролл для мобильных */
+@media (max-width: 768px) {
+	#settingsModal .modal-body::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	#settingsModal .modal-body::-webkit-scrollbar-thumb {
+		background: var(--text-secondary);
+		border-radius: 6px;
+	}
+
+	#settingsModal .modal-body::-webkit-scrollbar-thumb:hover {
+		background: var(--text-primary);
+	}
+}
+
+/* Улучшенные стили для экстренной остановки */
+#settingsModal .bot-control {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0 0 1rem 0;
+	padding: 0.875rem 1rem;
+	background: linear-gradient(
+		135deg,
+		var(--bg-red) 0%,
+		var(--bg-red-hover) 100%
+	);
+	border-radius: 8px;
+	box-shadow: var(--box-shadow-red);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	opacity: 0;
+	transform: translateY(-10px);
+	animation: fadeInDown 0.5s ease 0.2s forwards;
+}
+
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+#settingsModal .bot-control:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+#settingsModal .bot-control h3 {
+	color: var(--text-primary);
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+#settingsModal .bot-control h3::before {
+	content: '⚠️';
+	font-size: 1.1rem;
+}
+
+/* Улучшенный переключатель */
+#settingsModal .toggle-switch {
+	width: 60px;
+	height: 32px;
+}
+
+#settingsModal .toggle-switch label {
+	background-color: rgba(255, 255, 255, 0.3);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#settingsModal .toggle-switch label:before {
+	height: 26px;
+	width: 26px;
+	background-color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#settingsModal .toggle-switch input:checked + label {
+	background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Список сервисов с сеткой */
+#settingsModal .services-list {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+/* Улучшенные карточки сервисов */
+#settingsModal .service-item {
+	border: none;
+	border-radius: 10px;
+	overflow: hidden;
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	background: var(--bg-primary);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	opacity: 0;
+	transform: translateY(10px);
+	animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Задержка анимации для каждой карточки */
+#settingsModal .service-item:nth-child(1) {
+	animation-delay: 0.3s;
+}
+
+#settingsModal .service-item:nth-child(2) {
+	animation-delay: 0.4s;
+}
+
+#settingsModal .service-item:nth-child(3) {
+	animation-delay: 0.5s;
+}
+
+#settingsModal .service-item:nth-child(4) {
+	animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+#settingsModal .service-item:hover {
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+	transform: translateY(-2px);
+}
+
+#settingsModal .service-item.expanded {
+	box-shadow: 0 6px 20px rgba(94, 194, 252, 0.3);
+	transform: scale(1.01);
+}
+
+#settingsModal .service-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.75rem 1rem;
+	background: var(--bg-tertiary);
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+#settingsModal .service-header:hover {
+	background: var(--bg-secondary);
+}
+
+#settingsModal .service-item.expanded .service-header {
+	background: linear-gradient(
+		135deg,
+		rgba(177, 227, 255, 0.15) 0%,
+		rgba(198, 199, 248, 0.15) 100%
+	);
+}
+
+#settingsModal .service-info h6 {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+#settingsModal .service-info h6 i {
+	font-size: 1rem;
+}
+
+#settingsModal .service-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+#settingsModal .service-icon,
+#settingsModal .toggle-icon {
+	color: var(--text-secondary);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#settingsModal .service-icon {
+	font-size: 0.95rem;
+}
+
+#settingsModal .toggle-icon {
+	font-size: 0.875rem;
+}
+
+/* Цветные иконки платформ */
+#settingsModal .service-item[data-service='vk'] .service-info h6 i {
+	color: #4c75a3 !important; /* VK синий */
+}
+
+#settingsModal .service-item[data-service='tg'] .service-info h6 i {
+	color: #0088cc !important; /* Telegram синий */
+}
+
+#settingsModal .service-item[data-service='gis2'] .service-info h6 i {
+	color: #00a651 !important; /* 2GIS зеленый */
+}
+
+#settingsModal .service-item[data-service='yandex'] .service-info h6 i {
+	color: #fc3f1d !important; /* Яндекс красный */
+}
+
+#settingsModal .service-item[data-service='google'] .service-info h6 i {
+	color: #4285f4 !important; /* Google синий */
+}
+
+#settingsModal .service-item.expanded .service-icon {
+	transform: rotate(90deg);
+	color: var(--bg-blue-hover);
+}
+
+#settingsModal .service-item.expanded .toggle-icon {
+	transform: rotate(180deg);
+	color: var(--bg-blue-hover);
+}
+
+/* Настройки сервиса */
+#settingsModal .service-settings {
+	max-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+		opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s, padding 0.4s ease;
+	padding: 0 1rem;
+	background: var(--bg-primary);
+}
+
+#settingsModal .service-item.expanded .service-settings {
+	max-height: 350px;
+	opacity: 1;
+	transform: translateY(0);
+	padding: 1rem;
+	border-top: 1px solid var(--border-color);
+}
+
+#settingsModal .service-settings .form-check {
+	margin-bottom: 0.5rem;
+	padding: 0.5rem 0.5rem 0.5rem 1rem;
+	opacity: 0;
+	transform: translateX(-10px);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#settingsModal .service-item.expanded .service-settings .form-check {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+/* Задержка для каждого элемента формы */
+#settingsModal
+	.service-item.expanded
+	.service-settings
+	.form-check:nth-child(1) {
+	transition-delay: 0.15s;
+}
+
+#settingsModal
+	.service-item.expanded
+	.service-settings
+	.form-check:nth-child(2) {
+	transition-delay: 0.2s;
+}
+
+#settingsModal
+	.service-item.expanded
+	.service-settings
+	.mt-2
+	.form-check:nth-child(1) {
+	transition-delay: 0.25s;
+}
+
+#settingsModal
+	.service-item.expanded
+	.service-settings
+	.mt-2
+	.form-check:nth-child(2) {
+	transition-delay: 0.3s;
+}
+
+#settingsModal
+	.service-item.expanded
+	.service-settings
+	.mt-2
+	.form-check:nth-child(3) {
+	transition-delay: 0.35s;
+}
+
+#settingsModal .service-settings .form-check:last-child {
+	margin-bottom: 0;
+}
+
+#settingsModal .service-settings .form-check-input {
+	width: 1rem;
+	height: 1rem;
+	margin-top: 0.125rem;
+	margin-right: 0.5rem;
+	border: 1px solid var(--border-color);
+	transition: all 0.2s ease;
+	flex-shrink: 0;
+}
+
+#settingsModal .service-settings .form-check-input:checked {
+	background-color: var(--bg-blue-hover);
+	border-color: var(--bg-blue-hover);
+}
+
+#settingsModal .service-settings .form-check-input:focus {
+	box-shadow: 0 0 0 0.25rem rgba(94, 194, 252, 0.25);
+}
+
+#settingsModal .service-settings .form-check-label {
+	font-size: 0.875rem;
+	color: var(--text-primary);
+	margin-left: 0.5rem;
+	cursor: pointer;
+	transition: color 0.2s ease;
+	word-wrap: break-word;
+	hyphens: auto;
+}
+
+#settingsModal .service-settings .form-check-label:hover {
+	color: var(--bg-blue-hover);
+}
+
+/* Подуровень чекбоксов */
+#settingsModal .service-settings .mt-2.ms-3 {
+	margin-left: 1.5rem !important;
+	margin-top: 0.5rem !important;
+	padding-left: 0.75rem;
+	padding-right: 0.375rem;
+	border-left: 1px solid var(--border-color);
+	opacity: 0;
+	transform: translateX(-10px);
+	transition: opacity 0.3s ease 0.2s, transform 0.3s ease 0.2s;
+}
+
+#settingsModal .service-item.expanded .service-settings .mt-2.ms-3 {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+/* Футер модального окна - зафиксированный */
+#settingsModal .modal-footer {
+	background: var(--bg-tertiary);
+	border: none;
+	border-radius: 0 0 12px 12px;
+	padding: 0.75rem 1.25rem;
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	flex-shrink: 0;
+}
+
+#settingsModal .modal-footer .btn {
+	padding: 0.5rem 1.25rem;
+	font-weight: 500;
+	font-size: 0.875rem;
+	border-radius: 6px;
+	transition: all 0.3s ease;
+}
+
+#settingsModal .modal-footer .btn-primary {
+	background: linear-gradient(
+		135deg,
+		var(--bg-blue-hover) 0%,
+		var(--bg-purple-hover) 100%
+	);
+	border: none;
+	color: var(--text-primary);
+}
+
+#settingsModal .modal-footer .btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(94, 194, 252, 0.4);
+}
+
+#settingsModal .modal-footer .btn-secondary {
+	background: var(--bg-secondary);
+	border: 2px solid var(--border-color);
+	color: var(--text-primary);
+}
+
+#settingsModal .modal-footer .btn-secondary:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--text-secondary);
+	transform: translateY(-2px);
+}
+
+#settingsModal .modal-footer .btn-warning {
+	background: var(--bg-yellow);
+	border: 2px solid var(--bg-yellow);
+	color: #2a2a2a;
+	font-weight: 500;
+}
+
+#settingsModal .modal-footer .btn-warning:hover {
+	background: var(--bg-yellow-hover);
+	border-color: var(--bg-yellow-hover);
+	color: #2a2a2a;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(246, 187, 66, 0.4);
+}
+
+#settingsModal .modal-footer .btn-warning i {
+	margin-right: 0.375rem;
+}
+
+/* Скрываем кнопку "Отменить изменения" по умолчанию */
+#settingsModal .modal-footer .btn-warning {
+	display: none;
+}
+
+/* Анимация появления модального окна */
+/* Начальное состояние - невидимо, но уже по центру */
+#settingsModal.fade .modal-dialog {
+	opacity: 0;
+	transform: scale(0.95);
+	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Появление - плавно становится видимым и увеличивается до нормального размера */
+#settingsModal.fade.show .modal-dialog {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	#settingsModal .modal-dialog {
+		max-width: 95%;
+		width: 95%;
+		margin: 0.5rem auto;
+		min-height: calc(100vh - 1rem);
+		max-height: calc(100vh - 1rem);
+	}
+
+	#settingsModal .modal-header {
+		padding: 0.875rem 1.25rem;
+		flex-shrink: 0;
+	}
+
+	#settingsModal .modal-title {
+		font-size: 1rem;
+	}
+
+	#settingsModal .modal-body {
+		padding: 0.875rem 1rem;
+		max-height: 50vh;
+		overflow-y: auto;
+		flex: 1;
+	}
+
+	#settingsModal .modal-footer {
+		flex-shrink: 0;
+	}
+
+	#settingsModal .bot-control {
+		flex-direction: column;
+		text-align: center;
+		gap: 0.75rem;
+		padding: 0.75rem;
+	}
+
+	#settingsModal .service-header {
+		padding: 0.625rem 0.875rem;
+	}
+
+	#settingsModal .service-info h6 {
+		font-size: 0.875rem;
+	}
+
+	#settingsModal .service-settings .mt-2.ms-3 {
+		margin-left: 1rem !important;
+	}
+
+	#settingsModal .modal-footer {
+		padding: 0.75rem 1.25rem;
+		flex-direction: column;
+	}
+
+	#settingsModal .modal-footer .btn {
+		width: 100%;
+		font-size: 0.8rem;
+	}
+}
+
+/* Улучшенная мобильная адаптация */
+@media (max-width: 480px) {
+	#settingsModal .modal-dialog {
+		max-width: 98%;
+		width: 98%;
+		margin: 0.25rem auto;
+		min-height: calc(100vh - 0.5rem);
+		max-height: calc(100vh - 0.5rem);
+	}
+
+	#settingsModal .modal-header {
+		padding: 0.75rem 1rem;
+		border-radius: 8px 8px 0 0;
+		flex-shrink: 0;
+	}
+
+	#settingsModal .modal-title {
+		font-size: 0.9rem;
+	}
+
+	#settingsModal .modal-title i {
+		font-size: 1rem;
+	}
+
+	#settingsModal .modal-body {
+		padding: 0.75rem;
+		max-height: 55vh;
+		overflow-y: auto;
+		flex: 1;
+	}
+
+	#settingsModal .modal-footer {
+		flex-shrink: 0;
+	}
+
+	#settingsModal .bot-control {
+		padding: 0.625rem;
+		margin-bottom: 0.75rem;
+	}
+
+	#settingsModal .bot-control h3 {
+		font-size: 0.85rem;
+	}
+
+	#settingsModal .toggle-switch {
+		width: 50px;
+		height: 28px;
+	}
+
+	#settingsModal .toggle-switch label:before {
+		height: 22px;
+		width: 22px;
+	}
+
+	#settingsModal .service-header {
+		padding: 0.5rem 0.75rem;
+	}
+
+	#settingsModal .service-info h6 {
+		font-size: 0.8rem;
+	}
+
+	#settingsModal .service-icon,
+	#settingsModal .toggle-icon {
+		font-size: 0.8rem;
+	}
+
+	#settingsModal .service-settings {
+		padding: 0.75rem;
+	}
+
+	#settingsModal .service-settings .form-check-label {
+		font-size: 0.8rem;
+	}
+
+	#settingsModal .service-settings .mt-2.ms-3 {
+		margin-left: 0.75rem !important;
+		padding-left: 0.5rem;
+	}
+
+	#settingsModal .modal-footer {
+		padding: 0.625rem 1rem;
+		gap: 0.375rem;
+	}
+
+	#settingsModal .modal-footer .btn {
+		padding: 0.5rem 1rem;
+		font-size: 0.75rem;
+	}
+}
+
+/* Темная тема - используем более темные оттенки */
+[data-theme='dark'] #settingsModal .modal-header {
+	/* В темной теме градиент более приглушенный */
+	background: linear-gradient(
+		135deg,
+		rgba(177, 227, 255, 0.3) 0%,
+		rgba(198, 199, 248, 0.3) 100%
+	);
+}
+
+[data-theme='dark'] #settingsModal .modal-title,
+[data-theme='dark'] #settingsModal .modal-header {
+	color: var(--text-primary);
+}
+
+[data-theme='dark'] #settingsModal .btn-close {
+	filter: brightness(0) invert(1);
+	opacity: 0.8;
+}
+
+[data-theme='dark'] #settingsModal .btn-close:hover {
+	opacity: 1;
+}
+
+[data-theme='dark'] #settingsModal .bot-control {
+	/* Красный градиент для темной темы */
+	background: linear-gradient(
+		135deg,
+		var(--bg-red) 0%,
+		var(--bg-red-hover) 100%
+	);
+}
+
+[data-theme='dark'] #settingsModal .service-item:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] #settingsModal .service-item.expanded {
+	border-color: var(--bg-blue-hover);
+	box-shadow: 0 4px 16px rgba(94, 194, 252, 0.2);
+}
+
+/* Стили для вкладок навигации в модальном окне */
+#settingsModal .nav-tabs {
+	border-bottom: 2px solid var(--border-color);
+	margin-bottom: 1.5rem;
+	padding-bottom: 0;
+}
+
+#settingsModal .nav-tabs .nav-link {
+	border: 1px solid var(--border-color);
+	border-bottom: none;
+	border-radius: 8px 8px 0 0;
+	padding: 0.75rem 1.25rem;
+	margin-right: 0.5rem;
+	font-weight: 500;
+	color: var(--text-secondary);
+	background: transparent;
+	transition: all 0.3s ease;
+	position: relative;
+}
+
+#settingsModal .nav-tabs .nav-link:hover {
+	color: var(--text-primary);
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	border-bottom: none;
+}
+
+/* Активная вкладка - светлая тема */
+#settingsModal .nav-tabs .nav-link.active {
+	color: #0d6efd;
+	background: var(--bg-primary);
+	border: 1px solid var(--border-color);
+	border-bottom: 3px solid #0d6efd;
+	font-weight: 600;
+	box-shadow: 0 -2px 8px rgba(13, 110, 253, 0.15);
+}
+
+/* Активная вкладка - темная тема */
+[data-theme='dark'] #settingsModal .nav-tabs .nav-link.active,
+body[data-theme='dark'] #settingsModal .nav-tabs .nav-link.active {
+	color: #5ec2fc;
+	background: rgba(94, 194, 252, 0.1);
+	border: 1px solid rgba(94, 194, 252, 0.3);
+	border-bottom: 3px solid #5ec2fc;
+	font-weight: 600;
+	box-shadow: 0 -2px 12px rgba(94, 194, 252, 0.3);
+}
+
+/* Неактивные вкладки - темная тема */
+[data-theme='dark'] #settingsModal .nav-tabs .nav-link,
+body[data-theme='dark'] #settingsModal .nav-tabs .nav-link {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='dark'] #settingsModal .nav-tabs .nav-link:hover,
+body[data-theme='dark'] #settingsModal .nav-tabs .nav-link:hover {
+	color: rgba(255, 255, 255, 0.9);
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(255, 255, 255, 0.2);
+	border-bottom: none;
+}
+
+/* Неактивные вкладки - светлая тема */
+body[data-theme='light'] #settingsModal .nav-tabs .nav-link,
+[data-theme='light'] #settingsModal .nav-tabs .nav-link {
+	color: #6c757d;
+}
+
+body[data-theme='light'] #settingsModal .nav-tabs .nav-link:hover,
+[data-theme='light'] #settingsModal .nav-tabs .nav-link:hover {
+	color: #212529;
+	background: #f8f9fa;
+	border-color: #dee2e6;
+	border-bottom: none;
+}
+
+/* Иконки в вкладках */
+#settingsModal .nav-tabs .nav-link i {
+	margin-right: 0.5rem;
+	font-size: 1rem;
+}
+
+#settingsModal .nav-tabs .nav-link.active i {
+	color: inherit;
+}
+
+/* Адаптивность для вкладок */
+@media (max-width: 768px) {
+	#settingsModal .nav-tabs .nav-link {
+		padding: 0.625rem 1rem;
+		font-size: 0.875rem;
+		margin-right: 0.25rem;
+	}
+
+	#settingsModal .nav-tabs .nav-link i {
+		font-size: 0.9rem;
+		margin-right: 0.375rem;
+	}
+}
+
+/* Информационный блок в модальном окне */
+#settingsModal .alert-info {
+	background-color: rgba(13, 110, 253, 0.1);
+	border-color: rgba(13, 110, 253, 0.3);
+	color: var(--text-primary);
+	margin-top: 1rem;
+	margin-bottom: 0;
+}
+
+#settingsModal .alert-info strong {
+	color: var(--text-primary);
+}
+
+#settingsModal .alert-info p {
+	color: var(--text-secondary);
+	margin-bottom: 0;
+}
+
+/* Темная тема для инфобокса */
+[data-theme='dark'] #settingsModal .alert-info,
+body[data-theme='dark'] #settingsModal .alert-info {
+	background-color: rgba(94, 194, 252, 0.1);
+	border-color: rgba(94, 194, 252, 0.3);
+	color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='dark'] #settingsModal .alert-info strong,
+body[data-theme='dark'] #settingsModal .alert-info strong {
+	color: #5ec2fc;
+}
+
+[data-theme='dark'] #settingsModal .alert-info p,
+body[data-theme='dark'] #settingsModal .alert-info p {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 480px) {
+	#settingsModal .nav-tabs {
+		margin-bottom: 1rem;
+	}
+
+	#settingsModal .nav-tabs .nav-link {
+		padding: 0.5rem 0.75rem;
+		font-size: 0.8rem;
+	}
+
+	#settingsModal .nav-tabs .nav-link i {
+		font-size: 0.85rem;
+		margin-right: 0.25rem;
+	}
+}

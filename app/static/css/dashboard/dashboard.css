@@ -1,0 +1,22 @@
+/* Основной CSS файл - импортирует все модули */
+
+/* Стили для главной страницы с аналитикой */
+@import url('modules/analytics_home.css');
+
+/* Стили для шапки */
+@import url('modules/dashboard_header.css');
+
+/* Стили для iframe  */
+@import url('modules/iframe.css');
+
+/* Стили для сайдбара */
+@import url('modules/sidebar.css');
+
+/* Стили для профиля пользователя */
+@import url('modules/user_profile.css');
+
+.dashboard-container {
+	display: flex;
+	height: 100vh;
+	width: 100%;
+}

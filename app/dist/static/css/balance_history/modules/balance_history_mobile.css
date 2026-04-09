@@ -1,0 +1,1092 @@
+/* ================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ BALANCE_HISTORY
+   Mobile-first подход для устройств 320px - 768px
+   ================================================ */
+
+/* ===== БАЗОВЫЕ НАСТРОЙКИ ДЛЯ МОБИЛЬНЫХ ===== */
+@media (max-width: 768px) {
+	/* Предотвращение горизонтального скролла */
+	body {
+		overflow-x: hidden;
+		max-width: 100vw;
+	}
+
+	.balance-history-page {
+		padding: 0.5rem;
+		max-height: none;
+		overflow: visible;
+		height: 100vh;
+	}
+
+	.balance-history-page .container {
+		padding: 0;
+		max-height: none;
+		overflow: visible;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.balance-history-page h2 {
+		font-size: 1.5rem;
+		margin-bottom: 1rem;
+		color: var(--text-primary);
+	}
+
+	/* ===== ФИЛЬТРЫ (СТИЛЬ CONTROLS-TOOLBAR) ===== */
+	.balance-history-page .card {
+		background: var(--bg-tertiary);
+		border-radius: 12px;
+		padding: 0;
+		margin-bottom: 1rem;
+		box-shadow: none;
+		border: 1px solid var(--border-color);
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.balance-history-page .card:active {
+		border-color: var(--text-secondary);
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+		transform: scale(0.995);
+	}
+
+	body[data-theme='dark'] .balance-history-page .card,
+	[data-theme='dark'] .balance-history-page .card {
+		background: var(--bg-tertiary);
+		box-shadow: none;
+	}
+
+	body[data-theme='dark'] .balance-history-page .card:active,
+	[data-theme='dark'] .balance-history-page .card:active {
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+		border-color: rgba(255, 255, 255, 0.2);
+	}
+
+	.balance-history-page .card-body {
+		padding: 0.75rem;
+	}
+
+	/* Контейнер кнопки фильтров */
+	.balance-history-page .filters-header {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin-bottom: 0.75rem;
+		padding-bottom: 0;
+		transition: all 0.3s ease;
+	}
+
+	.balance-history-page .btn-toggle-filters {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		padding: 0.625rem 1.25rem;
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.625rem;
+		width: auto;
+		min-width: 140px;
+		height: 44px;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		position: relative;
+		overflow: hidden;
+	}
+
+	[data-theme='dark'] .balance-history-page .btn-toggle-filters {
+		background: var(--bg-secondary);
+		border-color: var(--border-color);
+		color: var(--text-primary);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	}
+
+	.balance-history-page .btn-toggle-filters:hover {
+		background: var(--bg-tertiary);
+		border-color: var(--text-secondary);
+		transform: translateY(-1px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	}
+
+	[data-theme='dark'] .balance-history-page .btn-toggle-filters:hover {
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+		border-color: rgba(255, 255, 255, 0.2);
+	}
+
+	/* Текст кнопки */
+	.balance-history-page .btn-toggle-filters .filters-button-text {
+		font-size: 0.9375rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		position: relative;
+		z-index: 1;
+		text-transform: none;
+		color: var(--text-primary);
+	}
+
+	.balance-history-page .btn-toggle-filters i {
+		font-size: 1.1rem;
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		position: relative;
+		z-index: 1;
+		color: var(--text-primary);
+	}
+
+	.balance-history-page .btn-toggle-filters.collapsed i {
+		transform: rotate(-180deg);
+	}
+
+	.balance-history-page .btn-toggle-filters:active {
+		transform: translateY(0);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	}
+
+	[data-theme='dark'] .balance-history-page .btn-toggle-filters:active {
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	}
+
+	/* Убрана пульсирующая анимация для более спокойного вида */
+	.balance-history-page .btn-toggle-filters.collapsed {
+		/* Без анимации */
+	}
+
+	/* Анимация сворачивания фильтров */
+	.balance-history-page .filters-collapsible {
+		max-height: 1000px;
+		overflow: hidden;
+		transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease,
+			margin 0.3s ease;
+		opacity: 1;
+	}
+
+	.balance-history-page .filters-collapsible.collapsed {
+		max-height: 0;
+		opacity: 0;
+		margin-bottom: 0 !important;
+	}
+
+	/* Когда фильтры свернуты, уменьшаем отступ */
+	.balance-history-page
+		.filters-header:has(+ form .filters-collapsible.collapsed) {
+		margin-bottom: 0.5rem;
+	}
+
+	/* Разделитель между фильтрами и итогами */
+	.balance-history-page .filter-summary-divider {
+		margin: 0.75rem 0;
+		border-top: 1px solid var(--border-color);
+		opacity: 0.5;
+		transition: all 0.3s ease;
+	}
+
+	.balance-history-page .filter-summary-divider.collapsed {
+		margin: 0;
+		opacity: 0;
+	}
+
+	/* Секция итогов внутри card на мобильных */
+	.balance-history-page .summary-section .d-flex.justify-content-between {
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: stretch !important;
+		width: 100%;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	.balance-history-page .summary-section .summary-stats {
+		gap: 0.5rem;
+		width: 100%;
+		flex-wrap: wrap;
+		flex-direction: column;
+	}
+
+	.balance-history-page .summary-section .summary-stats > div {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5rem;
+		background: var(--bg-secondary);
+		border-radius: 6px;
+		border: 1px solid var(--border-color);
+		width: 100%;
+		min-width: 0;
+		word-wrap: break-word;
+		overflow-wrap: break-word;
+	}
+
+	.balance-history-page .summary-section .summary-stats > div .fw-bold {
+		font-size: 0.8125rem;
+		white-space: nowrap;
+		margin-right: 0.5rem;
+	}
+
+	.balance-history-page .summary-section .summary-stats > div .badge {
+		font-size: 0.8125rem;
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.balance-history-page .summary-section .summary-actions {
+		flex-direction: column;
+		width: 100%;
+		gap: 0.75rem;
+	}
+
+	.balance-history-page .current-balance-display {
+		width: 100%;
+		justify-content: space-between;
+		padding: 0.75rem 1rem;
+	}
+
+	.balance-history-page .current-balance-display .balance-label {
+		font-size: 0.875rem;
+	}
+
+	.balance-history-page .current-balance-display .balance-value {
+		font-size: 1rem;
+	}
+
+	.balance-history-page .summary-section .summary-button {
+		width: 100%;
+	}
+
+	.balance-history-page .card .row {
+		margin: 0;
+	}
+
+	.balance-history-page .card .row > [class*='col-'] {
+		padding-left: 0;
+		padding-right: 0;
+		margin-bottom: 0.75rem;
+	}
+
+	.balance-history-page .card .row > [class*='col-']:last-child {
+		margin-bottom: 0;
+	}
+
+	.balance-history-page .card .form-group {
+		margin-bottom: 0;
+	}
+
+	.balance-history-page .card .form-label {
+		font-weight: 500;
+		color: var(--text-secondary);
+		margin-bottom: 0.5rem;
+		font-size: 0.875rem;
+		display: block;
+	}
+
+	.balance-history-page .card .form-control,
+	.balance-history-page .card .form-select {
+		min-height: 44px;
+		padding: 0.75rem;
+		font-size: 1rem;
+		border-radius: 8px;
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		width: 100%;
+		transition: all 0.2s ease;
+	}
+
+	.balance-history-page .card .form-control:focus,
+	.balance-history-page .card .form-select:focus {
+		border-color: var(--text-secondary);
+		box-shadow: none;
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+		outline: none;
+	}
+
+	/* Кнопки в мобильной версии */
+	.balance-history-page .card .filter-buttons {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: stretch;
+		padding: 0 4px;
+	}
+
+	.balance-history-page .card .btn {
+		width: 100%;
+		min-height: 44px;
+		margin: 0;
+		border-radius: 8px;
+		font-size: 1rem;
+		font-weight: 500;
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.balance-history-page .card .btn-success {
+		background: linear-gradient(
+			135deg,
+			var(--bg-green) 0%,
+			var(--bg-green-hover) 100%
+		);
+		border: none;
+		color: var(--text-primary);
+		box-shadow: 0 2px 8px rgba(90, 156, 94, 0.2);
+	}
+
+	.balance-history-page .card .btn-success:not(:disabled):active {
+		transform: scale(0.98);
+		box-shadow: 0 2px 8px rgba(90, 156, 94, 0.3);
+	}
+
+	.balance-history-page .card .btn-success:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+		background: var(--bg-tertiary);
+		box-shadow: none;
+		padding: 0 4px;
+		color: var(--text-primary);
+	}
+
+	/* Анимация на мобильных */
+	.balance-history-page .card .btn-success.highlight {
+		animation: filterButtonPulseMobile 2s ease-in-out infinite;
+	}
+
+	.balance-history-page .card .btn-success.highlight::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -100%;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(255, 255, 255, 0.3),
+			transparent
+		);
+		animation: shimmerMobile 2s infinite;
+		pointer-events: none;
+	}
+
+	@keyframes filterButtonPulseMobile {
+		0%,
+		100% {
+			box-shadow: 0 2px 8px rgba(90, 156, 94, 0.2);
+		}
+		50% {
+			box-shadow: 0 4px 16px rgba(90, 156, 94, 0.5);
+		}
+	}
+
+	@keyframes shimmerMobile {
+		0% {
+			left: -100%;
+		}
+		100% {
+			left: 100%;
+		}
+	}
+
+	.balance-history-page .card .btn-secondary {
+		background-color: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+	}
+
+	.balance-history-page .card .btn-secondary:active {
+		transform: scale(0.98);
+	}
+
+	/* Иконки в кнопках на мобильных */
+	.balance-history-page .card .btn i {
+		font-size: 1.1rem;
+		transition: transform 0.2s ease;
+	}
+
+	.balance-history-page .card .btn-success.highlight i {
+		animation: iconPulseMobile 1s ease-in-out infinite;
+	}
+
+	@keyframes iconPulseMobile {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.15);
+		}
+	}
+
+	/* ===== СТАРЫЕ СТИЛИ ДЛЯ ОТДЕЛЬНОГО БЛОКА SUMMARY - БОЛЬШЕ НЕ ИСПОЛЬЗУЮТСЯ ===== */
+	/* Summary теперь внутри card вместе с фильтрами */
+	/* .balance-history-page .row.mb-3 {
+		background: var(--bg-tertiary);
+		border-radius: 12px;
+		padding: 0.75rem;
+		margin-bottom: 1rem;
+		margin-left: 0;
+		margin-right: 0;
+		box-shadow: none;
+		border: 1px solid var(--border-color);
+	}
+
+	.balance-history-page .row.mb-3 > [class*='col-'] {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	body[data-theme='dark'] .balance-history-page .row.mb-3,
+	[data-theme='dark'] .balance-history-page .row.mb-3 {
+		background: var(--bg-tertiary);
+		box-shadow: none;
+	}
+
+	.balance-history-page .summary-with-button .d-flex.justify-content-between {
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: stretch !important;
+	}
+
+	.balance-history-page .summary-stats {
+		flex-direction: column;
+		gap: 0.5rem;
+		width: 100%;
+	}
+
+	.balance-history-page .summary-stats > div {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5rem;
+		background: var(--bg-secondary);
+		border-radius: 6px;
+		border: 1px solid var(--border-color);
+	}
+
+	.balance-history-page .summary-button {
+		width: 100%;
+	} */
+
+	.balance-history-page .btn-add-balance {
+		width: 100%;
+		min-height: 40px;
+		justify-content: center;
+		font-size: 0.9375rem;
+		padding: 0.625rem 0.875rem;
+		background: linear-gradient(
+			135deg,
+			var(--bg-green) 0%,
+			var(--bg-green-hover) 100%
+		);
+		border: none;
+		color: var(--text-primary);
+		font-weight: 500;
+		box-shadow: 0 2px 8px rgba(90, 156, 94, 0.3);
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.balance-history-page .btn-add-balance:active {
+		transform: scale(0.98);
+		box-shadow: 0 2px 8px rgba(90, 156, 94, 0.4);
+	}
+
+	.balance-history-page .btn-add-balance i {
+		font-size: 1.1rem;
+		transition: transform 0.2s ease;
+	}
+
+	.balance-history-page .btn-add-balance:active i {
+		transform: scale(1.1) rotate(90deg);
+	}
+
+	/* Стили для статистики внутри summary (внутри card) */
+	.balance-history-page .summary-section .fw-bold {
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--text-secondary);
+		margin-right: 0;
+	}
+
+	.balance-history-page .summary-section .badge {
+		font-size: 0.8125rem !important;
+		font-weight: 600;
+		padding: 0.375rem 0.625rem;
+		border-radius: 6px;
+		margin-left: 0.375rem;
+	}
+
+	.balance-history-page .summary-section .badge.bg-success {
+		background: linear-gradient(
+			135deg,
+			var(--bg-green) 0%,
+			var(--bg-green-hover) 100%
+		) !important;
+		color: var(--text-primary);
+	}
+
+	.balance-history-page .summary-section .badge.bg-danger {
+		background: linear-gradient(
+			135deg,
+			var(--bg-red) 0%,
+			var(--bg-red-hover) 100%
+		) !important;
+		color: var(--text-primary);
+	}
+
+	/* ===== ТАБЛИЦА → КАРТОЧКИ ===== */
+	.balance-history-table {
+		display: none; /* Скрываем таблицу на мобильных */
+	}
+
+	/* Мобильные карточки истории с скроллом */
+	.mobile-history-cards {
+		display: block;
+		height: 100%;
+		overflow-y: auto;
+		overflow-x: hidden;
+		padding-right: 0.25rem;
+	}
+
+	/* Стили для скроллбара мобильных карточек */
+	.mobile-history-cards::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.mobile-history-cards::-webkit-scrollbar-track {
+		background: var(--bg-tertiary);
+		border-radius: 3px;
+	}
+
+	.mobile-history-cards::-webkit-scrollbar-thumb {
+		background: var(--bg-green);
+		border-radius: 3px;
+	}
+
+	.mobile-history-cards::-webkit-scrollbar-thumb:hover {
+		background: var(--bg-green-hover);
+	}
+
+	.history-card {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 12px;
+		padding: 1rem;
+		margin-bottom: 1rem;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		transition: all 0.3s ease;
+	}
+
+	.history-card:hover {
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+		transform: translateY(-2px);
+	}
+
+	body[data-theme='dark'] .history-card,
+	[data-theme='dark'] .history-card {
+		background: var(--bg-secondary);
+		border-color: var(--border-color);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	}
+
+	body[data-theme='dark'] .history-card:hover,
+	[data-theme='dark'] .history-card:hover {
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+	}
+
+	.history-card-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 0.75rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.history-card-date {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		font-weight: 500;
+	}
+
+	.history-card-type {
+		padding: 0.25rem 0.75rem;
+		border-radius: 12px;
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.history-card-type.replenishment {
+		background: linear-gradient(135deg, #28a745, #20c997);
+		color: white;
+	}
+
+	.history-card-type.withdrawal {
+		background: linear-gradient(135deg, #dc3545, #c82333);
+		color: white;
+	}
+
+	.history-card-body {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+
+	.history-card-item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.history-card-label {
+		font-size: 0.75rem;
+		color: var(--text-secondary);
+		margin-bottom: 0.25rem;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		font-weight: 600;
+	}
+
+	.history-card-value {
+		font-size: 1rem;
+		color: var(--text-primary);
+		font-weight: 600;
+	}
+
+	.history-card-value.amount {
+		font-size: 1.1rem;
+	}
+
+	.history-card-value.positive {
+		color: #28a745;
+	}
+
+	.history-card-value.negative {
+		color: #dc3545;
+	}
+
+	/* ===== ПАГИНАЦИЯ ===== */
+	.pagination-wrapper {
+		margin-top: 1rem;
+	}
+
+	.pagination {
+		display: none !important;
+	}
+
+	/* Мобильная пагинация */
+	.balance-history-page .pagination-controls-combined {
+		flex-direction: column;
+		/* gap: 15px; */
+		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	/* Первая строка: селектор и пагинация (в колонку на мобильных) */
+	.balance-history-page .pagination-controls-combined > div:first-child {
+		display: flex;
+
+		width: 100%;
+		gap: 1rem;
+		align-items: stretch;
+	}
+
+	.balance-history-page .per-page-selector {
+		justify-content: center;
+	}
+
+	.balance-history-page .per-page-selector label {
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--text-primary);
+	}
+
+	.balance-history-page .per-page-selector select {
+		min-height: 44px;
+		padding: 0.75rem;
+		font-size: 1rem;
+		border: 1px solid var(--border-color);
+		border-radius: 4px;
+		background: var(--bg-primary);
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+		text-align: center;
+	}
+
+	.balance-history-page .per-page-selector select:hover {
+		border-color: var(--border-color);
+		background: var(--bg-secondary);
+	}
+
+	.balance-history-page .per-page-selector select:focus {
+		outline: none;
+		border-color: var(--border-color);
+		box-shadow: var(--box-shadow);
+	}
+
+	/* Вторая строка: информация о количестве записей */
+	.balance-history-page .pagination-info {
+		text-align: center;
+		width: 100%;
+		font-size: 0.9375rem;
+		color: var(--text-secondary);
+	}
+
+	.mobile-pagination-numbers {
+		display: flex !important;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.mobile-pagination-numbers .page-link {
+		min-width: 44px;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 4px;
+		font-weight: 500;
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+		padding: 0.5rem 0.75rem;
+		font-size: 1rem;
+	}
+
+	.mobile-pagination-numbers .page-link:hover {
+		background: var(--bg-tertiary);
+		border-color: var(--border-color);
+	}
+
+	.mobile-pagination-numbers .page-link.active {
+		background: var(--bg-primary);
+		color: var(--text-primary);
+		border: 3px solid #6c757d;
+		font-weight: 700;
+		box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+		position: relative;
+		animation: pulseBorderMobile 2s ease-in-out infinite;
+	}
+
+	.mobile-pagination-numbers .page-link.active:active {
+		transform: scale(0.95);
+		box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+			0 4px 12px rgba(108, 117, 125, 0.2);
+	}
+
+	.mobile-pagination-numbers .page-link.disabled {
+		color: var(--text-secondary);
+		background: var(--bg-tertiary);
+		border-color: var(--border-color);
+		cursor: not-allowed;
+	}
+
+	/* Анимация для мобильной пагинации */
+	@keyframes pulseBorderMobile {
+		0%,
+		100% {
+			box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+		}
+		50% {
+			box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.35);
+		}
+	}
+
+	/* Темная тема для мобильной пагинации */
+	[data-theme='dark'] .mobile-pagination-numbers .page-link.active {
+		border-color: #495057;
+		box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+		animation: pulseBorderMobileDark 2s ease-in-out infinite;
+	}
+
+	@keyframes pulseBorderMobileDark {
+		0%,
+		100% {
+			box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+		}
+		50% {
+			box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.5);
+		}
+	}
+
+	/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+	.empty-state {
+		text-align: center;
+		padding: 2rem 1rem;
+		color: var(--text-secondary);
+	}
+
+	.empty-state i {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		opacity: 0.5;
+	}
+
+	.empty-state p {
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	/* ===== КНОПКА ПОПОЛНЕНИЯ БАЛАНСА (МОБИЛЬНАЯ) ===== */
+	/* Старые стили для отдельной кнопки - больше не используются */
+	/* .balance-history-page .d-flex.justify-content-end {
+		justify-content: center !important;
+	}
+
+	.balance-history-page .btn-primary {
+		width: 100%;
+		min-height: 48px;
+		font-size: 1rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		background: linear-gradient(
+			135deg,
+			var(--bg-blue-hover) 0%,
+			var(--bg-purple-hover) 100%
+		);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		font-weight: 500;
+		border-radius: 8px;
+		transition: all 0.2s ease;
+		box-shadow: 0 2px 8px rgba(94, 194, 252, 0.2);
+	}
+
+	.balance-history-page .btn-primary:active {
+		transform: scale(0.98);
+		box-shadow: 0 2px 8px rgba(94, 194, 252, 0.3);
+	} */
+
+	/* ===== МОДАЛЬНОЕ ОКНО (МОБИЛЬНОЕ) ===== */
+	#addBalanceModal .modal-dialog {
+		margin: 0.75rem;
+		max-width: calc(100% - 1.5rem);
+		width: calc(100% - 1.5rem);
+	}
+
+	#addBalanceModal .modal-content {
+		border-radius: 12px;
+	}
+
+	#addBalanceModal .modal-header {
+		padding: 1rem 1.25rem;
+		border-radius: 12px 12px 0 0;
+	}
+
+	#addBalanceModal .modal-header .modal-title {
+		font-size: 1.05rem;
+	}
+
+	#addBalanceModal .modal-title i {
+		font-size: 1.2rem;
+	}
+
+	#addBalanceModal .modal-header .btn-close {
+		width: 36px;
+		height: 36px;
+		min-width: 36px;
+		min-height: 36px;
+	}
+
+	#addBalanceModal .modal-body {
+		padding: 1.25rem 1rem;
+		max-height: none;
+		overflow-y: visible;
+	}
+
+	#addBalanceModal .billing-form {
+		gap: 1rem;
+	}
+
+	#addBalanceModal .billing-form .form-label {
+		font-size: 0.9rem;
+		margin-bottom: 0.5rem;
+	}
+
+	#addBalanceModal .billing-form .form-control,
+	#addBalanceModal .billing-form select.form-control {
+		padding: 0.75rem;
+		font-size: 1rem;
+		min-height: 48px;
+		border-radius: 8px;
+	}
+
+	#addBalanceModal .billing-form .btn-primary {
+		padding: 0.875rem 1.25rem;
+		font-size: 1rem;
+		min-height: 52px;
+		margin-top: 0.75rem;
+	}
+
+	#addBalanceModal .balance-info {
+		margin-top: 1.25rem;
+		padding-top: 1.25rem;
+	}
+
+	#addBalanceModal .balance-info .card-body {
+		padding: 0.875rem 1rem;
+	}
+
+	#addBalanceModal .balance-info p {
+		font-size: 0.9rem;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.375rem;
+	}
+
+	#addBalanceModal .balance-info .badge {
+		font-size: 0.95rem;
+		padding: 0.5rem 0.75rem;
+	}
+
+	/* ===== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (< 380px) ===== */
+	@media (max-width: 380px) {
+		.history-card {
+			padding: 0.75rem;
+		}
+
+		.history-card-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+
+		.history-card-body {
+			grid-template-columns: 1fr;
+		}
+
+		.mobile-pagination-numbers .page-link {
+			min-width: 38px;
+			min-height: 38px;
+			font-size: 0.85rem;
+		}
+
+		.summary-value {
+			font-size: 1.1rem;
+		}
+
+		/* Модальное окно на очень маленьких экранах */
+		#addBalanceModal .modal-dialog {
+			margin: 0.5rem;
+			max-width: calc(100% - 1rem);
+			width: calc(100% - 1rem);
+		}
+
+		#addBalanceModal .modal-header {
+			padding: 0.875rem 1rem;
+		}
+
+		#addBalanceModal .modal-header .modal-title {
+			font-size: 0.95rem;
+		}
+
+		#addBalanceModal .modal-title i {
+			font-size: 1.1rem;
+		}
+
+		#addBalanceModal .modal-header .btn-close {
+			width: 32px;
+			height: 32px;
+			min-width: 32px;
+			min-height: 32px;
+		}
+
+		#addBalanceModal .modal-body {
+			padding: 1rem 0.875rem;
+		}
+
+		#addBalanceModal .billing-form {
+			gap: 0.875rem;
+		}
+
+		#addBalanceModal .billing-form .form-control,
+		#addBalanceModal .billing-form select.form-control {
+			min-height: 44px;
+			padding: 0.625rem 0.75rem;
+		}
+
+		#addBalanceModal .billing-form .btn-primary {
+			min-height: 48px;
+			padding: 0.75rem 1rem;
+		}
+
+		/* Фильтры на очень маленьких экранах */
+		.balance-history-page .card-body {
+			padding: 0.75rem;
+		}
+
+		.balance-history-page .card .form-control,
+		.balance-history-page .card .form-select {
+			min-height: 42px;
+			padding: 0.5rem;
+			font-size: 0.9rem;
+		}
+
+		.balance-history-page .card .btn {
+			min-height: 42px;
+			font-size: 0.9rem;
+		}
+
+		/* Summary внутри card на очень маленьких экранах */
+		.balance-history-page .summary-section .summary-stats > div {
+			padding: 0.5rem;
+		}
+
+		.balance-history-page .summary-section .fw-bold {
+			font-size: 0.75rem;
+		}
+
+		.balance-history-page .summary-section .badge {
+			font-size: 0.75rem !important;
+			padding: 0.3rem 0.5rem;
+		}
+
+		/* Кнопка пополнения баланса на очень маленьких экранах */
+		.balance-history-page .btn-add-balance {
+			min-height: 38px;
+			font-size: 0.875rem;
+			padding: 0.5rem 0.75rem;
+		}
+	}
+}
+
+/* ===== TABLET (769px - 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+	.filter-card .btn {
+		width: auto;
+		min-width: 150px;
+	}
+
+	.history-card-body {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+/* ===== ДЕСКТОП (1025px+) - ПОКАЗЫВАЕМ ТАБЛИЦУ ===== */
+@media (min-width: 769px) {
+	.mobile-history-cards {
+		display: none;
+	}
+
+	.balance-history-table {
+		display: block;
+	}
+
+	.mobile-pagination-numbers {
+		display: none !important;
+	}
+
+	.pagination {
+		display: flex !important;
+	}
+}

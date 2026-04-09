@@ -1,0 +1,550 @@
+/* ===== СТРАНИЦА ВХОДА В ЧЕРНО-КРАСНОМ СТИЛЕ ===== */
+
+/* Основной контейнер страницы */
+.login-page {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	background: #0a0a0a; /* Черный фон как у прелоадера */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		sans-serif;
+}
+
+/* Фоновые эффекты свечения */
+.login-bg-effects {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Красные светящиеся круги на фоне */
+.red-glow {
+	position: absolute;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgba(255, 0, 0, 0.15) 0%,
+		rgba(255, 0, 0, 0.05) 40%,
+		transparent 70%
+	);
+	filter: blur(60px);
+	animation: float-glow 8s ease-in-out infinite;
+}
+
+.red-glow-1 {
+	width: 500px;
+	height: 500px;
+	top: -100px;
+	left: -100px;
+	animation-delay: 0s;
+}
+
+.red-glow-2 {
+	width: 400px;
+	height: 400px;
+	bottom: -50px;
+	right: -50px;
+	animation-delay: 2s;
+}
+
+.red-glow-3 {
+	width: 350px;
+	height: 350px;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	animation-delay: 4s;
+}
+
+@keyframes float-glow {
+	0%,
+	100% {
+		opacity: 0.3;
+		transform: translate(0, 0) scale(1);
+	}
+	33% {
+		opacity: 0.6;
+		transform: translate(20px, -20px) scale(1.1);
+	}
+	66% {
+		opacity: 0.4;
+		transform: translate(-20px, 20px) scale(0.9);
+	}
+}
+
+/* Контейнер формы */
+.login-container {
+	position: relative;
+	z-index: 2;
+	max-width: 480px;
+	width: 90%;
+	padding: 2rem;
+}
+
+/* Заголовок и логотип */
+.login-header {
+	text-align: center;
+	margin-bottom: 3rem;
+}
+
+.logo-wrapper {
+	margin-bottom: 2rem;
+	position: relative;
+}
+
+.logo-text {
+	font-size: 5rem;
+	font-weight: 900;
+	color: #1a1a1a;
+	letter-spacing: 0.2em;
+	text-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.4),
+		0 0 120px rgba(255, 0, 0, 0.2);
+	animation: logo-pulse 3s ease-in-out infinite;
+	user-select: none;
+}
+
+@keyframes logo-pulse {
+	0%,
+	100% {
+		color: #1a1a1a;
+		text-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.4),
+			0 0 120px rgba(255, 0, 0, 0.2);
+	}
+	50% {
+		color: #ff0000;
+		text-shadow: 0 0 60px rgba(255, 0, 0, 1), 0 0 100px rgba(255, 0, 0, 0.8),
+			0 0 140px rgba(255, 0, 0, 0.6);
+	}
+}
+
+.logo-subtext {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #666;
+	letter-spacing: 0.4em;
+	text-transform: uppercase;
+	margin-top: 0.5rem;
+	opacity: 0.6;
+}
+
+.login-title {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #ffffff;
+	margin: 0 0 0.5rem 0;
+	text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.login-subtitle {
+	font-size: 1rem;
+	color: #999;
+	margin: 0;
+	letter-spacing: 0.05em;
+}
+
+/* Карточка формы */
+.login-card {
+	background: rgba(20, 20, 20, 0.8);
+	backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 0, 0, 0.2);
+	border-radius: 20px;
+	padding: 2.5rem;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+		inset 0 0 60px rgba(255, 0, 0, 0.05);
+	position: relative;
+	overflow: hidden;
+}
+
+/* Светящаяся рамка сверху */
+.login-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 0, 0, 0.8),
+		transparent
+	);
+	animation: border-glow 3s linear infinite;
+}
+
+@keyframes border-glow {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+/* Форма */
+.login-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+/* Сообщение об ошибке */
+.login-error {
+	background: rgba(255, 0, 0, 0.1);
+	border: 1px solid rgba(255, 0, 0, 0.4);
+	border-radius: 10px;
+	padding: 0.8rem 1rem;
+	color: #ff4444;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9rem;
+	animation: shake 0.5s ease;
+	box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-10px);
+	}
+	75% {
+		transform: translateX(10px);
+	}
+}
+
+.login-error i {
+	font-size: 1.2rem;
+}
+
+/* Группа полей формы */
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+/* Лейблы */
+.form-label {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #ccc;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.form-label i {
+	font-size: 1rem;
+	color: #ff0000;
+}
+
+/* Обертка для инпута */
+.input-wrapper {
+	position: relative;
+}
+
+/* Поля ввода */
+.form-input {
+	width: 100%;
+	padding: 1rem 1.2rem;
+	background: rgba(30, 30, 30, 0.6);
+	border: 2px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	color: #ffffff;
+	font-size: 1rem;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	outline: none;
+}
+
+.form-input::placeholder {
+	color: #666;
+}
+
+.form-input:focus {
+	background: rgba(40, 40, 40, 0.8);
+	border-color: rgba(255, 0, 0, 0.5);
+	box-shadow: 0 0 20px rgba(255, 0, 0, 0.2), inset 0 0 10px rgba(255, 0, 0, 0.1);
+}
+
+/* Анимированная рамка при фокусе */
+.input-border {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 0;
+	height: 2px;
+	background: linear-gradient(90deg, #ff0000, #ff6666, #ff0000);
+	border-radius: 2px;
+	transition: width 0.4s ease;
+}
+
+.form-input:focus + .input-border {
+	width: 100%;
+}
+
+/* Кнопка входа */
+.btn-login {
+	position: relative;
+	width: 100%;
+	padding: 1.2rem;
+	background: linear-gradient(135deg, #ff0000, #cc0000);
+	border: none;
+	border-radius: 12px;
+	color: #ffffff;
+	font-size: 1.1rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	cursor: pointer;
+	overflow: hidden;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 20px rgba(255, 0, 0, 0.4),
+		inset 0 0 20px rgba(255, 255, 255, 0.1);
+	margin-top: 1rem;
+}
+
+.btn-text {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+/* Светящийся эффект на кнопке */
+.btn-glow {
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.3),
+		transparent
+	);
+	transition: left 0.5s ease;
+	z-index: 1;
+}
+
+.btn-login:hover {
+	background: linear-gradient(135deg, #ff3333, #ff0000);
+	box-shadow: 0 6px 30px rgba(255, 0, 0, 0.6),
+		inset 0 0 30px rgba(255, 255, 255, 0.15);
+	transform: translateY(-2px);
+}
+
+.btn-login:hover .btn-glow {
+	left: 100%;
+}
+
+.btn-login:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 15px rgba(255, 0, 0, 0.4),
+		inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Декоративные линии */
+.login-decorations {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.decoration-line {
+	position: absolute;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 0, 0, 0.3),
+		transparent
+	);
+	height: 1px;
+	animation: line-slide 6s linear infinite;
+}
+
+.decoration-line-1 {
+	top: 20%;
+	width: 100%;
+	animation-delay: 0s;
+}
+
+.decoration-line-2 {
+	bottom: 20%;
+	width: 100%;
+	animation-delay: 3s;
+}
+
+@keyframes line-slide {
+	0% {
+		transform: translateX(-100%);
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateX(100%);
+		opacity: 0;
+	}
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 768px) {
+	.login-container {
+		max-width: 400px;
+		padding: 1.5rem;
+	}
+
+	.logo-text {
+		font-size: 4rem;
+	}
+
+	.login-title {
+		font-size: 1.75rem;
+	}
+
+	.login-card {
+		padding: 2rem;
+	}
+
+	.red-glow-1,
+	.red-glow-2,
+	.red-glow-3 {
+		width: 300px;
+		height: 300px;
+	}
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+	.login-container {
+		max-width: 100%;
+		padding: 1rem;
+	}
+
+	.logo-text {
+		font-size: 3rem;
+		letter-spacing: 0.15em;
+	}
+
+	.logo-subtext {
+		font-size: 0.75rem;
+		letter-spacing: 0.3em;
+	}
+
+	.login-title {
+		font-size: 1.5rem;
+	}
+
+	.login-subtitle {
+		font-size: 0.9rem;
+	}
+
+	.login-card {
+		padding: 1.5rem;
+		border-radius: 16px;
+	}
+
+	.form-input {
+		padding: 0.9rem 1rem;
+		font-size: 0.95rem;
+	}
+
+	.btn-login {
+		padding: 1rem;
+		font-size: 1rem;
+	}
+
+	.form-label {
+		font-size: 0.85rem;
+	}
+
+	.red-glow-1,
+	.red-glow-2,
+	.red-glow-3 {
+		width: 250px;
+		height: 250px;
+	}
+}
+
+/* Для больших экранов */
+@media (min-width: 1920px) {
+	.login-container {
+		max-width: 600px;
+	}
+
+	.logo-text {
+		font-size: 6rem;
+	}
+
+	.login-title {
+		font-size: 2.5rem;
+	}
+
+	.login-card {
+		padding: 3rem;
+	}
+
+	.red-glow-1 {
+		width: 700px;
+		height: 700px;
+	}
+
+	.red-glow-2 {
+		width: 600px;
+		height: 600px;
+	}
+
+	.red-glow-3 {
+		width: 550px;
+		height: 550px;
+	}
+}
+
+/* Темная тема - форсируем черно-красный стиль */
+[data-theme='dark'] .login-page,
+[data-theme='light'] .login-page {
+	background: #0a0a0a !important;
+}
+
+/* Анимация появления страницы */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.login-card {
+	animation: fade-in 0.5s ease-out;
+}
+
+.login-header {
+	animation: fade-in 0.7s ease-out;
+}

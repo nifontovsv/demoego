@@ -1,0 +1,570 @@
+/* Шапка dashboard */
+.dashboard-header {
+	background: var(--bg-primary);
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+	border-bottom: 1px solid var(--border-color);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+	transition: all 0.3s ease;
+}
+
+/* Стили для хлебных крошек */
+.breadcrumbs {
+	flex: 1;
+	margin-right: 2rem;
+	margin-left: 10px;
+}
+
+.breadcrumbs .breadcrumb {
+	background: transparent;
+	padding: 0;
+	margin: 0;
+}
+
+.breadcrumbs .breadcrumb-item {
+	color: var(--text-secondary);
+	font-size: 0.9rem;
+	font-weight: 400;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.breadcrumbs .breadcrumb-item::before {
+	content: ' / ';
+	color: var(--text-secondary);
+	font-weight: 400;
+	margin: 0 4px;
+}
+
+.breadcrumbs .breadcrumb-item:first-child::before {
+	display: none;
+}
+
+.breadcrumbs .breadcrumb-item.active {
+	color: var(--text-primary);
+	font-weight: 600;
+}
+
+.breadcrumbs span {
+	color: inherit;
+}
+
+.dashboard-logo {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	position: relative;
+	z-index: 1;
+}
+
+.logo-img {
+	height: 35px;
+	object-fit: contain;
+	filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+/* Показываем темный логотип в светлой теме, скрываем белый */
+.logo-img-dark {
+	display: none;
+}
+
+.logo-img-light {
+	display: block;
+}
+
+/* Показываем белый логотип в темной теме, скрываем темный */
+body[data-theme='dark'] .logo-img-dark,
+html[data-theme='dark'] .logo-img-dark {
+	display: block;
+}
+
+body[data-theme='dark'] .logo-img-light,
+html[data-theme='dark'] .logo-img-light {
+	display: none;
+}
+
+.logo-text-main {
+	font-weight: 600;
+	font-size: 18px;
+	letter-spacing: 0.5px;
+	transition: opacity 0.3s ease;
+	color: rgba(255, 0, 0, 0.5);
+	letter-spacing: 0.2em;
+	text-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.4),
+		0 0 120px rgba(255, 0, 0, 0.2);
+	animation: logo-pulse 6s ease-in-out infinite;
+	user-select: none;
+}
+
+@keyframes logo-pulse {
+	5%,
+	100% {
+		color: #1a1a1a;
+		text-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.4),
+			0 0 120px rgba(255, 0, 0, 0.2);
+	}
+	50% {
+		color: #ff0000;
+		text-shadow: 0 0 60px rgba(255, 0, 0, 1), 0 0 100px rgba(255, 0, 0, 0.8),
+			0 0 140px rgba(255, 0, 0, 0.6);
+	}
+}
+
+.dashboard-controls {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	position: relative;
+	z-index: 1;
+}
+
+/* Обёртка баланса с тултипом */
+.header-balance-wrapper {
+	position: relative;
+	display: inline-flex;
+}
+
+/* Блок баланса в шапке (только иконка, клик — переход в раздел «Баланс») */
+.header-balance {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	font-size: 1rem;
+	color: var(--text-primary);
+	padding: 0.35rem 0.75rem;
+	border-radius: 8px;
+	background: var(--bg-tertiary);
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+.header-balance:hover {
+	background: var(--bg-hover, rgba(128, 128, 128, 0.15));
+}
+
+.header-balance-icon {
+	font-size: 1.1rem;
+	opacity: 0.9;
+}
+
+.header-balance-value {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.header-balance-currency {
+	opacity: 0.9;
+	font-weight: 500;
+}
+
+/* Тултип «Текущий тариф» под блоком баланса — изначально скрыт, показывается только при наведении на весь блок */
+.header-balance-tooltip {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 0.5rem;
+	padding: 0.75rem 1rem;
+	min-width: 260px;
+	background: var(--bg-primary);
+	border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	display: none;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+	z-index: 1000;
+	pointer-events: none;
+	text-align: left;
+}
+
+.header-balance-wrapper:hover .header-balance-tooltip {
+	display: block;
+	opacity: 1;
+	visibility: visible;
+}
+
+.header-balance-tooltip__title {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+	padding-bottom: 0.35rem;
+	border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+
+.header-balance-tooltip__table {
+	width: 100%;
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+	border-collapse: collapse;
+}
+
+.header-balance-tooltip__table td {
+	padding: 0.2rem 0;
+	vertical-align: top;
+}
+
+.header-balance-tooltip__table td:first-child {
+	padding-right: 0.75rem;
+}
+
+.header-balance-tooltip__table td:last-child {
+	text-align: right;
+	white-space: nowrap;
+	font-weight: 500;
+	color: var(--text-primary);
+}
+
+/* Модалка «Текущий тариф»: высокая специфичность (#tariffModal.tariff-modal), чтобы не перекрывали другие модалки */
+#tariffModal.tariff-modal {
+	z-index: 1075;
+}
+#tariffModal.tariff-modal.show {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+}
+#tariffModal.tariff-modal .tariff-modal__dialog {
+	max-width: 90%;
+	margin: 0;
+	width: 100%;
+}
+#tariffModal.tariff-modal .tariff-modal__content {
+	max-height: 85vh;
+	min-height: 0;
+}
+#tariffModal.tariff-modal .tariff-modal__header {
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+#tariffModal.tariff-modal .tariff-modal__title {
+	font-size: 1rem;
+	margin: 0;
+}
+/* Крестик виден и в светлой, и в тёмной теме */
+#tariffModal.tariff-modal .tariff-modal__close {
+	z-index: 1;
+	position: relative;
+	margin: 0;
+	padding: 0.25rem;
+	opacity: 1;
+	color: #374151;
+	background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23374151'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+	filter: none;
+}
+#tariffModal.tariff-modal .tariff-modal__close:hover {
+	color: #111827;
+	opacity: 0.8;
+}
+/* Крестик белый в тёмной теме (проект использует data-theme и .dark-theme) */
+body[data-theme='dark'] #tariffModal.tariff-modal .tariff-modal__close,
+html[data-theme='dark'] #tariffModal.tariff-modal .tariff-modal__close,
+.dark-theme #tariffModal.tariff-modal .tariff-modal__close {
+	color: #fff;
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e");
+}
+body[data-theme='dark'] #tariffModal.tariff-modal .tariff-modal__close:hover,
+html[data-theme='dark'] #tariffModal.tariff-modal .tariff-modal__close:hover,
+.dark-theme #tariffModal.tariff-modal .tariff-modal__close:hover {
+	color: #fff;
+	opacity: 0.85;
+}
+#tariffModal.tariff-modal .tariff-modal__body {
+	max-height: 60vh;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 0.5rem 0.75rem;
+}
+#tariffModal.tariff-modal .tariff-modal__table {
+	margin: 0;
+}
+#tariffModal.tariff-modal .tariff-modal__table tbody tr {
+	height: auto;
+	min-height: 0;
+}
+#tariffModal.tariff-modal .tariff-modal__table td {
+	padding: 0.45rem 0.5rem;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	vertical-align: middle;
+	height: auto;
+}
+#tariffModal.tariff-modal .tariff-modal__table td:last-child {
+	font-weight: 600;
+}
+
+@media (max-width: 768px) {
+	#tariffModal.tariff-modal.show {
+		padding: 0;
+		align-items: center;
+	}
+	#tariffModal.tariff-modal .tariff-modal__dialog {
+		max-width: 100%;
+		width: 100%;
+		margin: 0.5rem;
+		max-height: calc(80vh - 1rem);
+		max-height: calc(80dvh - 1rem);
+	}
+	#tariffModal.tariff-modal .tariff-modal__content {
+		max-height: 80vh;
+		max-height: 80dvh;
+		border-radius: 12px;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+	}
+	#tariffModal.tariff-modal .tariff-modal__header {
+		padding: 0.4rem 0.6rem;
+	}
+	#tariffModal.tariff-modal .tariff-modal__body {
+		padding: 0.35rem 0.6rem;
+		max-height: calc(80dvh - 3.5rem);
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	#tariffModal.tariff-modal .tariff-modal__table td {
+		padding: 0.4rem 0.45rem;
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+	#tariffModal.tariff-modal .tariff-modal__table tbody tr {
+		height: auto;
+		min-height: 0;
+	}
+}
+
+.dashboard-user {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	padding: 0.5rem;
+	border-radius: 10px;
+}
+
+.dashboard-user:hover {
+	background: var(--bg-tertiary);
+	transform: scale(1.01);
+}
+
+.user-avatar {
+	position: relative;
+}
+
+.avatar-img {
+	width: 45px;
+	height: 45px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 2px solid rgba(51, 51, 51, 0.5); /* Anthracite Dark с прозрачностью */
+	transition: all 0.3s ease;
+	filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.user-avatar:hover .avatar-img {
+	border-color: rgba(255, 255, 255, 0.8); /* Sapphire с прозрачностью */
+	transform: scale(1.05);
+}
+
+.user-info {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.user-name {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.user-role {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	font-weight: 500;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Переключатель темы */
+.theme-toggle {
+	position: relative;
+}
+
+.theme-toggle-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	border-radius: 50%;
+	transition: all 0.2s ease;
+	-webkit-tap-highlight-color: transparent; /* Убираем подсветку на iOS */
+	user-select: none; /* Предотвращаем выделение текста */
+	outline: none; /* Убираем outline при фокусе */
+}
+
+.theme-toggle-btn:hover {
+	transform: scale(1.1);
+	background-color: var(--bg-tertiary);
+}
+
+.theme-toggle-btn:active {
+	transform: scale(0.95);
+	background-color: var(--bg-tertiary);
+}
+
+.theme-toggle-btn:focus-visible {
+	outline: 2px solid var(--text-primary);
+	outline-offset: 2px;
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+	position: absolute;
+	font-size: 16px;
+	transition: all 0.3s ease;
+	color: var(--text-primary);
+	pointer-events: none; /* Предотвращаем перехват кликов иконками */
+}
+
+.theme-icon-sun {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.theme-icon-moon {
+	opacity: 0;
+	transform: scale(0.8);
+}
+
+/* Анимация переключения темы */
+/* Темная тема - показываем луну, скрываем солнце */
+body[data-theme='dark'] .theme-icon-sun,
+html[data-theme='dark'] .theme-icon-sun,
+body.dark-theme .theme-icon-sun,
+html.dark-theme .theme-icon-sun {
+	opacity: 0 !important;
+	transform: scale(0.8) !important;
+	visibility: hidden;
+}
+
+body[data-theme='dark'] .theme-icon-moon,
+html[data-theme='dark'] .theme-icon-moon,
+body.dark-theme .theme-icon-moon,
+html.dark-theme .theme-icon-moon {
+	opacity: 1 !important;
+	transform: scale(1) !important;
+	visibility: visible;
+}
+
+/* Светлая тема - показываем солнце, скрываем луну */
+body[data-theme='light'] .theme-icon-sun,
+html[data-theme='light'] .theme-icon-sun,
+body:not(.dark-theme):not([data-theme='dark']) .theme-icon-sun,
+html:not(.dark-theme):not([data-theme='dark']) .theme-icon-sun {
+	opacity: 1 !important;
+	transform: scale(1) !important;
+	visibility: visible;
+}
+
+body[data-theme='light'] .theme-icon-moon,
+html[data-theme='light'] .theme-icon-moon,
+body:not(.dark-theme):not([data-theme='dark']) .theme-icon-moon,
+html:not(.dark-theme):not([data-theme='dark']) .theme-icon-moon {
+	opacity: 0 !important;
+	transform: scale(0.8) !important;
+	visibility: hidden;
+}
+
+/* Стили для мобильных устройств */
+@media (max-width: 768px) {
+	.dashboard-header {
+		z-index: 1070; /* Выше сайдбара и оверлея, чтобы бургер всегда был доступен */
+		padding: 0.75rem 1rem;
+	}
+
+	.dashboard-header .d-flex {
+		width: 100%;
+	}
+
+	/* Скрываем breadcrumbs на мобильных */
+	.breadcrumbs {
+		display: none;
+	}
+
+	.dashboard-controls {
+		margin-left: auto;
+		gap: 0.75rem;
+	}
+
+	/* На мобильных тултип не показываем; по клику — переход в раздел «Баланс» */
+	.header-balance-tooltip {
+		display: none !important;
+	}
+
+	.header-balance-wrapper {
+		cursor: pointer;
+	}
+
+	.header-balance {
+		padding: 0.25rem 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	.header-balance-icon {
+		font-size: 1rem;
+	}
+
+	.dashboard-user .user-info {
+		display: none; /* Скрываем имя и роль на мобильных */
+	}
+
+	.user-avatar {
+		margin: 0;
+	}
+}
+
+.dashboard-logo {
+	gap: 0.5rem;
+}
+
+.logo-text-main {
+	font-size: 1.25rem;
+}
+
+.dashboard-user {
+	gap: 0.75rem;
+}
+
+.avatar-img {
+	width: 40px;
+	height: 40px;
+}
+
+.user-name {
+	font-size: 0.9rem;
+}
+
+.user-role {
+	font-size: 0.8rem;
+}
+
+.theme-toggle-btn {
+	width: 35px;
+	height: 35px;
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+	font-size: 14px;
+}

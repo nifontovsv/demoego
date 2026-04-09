@@ -1,0 +1,218 @@
+/* ================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ IFRAME (DASHBOARD)
+   Mobile-first подход для устройств 320px - 768px
+   ================================================ */
+
+/* ===== МОБИЛЬНЫЙ IFRAME ===== */
+@media (max-width: 768px) {
+	/* Основной контент */
+	.content-body {
+		padding: 0;
+		background: var(--bg-primary);
+		min-height: calc(100vh - 70px);
+		height: calc(100vh - 70px);
+		overflow: hidden;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Контейнер страниц */
+	.page-content {
+		background: var(--bg-primary);
+		min-height: calc(100vh - 70px);
+		height: calc(100vh - 70px);
+		padding: 0;
+		overflow: hidden;
+		display: none; /* По умолчанию скрыты */
+		flex-direction: column;
+	}
+
+	/* Активная страница показывается */
+	.page-content.active {
+		display: flex !important;
+	}
+
+	/* iframe */
+	iframe {
+		width: 100%;
+		height: calc(100vh - 70px) !important;
+		min-height: calc(100vh - 70px);
+		max-height: calc(100vh - 70px);
+		border: none;
+		display: block;
+		background: var(--bg-primary);
+		flex: 1;
+		overflow: hidden;
+	}
+
+	/* Оптимизация контента внутри iframe */
+	.page-content iframe body {
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		overflow-x: hidden !important;
+	}
+
+	/* Контейнеры внутри iframe */
+	.page-content iframe .container,
+	.page-content iframe .container-fluid {
+		width: 100% !important;
+		max-width: 100% !important;
+		padding: 0.5rem !important;
+		margin: 0 !important;
+	}
+
+	/* Карточки внутри iframe */
+	.page-content iframe .card {
+		border-radius: 12px !important;
+		margin-bottom: 1rem !important;
+	}
+
+	.page-content iframe .card-body {
+		padding: 1rem !important;
+	}
+
+	/* Таблицы внутри iframe - адаптивные */
+	.page-content iframe table {
+		width: 100% !important;
+		font-size: 0.85rem !important;
+	}
+
+	.page-content iframe th,
+	.page-content iframe td {
+		padding: 0.5rem !important;
+		white-space: nowrap !important;
+	}
+
+	/* Формы внутри iframe */
+	.page-content iframe .form-control,
+	.page-content iframe .form-select {
+		min-height: 44px !important;
+		font-size: 1rem !important;
+	}
+
+	.page-content iframe .btn {
+		min-height: 44px !important;
+		padding: 0.75rem 1rem !important;
+	}
+
+	/* Прелоадер для iframe */
+	#iframe-preloader {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: var(--bg-primary);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 9999;
+		transition: opacity 0.3s ease;
+	}
+
+	#iframe-preloader.hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.preloader-content {
+		text-align: center;
+		color: var(--text-primary);
+	}
+
+	.preloader-spinner {
+		width: 48px;
+		height: 48px;
+		border: 4px solid var(--border-color);
+		border-top-color: var(--bg-red);
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+		margin: 0 auto 1rem;
+	}
+
+	@keyframes spin {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.preloader-text {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+	}
+
+	/* Скелетоны загрузки */
+	.skeleton {
+		background: linear-gradient(
+			90deg,
+			var(--bg-secondary) 25%,
+			var(--bg-tertiary) 50%,
+			var(--bg-secondary) 75%
+		);
+		background-size: 200% 100%;
+		animation: loading 1.5s ease-in-out infinite;
+		border-radius: 8px;
+	}
+
+	@keyframes loading {
+		0% {
+			background-position: 200% 0;
+		}
+		100% {
+			background-position: -200% 0;
+		}
+	}
+
+	.skeleton-header {
+		height: 60px;
+		margin-bottom: 1rem;
+	}
+
+	.skeleton-card {
+		height: 120px;
+		margin-bottom: 1rem;
+	}
+
+	.skeleton-text {
+		height: 20px;
+		margin-bottom: 0.5rem;
+		width: 80%;
+	}
+
+	/* Оптимизация прокрутки */
+	.page-content {
+		-webkit-overflow-scrolling: touch;
+	}
+
+	/* Убираем лишние отступы */
+	.page-content h1 {
+		display: none; /* Скрываем дублирующиеся заголовки */
+	}
+}
+
+/* ===== TABLET (769px - 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+	iframe {
+		height: calc(100vh - 80px) !important;
+		min-height: calc(100vh - 80px);
+	}
+
+	.content-body {
+		min-height: calc(100vh - 80px);
+	}
+
+	.page-content {
+		min-height: calc(100vh - 80px);
+		padding: 1rem;
+	}
+}
+
+/* ===== DESKTOP (1025px+) ===== */
+@media (min-width: 1025px) {
+	/* На десктопе используем обычные стили */
+}

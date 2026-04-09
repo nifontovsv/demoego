@@ -1,0 +1,244 @@
+/* Мобильный контейнер поиска */
+.mobile-search-container {
+	width: 100%;
+}
+
+.mobile-search-input-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mobile-search-type-select {
+	background: var(--bg-secondary) !important;
+	border: 2px solid var(--border-color) !important;
+	color: var(--text-primary) !important;
+	padding: 10px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	border-radius: 8px !important;
+	transition: all 0.3s ease !important;
+	min-width: 50px !important;
+}
+
+.mobile-search-type-select:focus {
+	background: var(--bg-primary) !important;
+	border-color: var(--text-primary) !important;
+	box-shadow: var(--box-shadow) !important;
+	outline: none !important;
+}
+
+.mobile-search-type-select option {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	padding: 8px;
+}
+
+/* Анимированный поиск с расширением */
+.animated-search-group {
+	display: flex;
+	align-items: center;
+	position: relative;
+	width: 40px;
+	height: 40px;
+	transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+		background-color 0.3s ease, transform 0.2s ease;
+	background-color: var(--bg-tertiary);
+	border: 2px solid var(--border-color);
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.animated-search-group[data-expanded='true'] {
+	border-radius: 8px;
+	cursor: default;
+	background-color: var(--bg-secondary);
+	border-color: var(--border-color);
+}
+
+.search-icon {
+	position: absolute;
+	left: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+	fill: var(--text-secondary);
+	width: 1.25rem;
+	height: 1.25rem;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	z-index: 10;
+	pointer-events: all;
+	opacity: 1;
+}
+
+.animated-search-group[data-expanded='false'] .search-icon {
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.animated-search-group[data-expanded='true'] .search-icon {
+	left: 0.75rem;
+	transform: translateY(-50%);
+	fill: var(--text-primary);
+}
+
+.animated-search-input {
+	position: absolute;
+	width: 100%;
+	height: 40px;
+	padding: 0 3rem 0 3rem;
+	border: 2px solid var(--border-color);
+	border-radius: 8px;
+	outline: none;
+	background-color: var(--bg-secondary);
+	color: var(--text-primary);
+	font-size: 14px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	z-index: 1;
+}
+
+.animated-search-group[data-expanded='true'] .animated-search-input {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: all;
+}
+
+.animated-search-group[data-expanded='false'] .animated-search-input {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.animated-search-input::placeholder {
+	color: var(--text-secondary);
+}
+
+/* Убираем синий фокус у поиска */
+.animated-search-input:focus {
+	outline: none !important;
+	box-shadow: none !important;
+	border-color: var(--border-color) !important;
+}
+
+/* Скрываем встроенную кнопку очистки браузера для type="search" */
+.animated-search-input::-webkit-search-cancel-button,
+.animated-search-input::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.animated-search-input::-ms-clear {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+.animated-search-input:focus {
+	outline: none;
+	background-color: var(--bg-primary);
+	box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.animated-search-clear {
+	position: absolute;
+	right: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	opacity: 0.5;
+	visibility: visible;
+	pointer-events: all;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	z-index: 10;
+}
+
+/* Когда поисковая группа развернута, кнопка всегда видна */
+.animated-search-group[data-expanded='true'] .animated-search-clear {
+	opacity: 0.5;
+	visibility: visible;
+	pointer-events: all;
+}
+
+.animated-search-clear svg {
+	width: 16px;
+	height: 16px;
+	fill: var(--text-secondary);
+	transition: fill 0.2s ease;
+}
+
+.animated-search-clear:hover {
+	background-color: var(--bg-tertiary);
+}
+
+.animated-search-clear:hover svg {
+	fill: var(--color-red-danger);
+}
+
+.animated-search-clear svg {
+	width: 16px;
+	height: 16px;
+	fill: var(--text-secondary);
+	transition: fill 0.2s ease;
+}
+
+/* visibility и pointer-events управляются через JS в зависимости от наличия текста */
+
+.animated-search-group[data-expanded='false'] .animated-search-clear {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Hover эффект для свернутого состояния */
+.animated-search-group[data-expanded='false']:hover {
+	background-color: var(--bg-secondary);
+	border-color: var(--text-primary);
+	box-shadow: var(--box-shadow-red);
+}
+
+.animated-search-group[data-expanded='false']:hover .search-icon {
+	fill: var(--text-primary);
+}
+
+/* Темная тема - все цвета автоматически меняются через CSS переменные */
+/* Но добавляем дополнительные оптимизации для улучшения контраста */
+
+[data-theme='dark'] .animated-search-input:focus {
+	box-shadow: 0 0 0 0.2rem rgba(0, 107, 224, 0.4);
+}
+
+/* Улучшаем hover эффект для темной темы */
+[data-theme='dark'] .animated-search-group[data-expanded='false']:hover {
+	box-shadow: var(--box-shadow-red);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	.animated-search-group[data-expanded='true'] {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.animated-search-group[data-expanded='true'] {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	.animated-search-input {
+		font-size: 13px;
+	}
+}

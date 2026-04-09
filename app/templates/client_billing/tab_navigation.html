@@ -1,0 +1,86 @@
+{% macro tabs_nav() %}
+<!-- Вкладки для комментариев и отзывов -->
+<ul class="nav nav-tabs mb-3" id="responseTabs" role="tablist">
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="all-tab"
+			data-bs-target="#all"
+			data-platform=""
+			data-tab="all"
+			type="button"
+			role="tab"
+			aria-controls="all"
+			aria-selected="false"
+		>
+			Все
+			<span id="all-badge" class="badge bg-danger ms-1" class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="comments-tab"
+			data-bs-target="#comments"
+			data-platform=""
+			data-tab="comments"
+			type="button"
+			role="tab"
+			aria-controls="comments"
+			aria-selected="false"
+		>
+			Комментарии
+			<span
+				id="comments-badge"
+				class="badge bg-danger ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="reviews-tab"
+			data-bs-target="#reviews"
+			data-platform=""
+			data-tab="reviews"
+			type="button"
+			role="tab"
+			aria-controls="reviews"
+			aria-selected="false"
+		>
+			Отзывы
+			<span
+				id="reviews-badge"
+				class="badge bg-danger ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="complaints-tab"
+			data-bs-target="#complaints"
+			data-platform=""
+			data-tab="complaints"
+			type="button"
+			role="tab"
+			aria-controls="complaints"
+			aria-selected="false"
+		>
+			Жалобы
+			<span
+				id="complaints-badge"
+				class="badge bg-warning text-dark ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+</ul>
+{% endmacro %}

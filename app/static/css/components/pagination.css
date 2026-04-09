@@ -1,0 +1,517 @@
+/* Общие стили для пагинации */
+/* Контейнер пагинации */
+.pagination-controls {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 20px 0;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+
+/* Селектор количества элементов */
+.per-page-selector {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.per-page-selector label {
+	margin: 0;
+	font-weight: 500;
+	color: var(--text-secondary);
+}
+
+.per-page-selector select {
+	padding: 5px 10px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 14px;
+}
+
+/* Информация о пагинации */
+.pagination-info {
+	color: var(--text-secondary);
+	font-size: 14px;
+}
+
+/* Десктопная пагинация */
+.pagination {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+}
+
+.pagination a {
+	display: inline-block;
+	padding: 8px 12px;
+	margin: 0 2px;
+	color: var(--text-primary);
+	text-decoration: none;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pagination a:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.pagination a.active {
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	border: 3px solid #6c757d;
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+}
+
+.pagination a.active:hover {
+	background-color: var(--bg-primary);
+	border-color: #495057;
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+		0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+.pagination a.disabled {
+	color: var(--text-secondary);
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	cursor: not-allowed;
+}
+
+.pagination a.disabled:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.pagination-ellipsis {
+	padding: 8px 12px;
+	color: var(--text-secondary);
+}
+
+/* Мобильная пагинация */
+.mobile-pagination-numbers {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 5px;
+	justify-content: center;
+	margin: 15px 0;
+	white-space: nowrap;
+}
+
+.mobile-pagination-numbers .btn {
+	min-width: 40px;
+	padding: 8px 12px;
+}
+
+/* Стили для pagination */
+.pagination .page-link {
+	background-color: var(--bg-secondary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+	transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--text-primary);
+	color: var(--text-primary);
+}
+
+.pagination .page-item.active .page-link {
+	background-color: var(--text-primary);
+	border: 3px solid #6c757d;
+	color: #ffffff;
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+}
+
+.pagination .page-item.active .page-link:hover {
+	background-color: var(--text-primary);
+	border-color: #495057;
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+		0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+/* Объединенные стили пагинации */
+.pagination {
+	margin-top: 20px;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pagination a {
+	display: inline-block;
+	padding: 8px 12px;
+	margin: 0 2px;
+	color: var(--text-primary);
+	text-decoration: none;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pagination a:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.pagination a.disabled {
+	color: var(--text-secondary);
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	cursor: not-allowed;
+}
+
+.pagination a.disabled:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.pagination-ellipsis {
+	margin: 0 5px;
+	padding: 5px 10px;
+	color: var(--text-secondary);
+	font-weight: bold;
+	border: 1px solid transparent;
+}
+
+/* Стили для селектора количества элементов на страницу */
+.pagination-controls {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 20px 0;
+	padding: 15px 0;
+	border-top: 1px solid var(--border-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* Комбинированная пагинация с центральным расположением */
+.pagination-controls-combined {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 5px 0;
+	border-top: 1px solid var(--border-color);
+	border-bottom: 1px solid var(--border-color);
+	gap: 20px;
+}
+
+.pagination-controls-combined .pagination {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+}
+
+.per-page-selector {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.per-page-selector label {
+	font-weight: 600;
+	color: var(--text-primary);
+	margin: 0;
+	white-space: nowrap;
+}
+
+.per-page-selector select {
+	padding: 8px 12px;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 14px;
+	min-width: 80px;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.per-page-selector select:focus {
+	outline: none;
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+.per-page-selector select:hover {
+	border-color: var(--border-color);
+}
+
+/* Стили для мобильной пагинации с номерами */
+.mobile-pagination-numbers {
+	margin-top: 10px;
+	text-align: center;
+	display: none;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.mobile-pagination-numbers .btn {
+	min-width: 40px;
+	padding: 5px 8px;
+	font-size: 0.9em;
+}
+
+.mobile-pagination-numbers .btn.active {
+	border: 3px solid #6c757d;
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+}
+
+.mobile-pagination-numbers .btn.active:hover {
+	border-color: #495057;
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+		0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+/* Стили для btn-primary в мобильной пагинации (balance_history) */
+.mobile-pagination-numbers .btn-primary {
+	border: 3px solid #6c757d;
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+}
+
+.mobile-pagination-numbers .btn-primary:hover {
+	border-color: #495057;
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+		0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+/* Анимация для активной пагинации */
+@keyframes activePaginationPulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	}
+	50% {
+		box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.35);
+	}
+}
+
+.pagination a.active,
+.pagination .page-item.active .page-link,
+.pagination-link.active,
+.mobile-pagination-numbers .btn.active,
+.mobile-pagination-numbers .btn-primary {
+	animation: activePaginationPulse 2s ease-in-out infinite;
+}
+
+/* Темная тема для активной пагинации */
+[data-theme='dark'] .pagination a.active,
+[data-theme='dark'] .pagination .page-item.active .page-link,
+[data-theme='dark'] .pagination-link.active,
+[data-theme='dark'] .mobile-pagination-numbers .btn.active,
+[data-theme='dark'] .mobile-pagination-numbers .btn-primary {
+	border-color: #495057;
+	box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+}
+
+@keyframes activePaginationPulseDark {
+	0%,
+	100% {
+		box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.5);
+	}
+}
+
+[data-theme='dark'] .pagination a.active,
+[data-theme='dark'] .pagination .page-item.active .page-link,
+[data-theme='dark'] .pagination-link.active,
+[data-theme='dark'] .mobile-pagination-numbers .btn.active,
+[data-theme='dark'] .mobile-pagination-numbers .btn-primary {
+	animation: activePaginationPulseDark 2s ease-in-out infinite;
+}
+
+/* Стили для ссылок пагинации */
+.pagination-link {
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pagination-link:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.pagination-link.active {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+	border: 2px solid var(--border-color);
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+}
+
+.pagination-link.active:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-color);
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px var(--box-shadow), 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+@media (max-width: 768px) {
+	.pagination-controls-combined {
+		gap: 0;
+		text-align: center;
+		flex-direction: column;
+	}
+
+	/* Первая строка: опции и пагинация */
+	.pagination-controls-combined .per-page-selector {
+		justify-content: center;
+		margin-right: 0.5rem;
+	}
+
+	.pagination-controls-combined .pagination {
+		flex: 1;
+		justify-content: center;
+		margin-bottom: 10px;
+		flex-wrap: wrap;
+	}
+
+	/* Вторая строка: информация о пагинации */
+	.pagination-controls-combined .pagination-info {
+		text-align: center;
+		margin-top: 5px;
+	}
+
+	.pagination-controls {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: center;
+	}
+
+	.per-page-selector {
+		justify-content: center;
+	}
+
+	.pagination {
+		justify-content: center;
+		flex-wrap: nowrap;
+	}
+
+	.pagination a {
+		padding: 6px 10px;
+		font-size: 14px;
+	}
+
+	.pagination-controls {
+		flex-direction: column;
+		gap: 15px;
+		text-align: center;
+	}
+
+	.per-page-selector {
+		justify-content: center;
+	}
+
+	.per-page-selector label {
+		font-size: 14px;
+	}
+
+	.per-page-selector select {
+		font-size: 16px; /* Предотвращает зум на iOS */
+	}
+
+	/* Мобильная пагинация - компактное отображение */
+	.mobile-pagination-numbers {
+		display: flex;
+		justify-content: center;
+		flex-wrap: nowrap;
+		gap: 3px;
+		margin: 10px 0;
+		white-space: nowrap;
+	}
+
+	.mobile-pagination-numbers .btn {
+		min-width: 32px;
+		padding: 8px;
+		font-size: 0.8em;
+		border-radius: 4px;
+	}
+
+	.mobile-pagination-numbers .btn-outline-secondary {
+		padding: 5px 6px;
+		min-width: 20px;
+	}
+}
+
+/* Заменяем синий фон при клике на номера страниц на наш стиль */
+.pagination a:active,
+.pagination a:focus,
+.pagination .page-link:active,
+.pagination .page-link:focus,
+.pagination-link:active,
+.pagination-link:focus {
+	background-color: var(--bg-tertiary) !important;
+	border-color: var(--border-color) !important;
+	color: var(--text-primary) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Стили для мобильной пагинации при клике */
+.mobile-pagination-numbers .btn:active,
+.mobile-pagination-numbers .btn:focus {
+	background-color: var(--bg-tertiary) !important;
+	border-color: var(--border-color) !important;
+	color: var(--text-primary) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Убираем стандартную подсветку браузера */
+.pagination a,
+.pagination .page-link,
+.pagination-link,
+.mobile-pagination-numbers .btn {
+	-webkit-tap-highlight-color: transparent !important;
+}
+
+/* Светлая тема - черный текст и без границы для активной пагинации */
+[data-theme='light'] .pagination a.active,
+[data-theme='light'] .pagination .page-item.active .page-link,
+[data-theme='light'] .pagination-link.active,
+[data-theme='light'] .mobile-pagination-numbers .btn.active,
+[data-theme='light'] .mobile-pagination-numbers .btn-primary {
+	color: #000000 !important;
+	border: none !important;
+	box-shadow: none !important;
+	background-color: var(--bg-tertiary) !important;
+}
+
+[data-theme='light'] .pagination a.active:hover,
+[data-theme='light'] .pagination .page-item.active .page-link:hover,
+[data-theme='light'] .pagination-link.active:hover,
+[data-theme='light'] .mobile-pagination-numbers .btn.active:hover,
+[data-theme='light'] .mobile-pagination-numbers .btn-primary:hover {
+	color: #000000 !important;
+	border: none !important;
+	box-shadow: none !important;
+	background-color: var(--bg-tertiary) !important;
+}

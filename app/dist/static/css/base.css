@@ -1,0 +1,308 @@
+/* Глобальные стили для body */
+body {
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	transition: background-color 0.3s ease, color 0.3s ease;
+
+	/* Предотвращаем навигацию жестами на тачпаде */
+	overscroll-behavior-x: none;
+	overscroll-behavior-y: auto;
+	height: 100%;
+}
+
+html {
+	/* Дополнительная защита на уровне html */
+	overscroll-behavior-x: none;
+	height: 100%;
+}
+
+/* Стили для всех текстовых элементов */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+p,
+span,
+a {
+	color: var(--text-primary);
+	transition: color 0.3s ease;
+}
+
+/* Стили для ссылок */
+a {
+	/* color: var(--text-primary); */
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+a:hover {
+	color: var(--text-secondary);
+}
+
+/* Скрытие элементов */
+.desktop-only {
+	display: block;
+}
+
+.mobile-only {
+	display: none;
+}
+
+@media (max-width: 768px) {
+	.desktop-only {
+		display: none;
+	}
+
+	.mobile-only {
+		display: block;
+	}
+}
+
+/* ИСПРАВЛЕНИЕ ДЛЯ SAFARI: Принудительное отображение таблицы */
+@supports (-webkit-appearance: none) and (not (-webkit-touch-callout: none)) {
+	/* Этот блок работает только в Safari на macOS (не iOS) */
+	.table-responsive.desktop-only {
+		display: block !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+}
+
+/* Стили для текста */
+.text-content {
+	word-break: break-word;
+	overflow-wrap: break-word;
+}
+
+/* Стили для текстовых элементов */
+.text-muted {
+	color: var(--text-secondary) !important;
+}
+
+/* Объединенные стили для текста */
+.text-primary {
+	color: var(--text-primary) !important;
+}
+
+.text-secondary {
+	color: var(--text-secondary) !important;
+}
+
+/* Стили для dropdown */
+.dropdown-menu {
+	background-color: var(--bg-secondary);
+	border-color: var(--border-color);
+	color: var(--text-primary);
+}
+
+.dropdown-item {
+	color: var(--text-primary);
+	transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+}
+
+/* Стили для элементов, которые могут не поддерживать темы */
+.container,
+.container-fluid {
+	background-color: transparent;
+	color: var(--text-primary);
+}
+
+/* Специальные стили для страниц в iframe (когда body имеет класс iframe-content) */
+body.iframe-content .container,
+body.iframe-content .container-fluid {
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.row {
+	background-color: transparent;
+}
+
+.col,
+.col-md-3,
+.col-md-6,
+.col-12 {
+	background-color: transparent;
+	color: var(--text-primary);
+}
+
+/* Стили для элементов с границами */
+.border {
+	border-color: var(--border-color) !important;
+}
+
+.border-top {
+	border-top-color: var(--border-color) !important;
+}
+
+.border-bottom {
+	border-bottom-color: var(--border-color) !important;
+}
+
+.border-left {
+	border-left-color: var(--border-color) !important;
+}
+
+.border-right {
+	border-right-color: var(--border-color) !important;
+}
+
+/* Стили для элементов с фиксированными цветами Bootstrap */
+.bg-primary {
+	background-color: var(--bg-primary) !important;
+	color: #ffffff !important;
+}
+
+.bg-secondary {
+	background-color: var(--bg-secondary) !important;
+	color: var(--text-primary) !important;
+}
+
+.bg-success {
+	background-color: var(--bg-tertiary) !important;
+	color: var(--text-primary) !important;
+}
+
+.bg-warning {
+	background-color: var(--bg-tertiary) !important;
+	color: var(--text-primary) !important;
+}
+
+.bg-danger {
+	background-color: #dc3545 !important;
+	color: #ffffff !important;
+}
+
+.bg-info {
+	background-color: var(--text-secondary) !important;
+	color: #ffffff !important;
+}
+
+/* Стили для текстовых утилит Bootstrap */
+.text-primary {
+	color: var(--text-primary) !important;
+}
+
+.text-success {
+	color: var(--text-primary) !important;
+}
+
+.text-warning {
+	color: var(--text-primary) !important;
+}
+
+.text-danger {
+	color: #dc3545 !important;
+}
+
+.text-info {
+	color: var(--text-secondary) !important;
+}
+
+/* Стили для элементов с фиксированными цветами */
+.badge {
+	background-color: var(--text-primary);
+	color: #ffffff;
+}
+
+.badge-primary {
+	background-color: var(--text-primary);
+	color: #ffffff;
+}
+
+.badge-secondary {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+}
+
+.badge-success {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+}
+
+.badge-warning {
+	background-color: var(--bg-tertiary);
+	color: var(--text-primary);
+}
+
+.badge-danger {
+	background-color: #dc3545;
+	color: #ffffff;
+}
+
+.badge-info {
+	background-color: var(--text-secondary);
+	color: #ffffff;
+}
+
+/* Стили для preloader */
+/* Старый прелоадер закомментирован - используется новый Ego AI прелоадер */
+/*
+#preloader {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: var(--bg-primary);
+	z-index: 9999;
+	display: none;
+	justify-content: center;
+	align-items: center;
+}
+*/
+
+/* Стили для скрытых элементов */
+.hidden-element {
+	display: none;
+}
+
+/* Стили для поисковых полей */
+.search-input {
+	max-width: 300px;
+}
+
+/* Стили для навигационных ссылок */
+.nav-link-custom {
+	padding: 10px 20px;
+	font-size: 0.9rem;
+}
+
+.nav-item-auto {
+	margin-top: auto;
+}
+
+.logout-link {
+	color: var(--color-red-danger);
+}
+
+/* Стили для SVG иконок */
+.svg-icon {
+	width: 16px;
+	height: 16px;
+	margin-left: auto;
+}
+
+/* Стили для текстового контента */
+.text-break {
+	word-break: break-word;
+}
+
+/* Стили для отступов */
+.margin-top-20 {
+	margin-top: 20px;
+}

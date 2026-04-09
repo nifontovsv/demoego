@@ -1,0 +1,11 @@
+<!-- Компонент кнопки сворачивания сайдбара -->
+
+{% macro sidebar_toggle() %}
+<!-- Десктопная кнопка сворачивания -->
+<button class="sidebar-toggle" id="sidebarToggle">
+	<i class="bi bi-chevron-left"></i>
+</button>
+
+<!-- Оверлей для закрытия сайдбара на мобильных -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+{% endmacro %}

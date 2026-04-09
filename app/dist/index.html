@@ -1,0 +1,5418 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ego — демо кабинет</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="static/css/main.css" />
+  <link rel="stylesheet" href="static/css/dashboard/analytics.css" />
+  <link rel="stylesheet" href="static/css/components/theme_loader.css" />
+  <link rel="stylesheet" href="static/css/components/rating_stars.css" />
+  <link rel="stylesheet" href="static/css/components/three_way_toggle.css" />
+  <link rel="stylesheet" href="static/css/demo.css" />
+  
+</head>
+<body data-theme="light">
+  
+<div id="toast-container" class="toast-container"></div>
+
+  
+
+<!-- Десктопная кнопка сворачивания -->
+<button class="sidebar-toggle" id="sidebarToggle">
+	<i class="bi bi-chevron-left"></i>
+</button>
+
+<!-- Оверлей для закрытия сайдбара на мобильных -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-container demo-dashboard">
+  
+<nav class="sidebar" id="sidebar">
+	<div class="sidebar-header">
+		<div class="dashboard-logo">
+			<img
+				src="static/images/ego_logo.svg"
+				alt="Ego"
+				class="logo-img logo-img-light"
+			/>
+			<img
+				src="static/images/ego_logo_dark.svg"
+				alt="Ego"
+				class="logo-img logo-img-dark"
+			/>
+		</div>
+	</div>
+	<ul class="nav-menu">
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="home">
+				<i class="bi bi-house"></i>
+				<span>Главная</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="stream">
+				<i class="bi bi-arrow-right-circle"></i>
+				<span>Поток</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="balance">
+				<i class="bi bi-wallet2"></i>
+				<span>Баланс</span>
+			</a>
+		</li>
+		<li class="nav-item">
+			<a href="#" class="nav-link" data-page="database">
+				<i class="bi bi-database"></i>
+				<span>База</span>
+			</a>
+		</li>
+		
+	</ul>
+</nav>
+
+
+  <main class="main-content">
+    
+<div class="dashboard-header">
+	<div class="container-fluid">
+		<div class="d-flex justify-content-between align-items-center">
+			<!-- Кнопка Hamburger (только на мобильных) -->
+			<button class="hamburger-btn" id="hamburgerBtn">
+				<i class="bi bi-list"></i>
+			</button>
+
+			<!-- Хлебные крошки -->
+			<div class="breadcrumbs">
+				<nav aria-label="breadcrumb">
+					<ol class="breadcrumb mb-0">
+						<li class="breadcrumb-item active" id="current-page">
+							<i class="bi bi-house-fill me-1"></i>
+							<span>Главная</span>
+						</li>
+					</ol>
+				</nav>
+			</div>
+
+			<div class="dashboard-controls">
+				<!-- Иконка кошелька: по клику — переход на вкладку «Баланс»; при наведении — тултип с тарифами -->
+				<div class="header-balance-wrapper" id="headerBalanceWrapper" aria-label="Перейти в раздел «Баланс»" role="button" tabindex="0">
+					<div class="header-balance">
+						<i class="bi bi-wallet2 header-balance-icon"></i>
+						<span class="header-balance-value">843484</span>
+						<span class="header-balance-currency">₽</span>
+					</div>
+					<div class="header-balance-tooltip" role="tooltip">
+						<div class="header-balance-tooltip__title">Текущий тариф</div>
+						<table class="header-balance-tooltip__table">
+							<tr><td>Обработка спама</td><td>3 ₽</td></tr>
+							<tr><td>Обработка комментария</td><td>5 ₽</td></tr>
+							<tr><td>Обработка 1 отзыва</td><td>50 ₽</td></tr>
+							<tr><td>Формирование жалобы</td><td>100 ₽</td></tr>
+							<tr><td>Удаление отзыва по жалобе</td><td>0 ₽</td></tr>
+							<tr><td>Порог отрицательного баланса</td><td>0 ₽</td></tr>
+						</table>
+					</div>
+				</div>
+				<!-- Переключатель темы -->
+				<div class="theme-toggle">
+					<button
+						id="theme-toggle"
+						class="theme-toggle-btn"
+						type="button"
+						aria-label="Переключить тему"
+						title="Переключить тему"
+					>
+						<i class="bi bi-sun-fill theme-icon-sun"></i>
+						<i class="bi bi-moon-fill theme-icon-moon"></i>
+					</button>
+				</div>
+
+				<div
+					class="dashboard-user"
+					data-bs-toggle="modal"
+					data-bs-target="#userProfileModal"
+				>
+					<div class="user-info">
+						<span class="user-name">test</span>
+					</div>
+					<div class="user-avatar">
+						<img
+							src="static/images/default-avatar.svg"
+							alt="Avatar"
+							class="avatar-img"
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Модальное окно «Текущий тариф» (для мобильных по клику на баланс). Уникальный класс tariff-modal чтобы стили не перекрывались. -->
+<div class="modal fade tariff-modal" id="tariffModal" tabindex="-1" aria-labelledby="tariffModalTitle" aria-hidden="true" data-bs-backdrop="true" data-bs-keyboard="true">
+	<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable tariff-modal__dialog">
+		<div class="modal-content tariff-modal__content">
+			<div class="modal-header tariff-modal__header">
+				<h5 class="modal-title tariff-modal__title" id="tariffModalTitle">
+					<i class="bi bi-wallet2 me-2"></i>
+					Текущий тариф
+				</h5>
+				<button type="button" class="btn-close tariff-modal__close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body tariff-modal__body">
+				<table class="table table-sm table-borderless tariff-modal__table">
+					<tbody>
+						<tr><td>Обработка спама</td><td class="text-end">3 ₽</td></tr>
+						<tr><td>Обработка комментария</td><td class="text-end">5 ₽</td></tr>
+						<tr><td>Обработка 1 отзыва</td><td class="text-end">50 ₽</td></tr>
+						<tr><td>Формирование жалобы</td><td class="text-end">100 ₽</td></tr>
+						<tr><td>Удаление отзыва по жалобе</td><td class="text-end">0 ₽</td></tr>
+						<tr><td>Порог отрицательного баланса</td><td class="text-end">0 ₽</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+(function() {
+	function initTariffModal() {
+		var modalEl = document.getElementById('tariffModal');
+		if (modalEl && modalEl.parentNode !== document.body) {
+			document.body.appendChild(modalEl);
+		}
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initTariffModal);
+	} else {
+		initTariffModal();
+	}
+})();
+</script>
+
+
+    <div class="content-body demo-body">
+      <div class="demo-mode-badge">
+        <i class="bi bi-lightning-charge"></i>
+        Демо-режим
+      </div>
+
+      <div id="home" class="page-content active">
+        <div class="analytics-container">
+          <div class="container-fluid">
+            
+<div class="analytics-tabs-container">
+	<ul class="nav nav-tabs analytics-nav-tabs" role="tablist">
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn analytics-tab-active active"
+				id="overview-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#overview-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-graph-up"></i> Обзор
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="social-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#social-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-people"></i> Соцсети
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="reviews-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#reviews-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-star"></i> Отзывы
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn analytics-vip-tab vip-tab"
+				id="vip-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#vip-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-gem"></i> Кросс-аналитика
+			</button>
+		</li>
+		<li class="nav-item analytics-tab-item" role="presentation">
+			<button
+				class="nav-link analytics-tab-btn"
+				id="history-tab-btn"
+				data-bs-toggle="tab"
+				data-bs-target="#history-tab"
+				type="button"
+				role="tab"
+			>
+				<i class="bi bi-clock-history"></i> История анализов
+			</button>
+		</li>
+	</ul>
+</div>
+
+
+            <div class="analytics-content-block">
+              <div class="tab-content analytics-tab-content">
+                <div class="tab-pane fade show active" id="overview-tab" role="tabpanel">
+                  <div class="overview-section">
+                    <h2>Общая статистика</h2>
+                    <div class="row mb-3 analytics-draggable" data-group="overview">
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card balance guide-target" data-guide="overview-balance" id="metric-balance">
+                          <div class="metric-icon"><i class="bi bi-wallet2"></i></div>
+                          <div class="metric-value">843484 ₽</div>
+                          <div class="metric-label">💰 Баланс</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card today">
+                          <div class="metric-icon"><i class="bi bi-chat-dots"></i></div>
+                          <div class="metric-value">7</div>
+                          <div class="metric-label">📝 Комментариев сегодня</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card week">
+                          <div class="metric-icon"><i class="bi bi-graph-up"></i></div>
+                          <div class="metric-value">252</div>
+                          <div class="metric-label">📊 Комментариев за неделю</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card pending">
+                          <div class="metric-icon"><i class="bi bi-clock"></i></div>
+                          <div class="metric-value" id="pending-counter">1307</div>
+                          <div class="metric-label">⏳ Ожидают</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card processed">
+                          <div class="metric-icon"><i class="bi bi-check-circle"></i></div>
+                          <div class="metric-value">11218</div>
+                          <div class="metric-label">✅ Обработано комментариев</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card qr-overview-card processed">
+                          <div class="qr-summary-header">
+                            <div class="qr-summary-title"><i class="bi bi-bar-chart-fill"></i>QR-отзывы</div>
+                          </div>
+                          <div class="qr-summary-grid">
+                            <div class="qr-overview-summary-item">
+                              <div class="qr-summary-label">Отправок</div>
+                              <div class="qr-summary-value">45</div>
+                            </div>
+                            <div class="qr-overview-summary-item">
+                              <div class="qr-summary-label">Позитив / негатив</div>
+                              <div class="qr-summary-sentiment"><span class="qr-positive">15</span><span class="qr-separator">/</span><span class="qr-negative">30</span></div>
+                            </div>
+                          </div>
+                          <div class="qr-overview-summary-footer">Открыто форм: <strong>5</strong></div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card processed">
+                          <div class="metric-icon"><i class="bi bi-check-circle"></i></div>
+                          <div class="metric-value">643</div>
+                          <div class="metric-label">Обработано отзывов</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card today">
+                          <div class="metric-icon"><i class="bi bi-calendar3"></i></div>
+                          <div class="metric-value">4</div>
+                          <div class="metric-label">Отзывов сегодня</div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 mb-4">
+                        <div class="metric-card week">
+                          <div class="metric-icon"><i class="bi bi-graph-up"></i></div>
+                          <div class="metric-value">4</div>
+                          <div class="metric-label">Отзывов за неделю</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="social-tab" role="tabpanel">
+                  <div class="social-analytics-grid analytics-draggable" data-group="social">
+                    <div class="analytics-column analytics-column-1">
+                      <div class="analytics-card guide-target" id="social-top-users" data-guide="analytics-drag">
+                        <h3><i class="bi bi-trophy"></i> Топ-10 по активности</h3>
+                        <p class="text-muted small">Последние 3 месяца или с момента подключения</p>
+                        <div class="platform-selector-wrapper mb-3"><label class="form-label">Платформа:</label><select class="form-select"><option>Все платформы</option><option>VK</option><option>Telegram</option><option>MAX</option></select></div>
+                        <div class="period-selector-wrapper mb-3"><label class="form-label">Период анализа:</label><select class="form-select"><option>1 месяц</option><option selected>3 месяца</option><option>6 месяцев</option></select></div>
+                        <div class="table-responsive"><table class="table top-users-table"><thead><tr><th>#</th><th>Участник</th><th>Платформа</th><th>Комментариев</th></tr></thead><tbody><tr><td>1</td><td>Победа Тестовый</td><td>ВКонтакте</td><td>680</td></tr><tr><td>2</td><td>Светлана Мажуга</td><td>ВКонтакте</td><td>243</td></tr><tr><td>3</td><td>Svetlana_zhnu</td><td>Telegram</td><td>208</td></tr><tr><td>4</td><td>Сергей Инфомотор</td><td>ВКонтакте</td><td>160</td></tr><tr><td>5</td><td>Алексей Симонов</td><td>ВКонтакте</td><td>86</td></tr><tr><td>6</td><td>infotonusv</td><td>Telegram</td><td>79</td></tr><tr><td>7</td><td>Mary</td><td>Telegram</td><td>56</td></tr><tr><td>8</td><td>Ozerogonoye</td><td>Telegram</td><td>32</td></tr><tr><td>9</td><td>Ozeroalty</td><td>Telegram</td><td>31</td></tr></tbody></table></div>
+                        <div class="paid-actions mt-3"><button class="btn btn-paid"><i class="bi bi-heart"></i> Анализ адвокатов бренда</button><button class="btn btn-paid btn-danger ms-2"><i class="bi bi-exclamation-triangle"></i> Анализ деструкторов</button></div>
+                      </div>
+                      <div class="analytics-card"><h3><i class="bi bi-star"></i> Скрытые лидеры мнений</h3><p class="text-muted small">Выявление влиятельных участников сообщества</p><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Выявить лидеров</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-graph-up-arrow"></i> Прогноз настроения аудитории</h3><p class="text-muted small">Прогноз на следующий месяц по позитиву и негативу</p><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Построить прогноз</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-shield-exclamation"></i> Критические угрозы</h3><p class="text-muted small">Анализ потенциальных угроз репутации</p><div class="placeholder-card-body"><button class="btn btn-danger btn-sm">Выявить угрозы</button></div></div>
+                    </div>
+                    <div class="analytics-column analytics-column-2">
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-pie-chart"></i> Общий фон тональности</h3>
+                        <div class="d-flex justify-content-between gap-3 mb-3"><div class="flex-fill"><label class="form-label">Период</label><input class="form-control" value="Все время" /></div><div class="flex-fill"><label class="form-label">Сеть</label><input class="form-control" value="Все" /></div></div>
+                        <div class="chart-box"><canvas id="socialTonalityChart"></canvas></div>
+                        <div class="chart-note">Донатовый круг по сектору отражает учтённые комментарии</div>
+                      </div>
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-file-earmark-text"></i> Ключевые посты</h3>
+                        <p class="text-muted small">Посты с максимальной активностью</p>
+                        
+                        <div class="post-card-demo">
+                          <div class="post-card-demo__header"><span class="post-badge">ВКонтакте</span><span class="post-id">ID: 1486</span></div>
+                          <div class="post-card-demo__title">ТЕСТ 3</div>
+                          <div class="post-card-demo__meta"><strong>37</strong> комментариев обработано Эго · <strong>75</strong> всего комментариев</div>
+                        </div>
+                        
+                        <div class="post-card-demo">
+                          <div class="post-card-demo__header"><span class="post-badge">Telegram</span><span class="post-id">ID: 5647</span></div>
+                          <div class="post-card-demo__title">Тест Реклазы 25.01</div>
+                          <div class="post-card-demo__meta"><strong>27</strong> комментариев обработано Эго · <strong>27</strong> всего комментариев</div>
+                        </div>
+                        
+                        <div class="post-card-demo">
+                          <div class="post-card-demo__header"><span class="post-badge">MAX</span><span class="post-id">ID: mid.ffffbebb7b63bac1019ce2cc64c3065c</span></div>
+                          <div class="post-card-demo__title">⚽️ ⚽️ ⚽️ ⚽️ ⚽️</div>
+                          <div class="post-card-demo__meta"><strong>246</strong> комментариев обработано Эго · <strong>246</strong> всего комментариев</div>
+                        </div>
+                        
+                        <div class="demo-chip-row"><span class="demo-chip">Причины негатива</span><span class="demo-chip">Причины позитива</span><span class="demo-chip">Причины вовлеченности</span></div>
+                      </div>
+                    </div>
+                    <div class="analytics-column analytics-column-3">
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-link-45deg"></i> Подключено каналов</h3>
+                        <div class="mini-metric-grid three"><div class="mini-metric-card"><div>VK</div><strong>1</strong></div><div class="mini-metric-card"><div>Telegram</div><strong>1</strong></div><div class="mini-metric-card"><div>MAX</div><strong>1</strong></div></div>
+                      </div>
+                      <div class="analytics-card">
+                        <h3><i class="bi bi-graph-up"></i> Метрики</h3>
+                        <div class="metric-list-demo"><div><span>Комментариев обработано</span><strong>11722</strong></div><div><span>Спама удалено</span><strong>200</strong></div><div><span>Участников заблокировано</span><strong>2</strong></div><div><span>Новых участников</span><strong>8</strong></div><div><span>Вышедших участников</span><strong>7</strong></div></div>
+                      </div>
+                      <div class="analytics-card"><h3><i class="bi bi-clock"></i> Скорость реакции</h3><div class="big-center-metric">2.97 сек<div class="metric-sub">в среднем</div></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-cloud"></i> Облако тем</h3><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Показать облако тем</button></div></div>
+                      <div class="analytics-card"><h3><i class="bi bi-lightbulb"></i> Рекомендации по контенту</h3><div class="placeholder-card-body"><button class="btn btn-success btn-sm">Сгенерировать рекомендации</button></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="reviews-tab" role="tabpanel">
+                  <div class="reviews-analytics-grid analytics-draggable" data-group="reviews">
+                    <div class="analytics-card wide-card">
+                      <h3><i class="bi bi-bar-chart-fill"></i> QR-отзывы</h3>
+                      <div class="review-grid-top"><div class="metric-soft"><span>Отправок</span><strong>45</strong></div><div class="metric-soft"><span>Позитив / негатив</span><strong>15 / 30</strong></div><div class="metric-soft"><span>Открыто форм</span><strong>5</strong></div></div>
+                      <button class="btn btn-success btn-sm w-100 mt-2">Подробнее</button>
+                    </div>
+                    <div class="analytics-card">
+                      <h3><i class="bi bi-pie-chart"></i> Тональность отзывов</h3>
+                      <div class="chart-box"><canvas id="reviewsTonalityChart"></canvas></div>
+                    </div>
+                    <div class="analytics-card"><h3><i class="bi bi-link-45deg"></i> Подключено точек</h3><div class="mini-metric-grid two"><div class="mini-metric-card"><div>2GIS</div><strong>1</strong></div><div class="mini-metric-card"><div>Яндекс</div><strong>2</strong></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-graph-up-arrow"></i> Динамика рейтинга</h3><div class="chart-box"><canvas id="ratingDynamicsChart"></canvas></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-stars"></i> Глубокий AI-анализ</h3><div class="analysis-form-demo"><label>Платформа</label><input class="form-control" value="Все платформы" /><label class="mt-2">Год</label><input class="form-control" value="2026" /><label class="mt-2">Месяцы</label><div class="months-list">Январь · Февраль · Март · Апрель · Май · Июнь · Июль · Август</div><button class="btn btn-success btn-sm w-100 mt-3">Запустить полный анализ</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-star-half"></i> Карточки с крайними рейтингами</h3><div class="rating-extremes"><div class="extreme-card bad"><span>Худший</span><strong>5.00</strong><div>Без названия · 1 голосов</div></div><div class="extreme-card good"><span>Лучший</span><strong>10.00</strong><div>Без названия · 0 голосов</div></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-shield-exclamation"></i> Критические угрозы</h3><div class="placeholder-card-body"><button class="btn btn-danger btn-sm w-100">Выявить угрозы</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-trash"></i> Негатив удалено</h3><div class="big-center-metric danger">25<div class="metric-sub">удалено отзывов</div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-exclamation-circle"></i> Карточки, заслуживающие внимания</h3><div class="attention-card"><div class="attention-card__top"><span class="badge bg-warning text-dark">Без названия</span><span>⭐ 1.00</span></div><div>Отзывы: 1 · Позитив: 0 · Негатив: 1</div><button class="btn btn-primary btn-sm mt-2">Заказать отзыв</button></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-droplet"></i> Самые активные карточки</h3><div class="table-responsive"><table class="table"><thead><tr><th>Название</th><th>Площадка</th><th>Отзывов</th></tr></thead><tbody><tr><td>Без названия</td><td>2GIS</td><td>26</td></tr><tr><td>Без названия</td><td>Яндекс</td><td>13</td></tr><tr><td>Без названия</td><td>Яндекс</td><td>6</td></tr><tr><td>Без названия</td><td>2GIS</td><td>1</td></tr><tr><td>Без названия</td><td>2GIS</td><td>1</td></tr><tr><td>Без названия</td><td>2GIS</td><td>1</td></tr><tr><td>Без названия</td><td>2GIS</td><td>1</td></tr></tbody></table></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-clock"></i> Скорость реакции</h3><div class="big-center-metric">1.00 сек<div class="metric-sub">в среднем</div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-star"></i> Средние рейтинги</h3><div class="mini-metric-grid three"><div class="mini-metric-card"><div>2GIS</div><strong>5.71</strong></div><div class="mini-metric-card"><div>Яндекс</div><strong>6.38</strong></div><div class="mini-metric-card"><div>Общий</div><strong>6.04</strong></div></div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-graph-up"></i> Прогноз рейтинга</h3><button class="btn btn-success btn-sm w-100">Построить прогноз</button></div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="vip-tab" role="tabpanel">
+                  <div class="cross-grid analytics-draggable" data-group="cross">
+                    <div class="analytics-card guide-target" id="cross-card-1"><h3><i class="bi bi-gem"></i> Сводный фон бренда</h3><div class="chart-box"><canvas id="crossTonalityChart"></canvas></div><div class="chart-note">Объединяет комментарии, отзывы и жалобы для единой картины.</div></div>
+                    <div class="analytics-card"><h3><i class="bi bi-bounding-box"></i> Каналы риска</h3><ul class="simple-list"><li>Отзывы с рейтингом 1–2 на Яндексе</li><li>Негатив в Telegram после постов о запуске</li><li>Жалобы на карточки без названия</li></ul></div>
+                    <div class="analytics-card"><h3><i class="bi bi-lightning-charge"></i> Сценарии действий</h3><div class="demo-chip-row"><span class="demo-chip">Подключить автономку</span><span class="demo-chip">Усилить согласование</span><span class="demo-chip">Пересобрать шаблоны ответов</span></div></div>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="history-tab" role="tabpanel">
+                  <div class="analytics-card history-card-full">
+                    <h3><i class="bi bi-clock-history"></i> История анализов</h3>
+                    <div class="table-responsive"><table class="table"><thead><tr><th>Дата</th><th>Тип анализа</th><th>Охват</th><th>Статус</th></tr></thead><tbody><tr><td>08.04.2026 09:11</td><td>Прогноз настроения</td><td>Все платформы</td><td><span class="badge bg-success">Готов</span></td></tr><tr><td>07.04.2026 18:44</td><td>Причины негатива</td><td>VK + TG + MAX</td><td><span class="badge bg-success">Готов</span></td></tr><tr><td>07.04.2026 16:29</td><td>Критические угрозы</td><td>Отзывы</td><td><span class="badge bg-success">Готов</span></td></tr></tbody></table></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stream" class="page-content">
+        <div class="client-billing-page">
+          <div class="card p-2 shadow">
+            <div class="stream-top-bar">
+              <div class="demo-info-line"><span class="demo-dot"></span> Все действия внутри демо отрабатывают только в браузере и никуда не отправляются.</div>
+            </div>
+            
+<!-- Вкладки для комментариев и отзывов -->
+<ul class="nav nav-tabs mb-3" id="responseTabs" role="tablist">
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="all-tab"
+			data-bs-target="#all"
+			data-platform=""
+			data-tab="all"
+			type="button"
+			role="tab"
+			aria-controls="all"
+			aria-selected="false"
+		>
+			Все
+			<span id="all-badge" class="badge bg-danger ms-1" class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="comments-tab"
+			data-bs-target="#comments"
+			data-platform=""
+			data-tab="comments"
+			type="button"
+			role="tab"
+			aria-controls="comments"
+			aria-selected="false"
+		>
+			Комментарии
+			<span
+				id="comments-badge"
+				class="badge bg-danger ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="reviews-tab"
+			data-bs-target="#reviews"
+			data-platform=""
+			data-tab="reviews"
+			type="button"
+			role="tab"
+			aria-controls="reviews"
+			aria-selected="false"
+		>
+			Отзывы
+			<span
+				id="reviews-badge"
+				class="badge bg-danger ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button
+			class="nav-link tab-filter"
+			id="complaints-tab"
+			data-bs-target="#complaints"
+			data-platform=""
+			data-tab="complaints"
+			type="button"
+			role="tab"
+			aria-controls="complaints"
+			aria-selected="false"
+		>
+			Жалобы
+			<span
+				id="complaints-badge"
+				class="badge bg-warning text-dark ms-1"
+				class="hidden-element"
+				>0</span
+			>
+		</button>
+	</li>
+</ul>
+
+            <div class="tab-content" id="responseTabsContent">
+              <div class="tab-pane fade show active" id="all" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper guide-target" id="stream-search-target" data-guide="stream-review"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по потоку" data-stream-search="all"></div>
+                  <div class="controls-toolbar-block">
+                    <select class="form-select demo-select" data-platform-filter="all"><option value="">Все платформы</option><option value="vk">VK</option><option value="telegram">Telegram</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select>
+                    <button class="sort-toggle-btn active">Новые</button>
+                    <button class="sort-toggle-btn">Старые</button>
+                    <button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button>
+                  </div>
+                </div>
+                
+                <!-- pending_responses_snippet.html - универсальный шаблон для отображения pending responses -->
+
+<!-- Макрос для отображения содержимого ответа -->
+
+
+<!-- Макрос для отображения содержимого жалобы -->
+
+
+
+<!-- Для полного списка -->
+<ul class="list-group allPend">
+	
+	<li
+		class="list-group-item"
+		id="response_101"
+		data-response-id="101"
+		data-platform="2gis"
+		data-tonality="10"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-101"
+				value="101"
+				aria-label="Выбрать запись 101"
+				
+			>
+			<label for="checkbox-response-101" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:49</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-success">позитив (10)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Максим Балышев</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-101">
+		<div id="response-text-101" class="text-content">
+			<div class="text-content-inner">Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-101" class="d-none">
+		<textarea
+			id="edit-textarea-101"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="101"
+			onclick="saveEdit(101); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="101"
+			onclick="cancelEdit(101); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="101"
+		data-approved="0"
+		onclick="approveResponse(101, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="101"
+		onclick="toggleEditForm(101); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="101"
+		onclick="rejectResponse(101, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_102"
+		data-response-id="102"
+		data-platform="yandex"
+		data-tonality="9"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-102"
+				value="102"
+				aria-label="Выбрать запись 102"
+				
+			>
+			<label for="checkbox-response-102" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 08:56</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-success">позитив (9)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Светлана Мажуга</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Светлана Мажуга: молодцы!!!</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-102">
+		<div id="response-text-102" class="text-content">
+			<div class="text-content-inner">Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-102" class="d-none">
+		<textarea
+			id="edit-textarea-102"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="102"
+			onclick="saveEdit(102); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="102"
+			onclick="cancelEdit(102); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="102"
+		data-approved="0"
+		onclick="approveResponse(102, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="102"
+		onclick="toggleEditForm(102); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="102"
+		onclick="rejectResponse(102, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_201"
+		data-response-id="201"
+		data-platform="vk"
+		data-tonality="7"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-201"
+				value="201"
+				aria-label="Выбрать запись 201"
+				
+			>
+			<label for="checkbox-response-201" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:58</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge vk"><i class="bi bi-chat-fill"></i> VK</span>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-warning">нейтрал (7)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Текст поста:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Пост про запуск нового мини-сервиса аналитики
+	</div>
+</div>
+  
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Победа Тестовый</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">А это вообще будет работать без ручной модерации?</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-201">
+		<div id="response-text-201" class="text-content">
+			<div class="text-content-inner">Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-201" class="d-none">
+		<textarea
+			id="edit-textarea-201"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="201"
+			onclick="saveEdit(201); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="201"
+			onclick="cancelEdit(201); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="201"
+		data-approved="0"
+		onclick="approveResponse(201, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="201"
+		onclick="toggleEditForm(201); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="201"
+		onclick="rejectResponse(201, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_202"
+		data-response-id="202"
+		data-platform="telegram"
+		data-tonality="3"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-202"
+				value="202"
+				aria-label="Выбрать запись 202"
+				
+			>
+			<label for="checkbox-response-202" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:36</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge telegram"
+				><i class="bi bi-telegram"></i> TG</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (3)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Текст поста:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Обсуждение под постом о MAX
+	</div>
+</div>
+  
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Mary</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Это выглядит как слишком рекламный ответ, можно мягче?</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-202">
+		<div id="response-text-202" class="text-content">
+			<div class="text-content-inner">Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-202" class="d-none">
+		<textarea
+			id="edit-textarea-202"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="202"
+			onclick="saveEdit(202); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="202"
+			onclick="cancelEdit(202); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="202"
+		data-approved="0"
+		onclick="approveResponse(202, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="202"
+		onclick="toggleEditForm(202); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="202"
+		onclick="rejectResponse(202, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_301"
+		data-response-id="301"
+		data-platform="2gis"
+		data-tonality="2"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-301"
+				value="301"
+				aria-label="Выбрать запись 301"
+				
+			>
+			<label for="checkbox-response-301" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:43</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (2)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 1 из 5">★☆☆☆☆</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Аноним</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Никто не отвечает и вообще всё плохо</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-301">
+		<div id="response-text-301" class="text-content">
+			<div class="text-content-inner">В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-301" class="d-none">
+		<textarea
+			id="edit-textarea-301"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="301"
+			onclick="saveEdit(301); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="301"
+			onclick="cancelEdit(301); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="301"
+		data-approved="3"
+		onclick="approveResponse(301, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="301"
+		onclick="toggleEditForm(301); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="301"
+		onclick="rejectResponse(301, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_302"
+		data-response-id="302"
+		data-platform="yandex"
+		data-tonality="4"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-302"
+				value="302"
+				aria-label="Выбрать запись 302"
+				
+			>
+			<label for="checkbox-response-302" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 08:04</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (4)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, цифровое агентство, Казань, Казань г.
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 2 из 5">★★☆☆☆</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Без имени</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Не понравилось, одни обещания</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-302">
+		<div id="response-text-302" class="text-content">
+			<div class="text-content-inner">Жалоба сформирована. В демо кабинете отправка имитируется локально.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-302" class="d-none">
+		<textarea
+			id="edit-textarea-302"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Жалоба сформирована. В демо кабинете отправка имитируется локально.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="302"
+			onclick="saveEdit(302); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="302"
+			onclick="cancelEdit(302); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="302"
+		data-approved="1"
+		onclick="approveResponse(302, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="302"
+		onclick="toggleEditForm(302); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="302"
+		onclick="rejectResponse(302, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+</ul>
+
+
+
+              </div>
+              <div class="tab-pane fade" id="comments" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по комментариям" data-stream-search="comments"></div>
+                  <div class="controls-toolbar-block"><select class="form-select demo-select" data-platform-filter="comments"><option value="">Все платформы</option><option value="vk">VK</option><option value="telegram">Telegram</option><option value="max">MAX</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                
+                <!-- pending_responses_snippet.html - универсальный шаблон для отображения pending responses -->
+
+<!-- Макрос для отображения содержимого ответа -->
+
+
+<!-- Макрос для отображения содержимого жалобы -->
+
+
+
+<!-- Для полного списка -->
+<ul class="list-group allPend">
+	
+	<li
+		class="list-group-item"
+		id="response_201"
+		data-response-id="201"
+		data-platform="vk"
+		data-tonality="7"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-201"
+				value="201"
+				aria-label="Выбрать запись 201"
+				
+			>
+			<label for="checkbox-response-201" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:58</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge vk"><i class="bi bi-chat-fill"></i> VK</span>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-warning">нейтрал (7)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Текст поста:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Пост про запуск нового мини-сервиса аналитики
+	</div>
+</div>
+  
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Победа Тестовый</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">А это вообще будет работать без ручной модерации?</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-201">
+		<div id="response-text-201" class="text-content">
+			<div class="text-content-inner">Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-201" class="d-none">
+		<textarea
+			id="edit-textarea-201"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="201"
+			onclick="saveEdit(201); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="201"
+			onclick="cancelEdit(201); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="201"
+		data-approved="0"
+		onclick="approveResponse(201, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="201"
+		onclick="toggleEditForm(201); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="201"
+		onclick="rejectResponse(201, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_202"
+		data-response-id="202"
+		data-platform="telegram"
+		data-tonality="3"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-202"
+				value="202"
+				aria-label="Выбрать запись 202"
+				
+			>
+			<label for="checkbox-response-202" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:36</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge telegram"
+				><i class="bi bi-telegram"></i> TG</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (3)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Текст поста:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Обсуждение под постом о MAX
+	</div>
+</div>
+  
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Mary</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Это выглядит как слишком рекламный ответ, можно мягче?</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-202">
+		<div id="response-text-202" class="text-content">
+			<div class="text-content-inner">Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-202" class="d-none">
+		<textarea
+			id="edit-textarea-202"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="202"
+			onclick="saveEdit(202); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="202"
+			onclick="cancelEdit(202); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="202"
+		data-approved="0"
+		onclick="approveResponse(202, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="202"
+		onclick="toggleEditForm(202); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="202"
+		onclick="rejectResponse(202, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+</ul>
+
+
+
+              </div>
+              <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по отзывам" data-stream-search="reviews"></div>
+                  <div class="controls-toolbar-block"><select class="form-select demo-select" data-platform-filter="reviews"><option value="">Все платформы</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn guide-target" id="stream-settings-target" data-guide="settings-modal" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                
+                <!-- pending_responses_snippet.html - универсальный шаблон для отображения pending responses -->
+
+<!-- Макрос для отображения содержимого ответа -->
+
+
+<!-- Макрос для отображения содержимого жалобы -->
+
+
+
+<!-- Для полного списка -->
+<ul class="list-group allPend">
+	
+	<li
+		class="list-group-item"
+		id="response_101"
+		data-response-id="101"
+		data-platform="2gis"
+		data-tonality="10"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-101"
+				value="101"
+				aria-label="Выбрать запись 101"
+				
+			>
+			<label for="checkbox-response-101" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:49</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-success">позитив (10)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Максим Балышев</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-101">
+		<div id="response-text-101" class="text-content">
+			<div class="text-content-inner">Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-101" class="d-none">
+		<textarea
+			id="edit-textarea-101"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="101"
+			onclick="saveEdit(101); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="101"
+			onclick="cancelEdit(101); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="101"
+		data-approved="0"
+		onclick="approveResponse(101, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="101"
+		onclick="toggleEditForm(101); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="101"
+		onclick="rejectResponse(101, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_102"
+		data-response-id="102"
+		data-platform="yandex"
+		data-tonality="9"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-102"
+				value="102"
+				aria-label="Выбрать запись 102"
+				
+			>
+			<label for="checkbox-response-102" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 08:56</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-success">позитив (9)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Светлана Мажуга</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Светлана Мажуга: молодцы!!!</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<div class="mb-2">
+	<strong>Ответ:</strong>
+	<!-- Контейнер для просмотра ответа -->
+	<div id="response-container-102">
+		<div id="response-text-102" class="text-content">
+			<div class="text-content-inner">Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</div>
+			<div class="expand-control">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="expand-icon"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+	<!-- Контейнер для редактирования ответа -->
+	<div id="edit-container-102" class="d-none">
+		<textarea
+			id="edit-textarea-102"
+			rows="4"
+			class="form-control textarea-responsive"
+		>
+Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</textarea
+		>
+		<br />
+		<button
+			type="button"
+			class="btn btn-success save-edit-btn"
+			data-id="102"
+			onclick="saveEdit(102); return false;"
+		>
+			Сохранить
+		</button>
+		<button
+			type="button"
+			class="btn btn-secondary cancel-edit-btn"
+			data-id="102"
+			onclick="cancelEdit(102); return false;"
+		>
+			Отмена
+		</button>
+	</div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="btn-group mt-2">
+	<!-- Кнопка подтверждения -->
+	<button
+		class="btn btn-success approve-btn"
+		data-id="102"
+		data-approved="0"
+		onclick="approveResponse(102, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+		</svg>
+		Подтвердить
+	</button>
+
+	<!-- Кнопка для показа inline-редактирования -->
+	<button
+		class="btn btn-warning edit-btn"
+		data-id="102"
+		onclick="toggleEditForm(102); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка отклонения -->
+	<button
+		class="btn btn-danger reject-btn"
+		data-id="102"
+		onclick="rejectResponse(102, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+		
+	</li>
+	
+</ul>
+
+
+
+              </div>
+              <div class="tab-pane fade" id="complaints" role="tabpanel">
+                <div class="controls-toolbar demo-stream-controls">
+                  <div class="search-toggle-wrapper"><i class="bi bi-search"></i><input class="form-control demo-stream-search" placeholder="Поиск по жалобам" data-stream-search="complaints"></div>
+                  <div class="controls-toolbar-block"><label class="demo-checkbox-pill"><input type="checkbox"> В работе</label><label class="demo-checkbox-pill active"><input type="checkbox" checked> Согласование</label><select class="form-select demo-select"><option>Все тональности</option><option>Позитив</option><option>Нейтрал</option><option>Негатив</option></select><select class="form-select demo-select" data-platform-filter="complaints"><option value="">Все платформы</option><option value="2gis">2GIS</option><option value="yandex">Яндекс</option></select><button class="sort-toggle-btn active">Новые</button><button class="sort-toggle-btn">Старые</button><button class="settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear"></i> Настройки</button></div>
+                </div>
+                
+                <!-- pending_responses_snippet.html - универсальный шаблон для отображения pending responses -->
+
+<!-- Макрос для отображения содержимого ответа -->
+
+
+<!-- Макрос для отображения содержимого жалобы -->
+
+
+
+<!-- Для полного списка -->
+<ul class="list-group allPend">
+	
+	<li
+		class="list-group-item"
+		id="response_301"
+		data-response-id="301"
+		data-platform="2gis"
+		data-tonality="2"
+		
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-301"
+				value="301"
+				aria-label="Выбрать запись 301"
+				
+			>
+			<label for="checkbox-response-301" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 09:43</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge gis2"
+				><i class="bi bi-geo-alt-fill"></i> 2GIS</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (2)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 1 из 5">★☆☆☆☆</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Аноним</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Никто не отвечает и вообще всё плохо</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<!-- Блок с текстом жалобы (показывается, если report_text существует) -->
+<div id="complaint-text-block-301" class="mb-3 ">
+	<strong>Текст жалобы:</strong>
+	<!-- Отображение текста жалобы (режим просмотра) -->
+	<div
+		id="complaint-text-display-301"
+		class="alert alert-warning text-break"
+		style="white-space: pre-wrap;"
+	>Отзыв содержит признаки недостоверности и не описывает подтверждённый клиентский опыт. Просим провести проверку.</div>
+
+	<!-- Форма редактирования (изначально скрыта) -->
+	<div id="complaint-edit-container-301" class="d-none">
+		<textarea
+			id="complaint-textarea-301"
+			class="form-control mb-2"
+			rows="6"
+		>Отзыв содержит признаки недостоверности и не описывает подтверждённый клиентский опыт. Просим провести проверку.</textarea>
+		<!-- Кнопки сохранения/отмены редактирования -->
+		<div class="btn-group btn-group-sm">
+			<button
+				class="btn btn-success"
+				onclick="saveComplaintEdit(301); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+				</svg>
+				Сохранить изменения
+			</button>
+			<button
+				class="btn btn-secondary"
+				onclick="cancelComplaintEdit(301); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path
+						d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+					/>
+				</svg>
+				Отменить
+			</button>
+		</div>
+	</div>
+</div>
+
+<!-- Кнопки управления для жалоб (скрыты для записей со статусом "В работе" и "Удалён") -->
+
+<div class="btn-group mt-2" id="complaint-buttons-301">
+	<!-- Кнопка "Пожаловаться" (скрыта, если report_text уже существует) -->
+	<button
+		class="btn btn-danger complain-btn d-none"
+		id="complain-btn-301"
+		data-id="301"
+		onclick="complainResponse(301, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+		</svg>
+		Пожаловаться
+	</button>
+
+	<!-- Кнопка "Редактировать" (показывается, если report_text существует) -->
+	<button
+		class="btn btn-warning "
+		id="edit-complaint-btn-301"
+		data-id="301"
+		onclick="toggleEditComplaint(301); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+			/>
+		</svg>
+		Редактировать
+	</button>
+
+	<!-- Кнопка "Отправить жалобу" (показывается, если report_text существует) -->
+	<button
+		class="btn btn-danger "
+		id="send-report-btn-301"
+		data-id="301"
+		onclick="sendReport(301, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+		</svg>
+		Отправить жалобу
+	</button>
+
+	<!-- Кнопка отклонения (изначально видна) -->
+	<button
+		class="btn btn-secondary reject-complaint-btn"
+		id="reject-complaint-btn-301"
+		data-id="301"
+		onclick="rejectComplaint(301, this); return false;"
+	>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+			<path
+				d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+			/>
+		</svg>
+		Отклонить
+	</button>
+</div>
+
+
+<!-- Бейдж статуса для жалоб -->
+
+<!-- Бейдж "Согласование" для жалоб, которые не в работе -->
+<div class="complaint-status-badge bg-success">Согласование</div>
+
+
+		
+	</li>
+	
+	<li
+		class="list-group-item"
+		id="response_302"
+		data-response-id="302"
+		data-platform="yandex"
+		data-tonality="4"
+		data-deleted="true"
+	>
+		<!-- Чекбокс для массового выбора (добавлено) -->
+		<div class="response-checkbox-container">
+			<input
+				type="checkbox"
+				class="response-checkbox"
+				id="checkbox-response-302"
+				value="302"
+				aria-label="Выбрать запись 302"
+				disabled
+			>
+			<label for="checkbox-response-302" class="checkbox-label"></label>
+		</div>
+
+		
+			
+
+<!-- Хедер карточки с датой и бейджами по углам -->
+<div class="card-header-meta">
+	<div class="meta-left">
+		<strong>Дата публикации:</strong>
+		<div class="date-badge">
+			<i class="bi bi-calendar3"></i>
+
+			<span
+				>08.04.2026 08:04</span
+			>
+		</div>
+	</div>
+	<div class="meta-right">
+		<!-- Платформа -->
+		<div class="platform-badge-container">
+			
+			<span class="platform-badge yandex"
+				><i class="bi bi-star-fill"></i> Яндекс</span
+			>
+			
+		</div>
+
+		<!-- Тональность: при отсутствии ключа считаем 0 (как в БД); отдельный if response_key не нужен — 0 задаём ниже -->
+		
+		
+		<span class="badge bg-danger">негатив (4)</span>
+		
+	</div>
+</div>
+
+<!-- Добавляем адрес точки, если он существует -->
+
+<div class="mb-2">
+	<strong
+		>Адрес точки:</strong
+	>
+	<div class="alert alert-secondary d-none d-sm-block" class="text-break">
+		Победа, цифровое агентство, Казань, Казань г.
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Оценка:</strong>
+	<div class="alert alert-secondary d-none d-sm-block text-break">
+		
+		
+		<span class="rating-stars" aria-label="Рейтинг 2 из 5">★★☆☆☆</span>
+		
+	</div>
+</div>
+ 
+<div class="mb-2">
+	<strong>Имя пользователя:</strong>
+	<div class="text-content">Без имени</div>
+</div>
+
+
+<div class="mb-2">
+	<strong>Комментарий пользователя:</strong>
+	<div class="text-content">
+		<div class="text-content-inner">Не понравилось, одни обещания</div>
+		<div class="expand-control">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 20 20"
+				fill="currentColor"
+				class="expand-icon"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</div>
+	</div>
+</div>
+
+<!-- Блок с текстом жалобы (показывается, если report_text существует) -->
+<div id="complaint-text-block-302" class="mb-3 ">
+	<strong>Текст жалобы:</strong>
+	<!-- Отображение текста жалобы (режим просмотра) -->
+	<div
+		id="complaint-text-display-302"
+		class="alert alert-warning text-break"
+		style="white-space: pre-wrap;"
+	>Публикация не содержит конкретики и фактов взаимодействия, просим модерацию проверить отзыв.</div>
+
+	<!-- Форма редактирования (изначально скрыта) -->
+	<div id="complaint-edit-container-302" class="d-none">
+		<textarea
+			id="complaint-textarea-302"
+			class="form-control mb-2"
+			rows="6"
+		>Публикация не содержит конкретики и фактов взаимодействия, просим модерацию проверить отзыв.</textarea>
+		<!-- Кнопки сохранения/отмены редактирования -->
+		<div class="btn-group btn-group-sm">
+			<button
+				class="btn btn-success"
+				onclick="saveComplaintEdit(302); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+				</svg>
+				Сохранить изменения
+			</button>
+			<button
+				class="btn btn-secondary"
+				onclick="cancelComplaintEdit(302); return false;"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+					<path
+						d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+					/>
+				</svg>
+				Отменить
+			</button>
+		</div>
+	</div>
+</div>
+
+<!-- Кнопки управления для жалоб (скрыты для записей со статусом "В работе" и "Удалён") -->
+
+
+<!-- Бейдж статуса для жалоб -->
+
+<!-- Бейдж "В работе (N)" для отправленных жалоб -->
+<div class="complaint-status-badge bg-warning">В работе (1)</div>
+
+
+		
+	</li>
+	
+</ul>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        
+<!-- Модальное окно для настроек системы -->
+<div
+	class="modal fade"
+	id="settingsModal"
+	tabindex="-1"
+	aria-labelledby="settingsModalLabel"
+	aria-hidden="true"
+>
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="settingsModalLabel">
+					<i class="bi bi-gear-fill me-2"></i>Настройки системы
+				</h5>
+				<button
+					type="button"
+					class="btn-close"
+					data-bs-dismiss="modal"
+					aria-label="Закрыть"
+				></button>
+			</div>
+			<div class="modal-body">
+				<!-- Переключатель экстренной остановки -->
+				
+<div class="d-grid gap-2 d-md-block">
+	<!-- Переключатель экстренной остановки -->
+	<div class="bot-control">
+		<h3>Экстренная остановка ботов</h3>
+		<div class="toggle-switch">
+			<input type="checkbox" id="botToggle"  />
+			<label for="botToggle"></label>
+		</div>
+	</div>
+</div>
+
+
+				<!-- Навигация с вкладками -->
+				<ul class="nav nav-tabs mb-3" id="settingsTabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link active"
+							id="general-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#general"
+							type="button"
+							role="tab"
+							aria-controls="general"
+							aria-selected="true"
+						>
+							<i class="bi bi-chat-left-text me-2"></i>Ответы
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="settings-complaints-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#settings-complaints"
+							type="button"
+							role="tab"
+							aria-controls="settings-complaints"
+							aria-selected="false"
+						>
+							<i class="bi bi-exclamation-triangle me-2"></i>Жалобы
+						</button>
+					</li>
+				</ul>
+
+				<!-- Содержимое вкладок -->
+				<div class="tab-content" id="settingsTabContent">
+					<!-- Вкладка "Ответы" -->
+					<div
+						class="tab-pane fade show active"
+						id="general"
+						role="tabpanel"
+						aria-labelledby="general-tab"
+					>
+						<form
+							method="post"
+							action="#"
+							id="settingsForm"
+						>
+							<!-- Список сервисов -->
+							<div class="services-list">
+								<!-- ВКонтакте -->
+								
+<!-- ВКонтакте -->
+<div class="service-item" data-service="vk">
+	<div class="service-header" onclick="toggleService('vk')">
+		<div class="service-info">
+			<h6 class="fw-bold text-primary mb-0">
+				<i class="fab fa-vk me-2"></i>ВКонтакте
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="vk-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="vk-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="vk-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="vk_autonomous" name="vk_autonomous"  />
+			<label class="form-check-label" for="vk_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input vk-checkbox"
+				type="checkbox" id="vk_positive" name="vk_positive"  />
+				<label class="form-check-label" for="vk_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input vk-checkbox"
+				type="checkbox" id="vk_neutral" name="vk_neutral" checked />
+				<label class="form-check-label" for="vk_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input vk-checkbox"
+				type="checkbox" id="vk_negative" name="vk_negative" checked />
+				<label class="form-check-label" for="vk_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- Telegram -->
+								
+<!-- Telegram -->
+<div class="service-item" data-service="tg">
+	<div class="service-header" onclick="toggleService('tg')">
+		<div class="service-info">
+			<h6 class="fw-bold text-info mb-0">
+				<i class="fab fa-telegram-plane me-2"></i>Telegram
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="tg-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="tg-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="tg-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="tg_autonomous" name="tg_autonomous"  />
+			<label class="form-check-label" for="tg_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input tg-checkbox"
+				type="checkbox" id="tg_positive" name="tg_positive"  />
+				<label class="form-check-label" for="tg_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input tg-checkbox"
+				type="checkbox" id="tg_neutral" name="tg_neutral" checked />
+				<label class="form-check-label" for="tg_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input tg-checkbox"
+				type="checkbox" id="tg_negative" name="tg_negative" checked />
+				<label class="form-check-label" for="tg_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- MAX -->
+								
+<!-- MAX -->
+<div class="service-item" data-service="max">
+	<div class="service-header" onclick="toggleService('max')">
+		<div class="service-info">
+			<h6 class="fw-bold text-secondary mb-0">
+				<i class="fas fa-comment-dots me-2"></i>MAX
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="max-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="max-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="max-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="max_autonomous" name="max_autonomous"  />
+			<label class="form-check-label" for="max_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input max-checkbox"
+				type="checkbox" id="max_positive" name="max_positive"  />
+				<label class="form-check-label" for="max_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input max-checkbox"
+				type="checkbox" id="max_neutral" name="max_neutral" checked />
+				<label class="form-check-label" for="max_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input max-checkbox"
+				type="checkbox" id="max_negative" name="max_negative" checked />
+				<label class="form-check-label" for="max_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- 2GIS -->
+								
+<!-- 2GIS -->
+<div class="service-item" data-service="gis2">
+	<div class="service-header" onclick="toggleService('gis2')">
+		<div class="service-info">
+			<h6 class="fw-bold text-success mb-0">
+				<i class="fas fa-map-marker-alt me-2"></i>2GIS
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="gis2-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="gis2-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="gis2-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="gis2_autonomous" name="gis2_autonomous"  />
+			<label class="form-check-label" for="gis2_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input gis2-checkbox"
+				type="checkbox" id="gis2_positive" name="gis2_positive"  />
+				<label class="form-check-label" for="gis2_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input gis2-checkbox"
+				type="checkbox" id="gis2_neutral" name="gis2_neutral"  />
+				<label class="form-check-label" for="gis2_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input gis2-checkbox"
+				type="checkbox" id="gis2_negative" name="gis2_negative" checked />
+				<label class="form-check-label" for="gis2_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- Flamp -->
+								
+<!-- Flamp -->
+<div class="service-item" data-service="flamp">
+	<div class="service-header" onclick="toggleService('flamp')">
+		<div class="service-info">
+			<h6 class="fw-bold text-warning mb-0">
+				<i class="fas fa-star me-2"></i>Flamp
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="flamp-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="flamp-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="flamp-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="flamp_autonomous" name="flamp_autonomous"  />
+			<label class="form-check-label" for="flamp_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input flamp-checkbox"
+				type="checkbox" id="flamp_positive" name="flamp_positive"  />
+				<label class="form-check-label" for="flamp_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input flamp-checkbox"
+				type="checkbox" id="flamp_neutral" name="flamp_neutral"  />
+				<label class="form-check-label" for="flamp_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input flamp-checkbox"
+				type="checkbox" id="flamp_negative" name="flamp_negative"  />
+				<label class="form-check-label" for="flamp_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- Яндекс -->
+								
+<!-- Яндекс -->
+<div class="service-item" data-service="yandex">
+	<div class="service-header" onclick="toggleService('yandex')">
+		<div class="service-info">
+			<h6 class="fw-bold text-warning mb-0">
+				<i class="fab fa-yandex me-2"></i>Яндекс
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="yandex-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="yandex-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="yandex-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="yandex_autonomous" name="yandex_autonomous"  />
+			<label class="form-check-label" for="yandex_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input yandex-checkbox"
+				type="checkbox" id="yandex_positive" name="yandex_positive"  />
+				<label class="form-check-label" for="yandex_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input yandex-checkbox"
+				type="checkbox" id="yandex_neutral" name="yandex_neutral"  />
+				<label class="form-check-label" for="yandex_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input yandex-checkbox"
+				type="checkbox" id="yandex_negative" name="yandex_negative" checked />
+				<label class="form-check-label" for="yandex_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+								<!-- Google -->
+								
+<!-- Google -->
+<div class="service-item" data-service="google">
+	<div class="service-header" onclick="toggleService('google')">
+		<div class="service-info">
+			<h6 class="fw-bold text-danger mb-0">
+				<i class="fab fa-google me-2"></i>Google
+			</h6>
+		</div>
+		<div class="service-actions">
+			<i class="fas fa-cog service-icon" id="google-icon"></i>
+			<i
+				class="fas fa-chevron-down toggle-icon"
+				id="google-toggle"
+			></i>
+		</div>
+	</div>
+	<div class="service-settings" id="google-settings">
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="google_autonomous" name="google_autonomous"  />
+			<label class="form-check-label" for="google_autonomous">
+				Работать автономно (все ответы публикуются)
+			</label>
+		</div>
+		<div class="mt-2 ms-3">
+			<div class="form-check">
+				<input class="form-check-input google-checkbox"
+				type="checkbox" id="google_positive" name="google_positive"  />
+				<label class="form-check-label" for="google_positive">
+					Согласовывать ответы на позитив (оценка 8-10)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input google-checkbox"
+				type="checkbox" id="google_neutral" name="google_neutral"  />
+				<label class="form-check-label" for="google_neutral">
+					Согласовывать ответы на нейтрал (оценка 6-7)
+				</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input google-checkbox"
+				type="checkbox" id="google_negative" name="google_negative"  />
+				<label class="form-check-label" for="google_negative">
+					Согласовывать ответы на негатив (оценка 1-5)
+				</label>
+			</div>
+		</div>
+	</div>
+</div>
+
+							</div>
+						</form>
+					</div>
+
+					<!-- Вкладка "Жалобы" -->
+					<div
+						class="tab-pane fade"
+						id="settings-complaints"
+						role="tabpanel"
+						aria-labelledby="settings-complaints-tab"
+					>
+						<!-- Настройки согласования жалоб -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-check-circle me-2"></i>Настройка автономного
+								режима работы
+							</label>
+							<p class="text-muted small mb-2">
+								Выберите платформы на которых жалобы будут отправляться
+								автоматически
+							</p>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="gis2_approve_report" name="gis2_approve_report" value="1" checked />
+								<label class="form-check-label" for="gis2_approve_report">
+									Автономная работа с жалобами 2Gis
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="flamp_approve_report" name="flamp_approve_report" value="1"
+								 />
+								<label class="form-check-label" for="flamp_approve_report">
+									Автономная работа с жалобами Flamp
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="yandex_approve_report" name="yandex_approve_report"
+								value="1" 
+								/>
+								<label class="form-check-label" for="yandex_approve_report">
+									Автономная работа с жалобами Яндекс
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="google_approve_report" name="google_approve_report"
+								value="1" 
+								/>
+								<label class="form-check-label" for="google_approve_report">
+									Автономная работа с жалобами Google
+								</label>
+							</div>
+						</div>
+
+						<!-- Настройка по рейтингу -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-star me-2"></i>Настройка по рейтингу
+							</label>
+							<p class="text-muted small mb-2">
+								Отзывы с данным рейтингом будут обжалованы
+							</p>
+							<div class="rating-filter-wrapper">
+								<div id="ratingFilter"></div>
+								<button
+									type="button"
+									class="btn btn-sm btn-outline-secondary"
+									id="resetRatingFilter"
+								>
+									Сбросить (показывать все рейтинги)
+								</button>
+							</div>
+						</div>
+
+						<!-- Настройка по тональности -->
+						<div class="mb-4">
+							<label class="form-label fw-bold complaints-filter-label">
+								<i class="bi bi-chat-left-text me-2"></i>Настройка по
+								тональности
+							</label>
+							<p class="text-muted small mb-2">
+								Отзывы с данной тональностью будут обжалованы
+							</p>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityNegative" name="tonality_negative" value="1"  checked  />
+								<label class="form-check-label" for="tonalityNegative">
+									Негатив (1-3)
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityNeutral" name="tonality_neutral" value="1"  />
+								<label class="form-check-label" for="tonalityNeutral">
+									Нейтрал (4-7)
+								</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+								id="tonalityPositive" name="tonality_positive" value="1"  />
+								<label class="form-check-label" for="tonalityPositive">
+									Позитив (8-10)
+								</label>
+							</div>
+						</div>
+
+						<!-- Информационный блок -->
+						<div class="alert alert-info mt-2 mb-2 mb-0" role="alert">
+							<div class="d-flex align-items-start">
+								<i class="bi bi-info-circle me-2 mt-1"></i>
+								<div>
+									<strong>Как работает система:</strong>
+									<p class="mb-0 small">
+										Система может выбирать отзывы, на которые пожаловаться, как
+										по количеству звезд, так и по тональности (определяется
+										алгоритмами Эго). При выборе только рейтинга – система будет
+										ориентироваться только на рейтинг. При выборе только
+										тональности – система будет ориентироваться только на
+										тональность. При выборе обоих факторов будет выбор и по
+										тональности, и по рейтингу.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<!-- Лоадер для процесса сохранения -->
+				<div id="settingsSaveLoader" class="d-none me-3 align-items-center">
+					<div
+						class="spinner-border spinner-border-sm text-primary me-2"
+						role="status"
+					>
+						<span class="visually-hidden">Загрузка...</span>
+					</div>
+					<span class="text-muted small">Сохранение настроек...</span>
+				</div>
+				<button
+					type="button"
+					class="btn btn-primary settings-save-filter"
+					disabled
+				>
+					Сохранить настройки
+				</button>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+					Закрыть
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+      </div>
+
+      <div id="balance" class="page-content">
+        <div class="balance-history-page guide-target" id="balance-target" data-guide="balance-filters">
+          <div class="container-fluid">
+            
+
+
+
+<div class="card filters-and-summary-card">
+	<div class="card-body">
+		<!-- Кнопка сворачивания (только на мобильных) -->
+		<div class="filters-header mobile-only">
+			<button type="button" class="btn-toggle-filters" aria-label="Свернуть/развернуть фильтры">
+				<span class="filters-button-text">Фильтры</span>
+				<i class="bi bi-chevron-down"></i>
+			</button>
+		</div>
+		
+		<form method="get" action="#" id="balanceFiltersForm">
+			<div class="row align-items-end filters-collapsible">
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Дата с:</label>
+						<input 
+							type="date" 
+							name="date_from" 
+							id="dateFrom"
+							class="form-control" 
+							value=""
+						>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Дата по:</label>
+						<input 
+							type="date" 
+							name="date_to" 
+							id="dateTo"
+							class="form-control" 
+							value=""
+						>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">Тип операции:</label>
+						<select name="operation_type" id="operationType" class="form-select">
+							<option value="">Все</option>
+							<option value="Пополнение" >Пополнение</option>
+							<option value="Списание" >Списание</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="form-group">
+						<label class="form-label">&nbsp;</label>
+						<div class="filter-buttons">
+							<button type="submit" id="applyFiltersBtn" class="btn btn-success btn-apply-filters" disabled>
+								<i class="bi bi-check-circle"></i> Применить
+							</button>
+							<a href="#" class="btn btn-secondary">
+								<i class="bi bi-x-circle"></i> Сбросить
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+		
+		<!-- Разделитель -->
+		<hr class="filter-summary-divider">
+		
+		<!-- Итоги -->
+		<div class="summary-section">
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="d-flex summary-stats">
+					<div>
+						<span class="fw-bold">Итого пополнений:</span>
+						<span class="badge bg-success">3025996 руб.</span>
+					</div>
+					<div>
+						<span class="fw-bold">Итого списаний:</span>
+						<span class="badge bg-danger">670435 руб.</span>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+</div>
+
+            
+<!-- Десктопная таблица -->
+<div class="balance-history-table">
+	<table class="custom-table">
+		<thead>
+			<tr>
+				<th>Дата</th>
+				<th>Тип операции</th>
+				<th>Операция</th>
+				<th>Платформа</th>
+				<th>Сумма</th>
+				<th>Текущий баланс</th>
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr>
+				<td>08.04.2026 10:04</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Спам</td>
+				<td>VK</td>
+				<td>
+					-3 руб.
+				</td>
+				<td>843481 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 09:46</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Спам</td>
+				<td>Telegram</td>
+				<td>
+					-3 руб.
+				</td>
+				<td>843478 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 09:28</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Обработка комментария в автономном режиме</td>
+				<td>VK</td>
+				<td>
+					-8 руб.
+				</td>
+				<td>843470 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 09:10</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Спам</td>
+				<td>MAX</td>
+				<td>
+					-3 руб.
+				</td>
+				<td>843467 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 08:52</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Обработка комментария в автономном режиме</td>
+				<td>MAX</td>
+				<td>
+					-5 руб.
+				</td>
+				<td>843462 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 08:34</td>
+				<td>
+					<span
+						class="badge bg-success"
+					>
+						Пополнение
+					</span>
+				</td>
+				<td>Пополнение счёта</td>
+				<td>—</td>
+				<td>
+					250000 руб.
+				</td>
+				<td>1093462 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 08:16</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Обработка 1 отзыва</td>
+				<td>2GIS</td>
+				<td>
+					-50 руб.
+				</td>
+				<td>1093412 руб.</td>
+			</tr>
+			
+			<tr>
+				<td>08.04.2026 07:58</td>
+				<td>
+					<span
+						class="badge bg-danger"
+					>
+						Списание
+					</span>
+				</td>
+				<td>Жалоба</td>
+				<td>Яндекс</td>
+				<td>
+					-100 руб.
+				</td>
+				<td>1093312 руб.</td>
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+<!-- Мобильные карточки -->
+<div class="mobile-history-cards">
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 10:04
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Спам</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">VK</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-3 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">843481 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 09:46
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Спам</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">Telegram</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-3 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">843478 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 09:28
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Обработка комментария в автономном режиме</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">VK</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-8 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">843470 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 09:10
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Спам</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">MAX</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-3 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">843467 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 08:52
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Обработка комментария в автономном режиме</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">MAX</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-5 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">843462 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 08:34
+			</div>
+			<div
+				class="history-card-type replenishment"
+			>
+				Пополнение
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Пополнение счёта</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">—</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount positive"
+				>
+					250000 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">1093462 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 08:16
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Обработка 1 отзыва</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">2GIS</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-50 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">1093412 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="history-card">
+		<div class="history-card-header">
+			<div class="history-card-date">
+				08.04.2026 07:58
+			</div>
+			<div
+				class="history-card-type withdrawal"
+			>
+				Списание
+			</div>
+		</div>
+		<div class="history-card-body">
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Операция</div>
+				<div class="history-card-value">Жалоба</div>
+			</div>
+			 
+			<div class="history-card-item">
+				<div class="history-card-label">Платформа</div>
+				<div class="history-card-value">Яндекс</div>
+			</div>
+			
+			<div class="history-card-item">
+				<div class="history-card-label">Сумма</div>
+				<div
+					class="history-card-value amount negative"
+				>
+					-100 руб.
+				</div>
+			</div>
+			<div class="history-card-item">
+				<div class="history-card-label">Текущий баланс</div>
+				<div class="history-card-value">1093312 руб.</div>
+			</div>
+		</div>
+	</div>
+	
+</div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="database" class="page-content">
+        <div class="container-fluid all-comments-page-container guide-target" id="database-target" data-guide="database-search">
+          <div class="controls-toolbar database-toolbar">
+            <div class="database-search-row">
+              <select class="form-select database-select" id="databaseSearchBy">
+                <option value="keyword">По ключевому слову</option>
+                <option value="username">По имени пользователя</option>
+                <option value="address">По адресу точки</option>
+              </select>
+              <input class="form-control database-search-input" id="databaseSearchInput" placeholder="Введите текст для поиска..." />
+              <button class="btn btn-outline-secondary" id="databaseClearBtn" type="button"><i class="bi bi-x"></i></button>
+              <button class="btn btn-light" id="databaseSearchBtn" type="button"><i class="bi bi-search"></i></button>
+            </div>
+            <div class="database-filters-row">
+              <div class="segmented-tabs" id="databaseTabFilters">
+                <button class="seg active" type="button" data-db-tab="comment">Комментарии</button>
+                <button class="seg active" type="button" data-db-tab="review">Отзывы</button>
+                <button class="seg" type="button" data-db-tab="complaint">Жалобы</button>
+              </div>
+              <button class="btn btn-light filter-pill" id="databaseFilterToggle" type="button"><i class="bi bi-funnel-fill"></i> Фильтры <i class="bi bi-chevron-down"></i></button>
+              <button class="btn btn-success" id="exportDbBtn" type="button">Выгрузить в Excel</button>
+            </div>
+            <div class="database-advanced-filters d-none" id="databaseAdvancedFilters">
+              <div class="database-advanced-grid">
+                <div>
+                  <label class="form-label">Платформа</label>
+                  <select class="form-select" id="databasePlatformFilter">
+                    <option value="">Все платформы</option>
+                    <option value="vk">VK</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="2gis">2GIS</option>
+                    <option value="yandex">Яндекс</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Тональность</label>
+                  <select class="form-select" id="databaseToneFilter">
+                    <option value="">Все тональности</option>
+                    <option value="positive">Позитив</option>
+                    <option value="neutral">Нейтрал</option>
+                    <option value="negative">Негатив</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Статус</label>
+                  <select class="form-select" id="databaseStatusFilter">
+                    <option value="">Все статусы</option>
+                    <option value="согласован">Согласован</option>
+                    <option value="отклонён">Отклонён</option>
+                    <option value="ожидает">Ожидает</option>
+                    <option value="в обработке">В обработке</option>
+                  </select>
+                </div>
+                <div class="database-filter-actions">
+                  <button class="btn btn-success" id="databaseApplyFiltersBtn" type="button">Применить</button>
+                  <button class="btn btn-outline-secondary" id="databaseResetFiltersBtn" type="button">Сбросить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+<div class="table-responsive desktop-only">
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th>Дата публикации</th>
+				<th>
+					Дата
+					обработки
+				</th>
+				<th>Платформа</th>
+				<th>Имя пользователя</th>
+				<th id="postTextHeader">
+					Адрес точки
+				</th>
+				<th id="commentHeader">
+					Отзыв
+				</th>
+				<th>
+					Ответ
+					бота
+				</th>
+				
+				<th>Тональность</th>
+				<th>Статус</th>
+			</tr>
+		</thead>
+		<tbody>
+			
+			<tr
+				data-pending-id="101"
+				data-comment-id="101"
+				data-platform="2gis"
+				
+				data-status="отклонён"
+				data-tonality="10"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>09:49:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:06:00  
+				</td>
+				<td>2gis</td>
+				<td data-username="true">
+					Максим Балышев
+				</td>
+				<td data-post-text="true">
+					Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+				</td>
+				<td data-comment-text="true">Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично</td>
+				<td data-response-text="true">Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-success">позитив (10)</span></div>
+					  
+					<div><span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-danger "
+					>
+						отклонён
+					</span>
+				</td>
+			</tr>
+			
+			<tr
+				data-pending-id="102"
+				data-comment-id="102"
+				data-platform="yandex"
+				
+				data-status="отклонён"
+				data-tonality="9"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>08:56:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:07:00  
+				</td>
+				<td>yandex</td>
+				<td data-username="true">
+					Светлана Мажуга
+				</td>
+				<td data-post-text="true">
+					Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)
+				</td>
+				<td data-comment-text="true">Светлана Мажуга: молодцы!!!</td>
+				<td data-response-text="true">Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-success">позитив (9)</span></div>
+					  
+					<div><span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-danger "
+					>
+						отклонён
+					</span>
+				</td>
+			</tr>
+			
+			<tr
+				data-pending-id="201"
+				data-comment-id="201"
+				data-platform="vk"
+				
+				data-status="согласован"
+				data-tonality="7"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>09:58:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:07:00  
+				</td>
+				<td>vk</td>
+				<td data-username="true">
+					Победа Тестовый
+				</td>
+				<td data-post-text="true">
+					Пост про запуск нового мини-сервиса аналитики
+				</td>
+				<td data-comment-text="true">А это вообще будет работать без ручной модерации?</td>
+				<td data-response-text="true">Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-warning">нейтрал (7)</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-success "
+					>
+						согласован
+					</span>
+				</td>
+			</tr>
+			
+			<tr
+				data-pending-id="202"
+				data-comment-id="202"
+				data-platform="telegram"
+				
+				data-status="согласован"
+				data-tonality="3"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>09:36:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:08:00  
+				</td>
+				<td>telegram</td>
+				<td data-username="true">
+					Mary
+				</td>
+				<td data-post-text="true">
+					Обсуждение под постом о MAX
+				</td>
+				<td data-comment-text="true">Это выглядит как слишком рекламный ответ, можно мягче?</td>
+				<td data-response-text="true">Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-danger">негатив (3)</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-success "
+					>
+						согласован
+					</span>
+				</td>
+			</tr>
+			
+			<tr
+				data-pending-id="301"
+				data-comment-id="301"
+				data-platform="2gis"
+				
+				data-status="в обработке"
+				data-tonality="2"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>09:43:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:08:00  
+				</td>
+				<td>2gis</td>
+				<td data-username="true">
+					Аноним
+				</td>
+				<td data-post-text="true">
+					Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И
+				</td>
+				<td data-comment-text="true">Никто не отвечает и вообще всё плохо</td>
+				<td data-response-text="true">В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-danger">негатив (2)</span></div>
+					  
+					<div><span class="rating-stars" aria-label="Рейтинг 1 из 5">★☆☆☆☆</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-warning "
+					>
+						в обработке
+					</span>
+				</td>
+			</tr>
+			
+			<tr
+				data-pending-id="302"
+				data-comment-id="302"
+				data-platform="yandex"
+				
+				data-status="в обработке"
+				data-tonality="4"
+			>
+				<td>
+					     
+					<div>2026-04-08</div>
+					<div>08:04:00</div>
+					 
+				</td>
+				<td>
+					    
+					 2026-04-08
+					13:09:00  
+				</td>
+				<td>yandex</td>
+				<td data-username="true">
+					Без имени
+				</td>
+				<td data-post-text="true">
+					Победа, цифровое агентство, Казань, Казань г.
+				</td>
+				<td data-comment-text="true">Не понравилось, одни обещания</td>
+				<td data-response-text="true">Жалоба сформирована. В демо кабинете отправка имитируется локально.</td>
+				
+				<td>
+					
+					
+					<div><span class="badge bg-danger">негатив (4)</span></div>
+					  
+					<div><span class="rating-stars" aria-label="Рейтинг 2 из 5">★★☆☆☆</span></div>
+					
+				</td>
+				<td>
+					<span
+						class="badge status-cell  bg-warning "
+					>
+						в обработке
+					</span>
+				</td>
+			</tr>
+			
+		</tbody>
+	</table>
+</div>
+
+          
+<div class="mobile-cards mobile-only">
+	
+	<div
+		class="mobile-card"
+		data-pending-id="101"
+		data-comment-id="101"
+		data-platform="2gis"
+		
+		data-status="отклонён"
+		data-tonality="10"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 09:49:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform gis2"
+			>
+				 <i class="bi bi-geo-alt-fill"></i> 2GIS
+				
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Максим Балышев</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-1"
+				>
+					<div class="text-content-inner">Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="positive">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:06:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-success">позитив (10)</span></div>
+				  
+				<div><span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-danger "
+				>
+					отклонён
+				</span>
+			</div>
+		</div>
+	</div>
+	
+	<div
+		class="mobile-card"
+		data-pending-id="102"
+		data-comment-id="102"
+		data-platform="yandex"
+		
+		data-status="отклонён"
+		data-tonality="9"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 08:56:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform yandex"
+			>
+				
+				<i class="bi bi-star-fill"></i> Яндекс 
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Светлана Мажуга</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-2"
+				>
+					<div class="text-content-inner">Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">Светлана Мажуга: молодцы!!!</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="positive">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:07:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-success">позитив (9)</span></div>
+				  
+				<div><span class="rating-stars" aria-label="Рейтинг 5 из 5">★★★★★</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-danger "
+				>
+					отклонён
+				</span>
+			</div>
+		</div>
+	</div>
+	
+	<div
+		class="mobile-card"
+		data-pending-id="201"
+		data-comment-id="201"
+		data-platform="vk"
+		
+		data-status="согласован"
+		data-tonality="7"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 09:58:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform vk"
+			>
+				
+				<i class="bi bi-chat-fill"></i> VK 
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Победа Тестовый</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-3"
+				>
+					<div class="text-content-inner">Пост про запуск нового мини-сервиса аналитики</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">А это вообще будет работать без ручной модерации?</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="neutral">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:07:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-warning">нейтрал (7)</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-success "
+				>
+					согласован
+				</span>
+			</div>
+		</div>
+	</div>
+	
+	<div
+		class="mobile-card"
+		data-pending-id="202"
+		data-comment-id="202"
+		data-platform="telegram"
+		
+		data-status="согласован"
+		data-tonality="3"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 09:36:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform telegram"
+			>
+				 <i class="bi bi-telegram"></i> TG
+				
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Mary</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-4"
+				>
+					<div class="text-content-inner">Обсуждение под постом о MAX</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">Это выглядит как слишком рекламный ответ, можно мягче?</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="negative">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:08:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-danger">негатив (3)</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-success "
+				>
+					согласован
+				</span>
+			</div>
+		</div>
+	</div>
+	
+	<div
+		class="mobile-card"
+		data-pending-id="301"
+		data-comment-id="301"
+		data-platform="2gis"
+		
+		data-status="в обработке"
+		data-tonality="2"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 09:43:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform gis2"
+			>
+				 <i class="bi bi-geo-alt-fill"></i> 2GIS
+				
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Аноним</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-5"
+				>
+					<div class="text-content-inner">Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">Никто не отвечает и вообще всё плохо</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="negative">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:08:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-danger">негатив (2)</span></div>
+				  
+				<div><span class="rating-stars" aria-label="Рейтинг 1 из 5">★☆☆☆☆</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-warning "
+				>
+					в обработке
+				</span>
+			</div>
+		</div>
+	</div>
+	
+	<div
+		class="mobile-card"
+		data-pending-id="302"
+		data-comment-id="302"
+		data-platform="yandex"
+		
+		data-status="в обработке"
+		data-tonality="4"
+	>
+		<div class="mobile-card-header">
+			<div class="mobile-card-date">
+				<div class="date-label">
+					Обработано:
+				</div>
+				<div class="date-value">
+					    2026-04-08 08:04:00 
+				</div>
+			</div>
+			<div
+				class="mobile-card-platform yandex"
+			>
+				
+				<i class="bi bi-star-fill"></i> Яндекс 
+			</div>
+		</div>
+
+		
+		<div class="data-block">
+			<i class="bi bi-person"></i>
+			<div>
+				<strong>ИМЯ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div>Без имени</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-geo-alt"></i>
+			<div>
+				<strong>АДРЕС ТОЧКИ:</strong>
+				<div
+					class="mobile-card-address mobile-card-post-text"
+					id="mobile-post-text-6"
+				>
+					<div class="text-content-inner">Победа, цифровое агентство, Казань, Казань г.</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+		<div class="data-block">
+			<i class="bi bi-chat-dots"></i>
+			<div>
+				<strong>КОММЕНТАРИЙ ПОЛЬЗОВАТЕЛЯ:</strong>
+				<div class="mobile-card-comment" data-comment-icon="true">
+					<div class="text-content-inner">Не понравилось, одни обещания</div>
+					<div class="expand-control">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							class="expand-icon"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</div>
+				</div>
+			</div>
+		</div>
+		       
+		<div class="data-block">
+			<i class="bi bi-robot"></i>
+			<div>
+				<strong
+					>ОТВЕТ:</strong
+				>
+				<div class="mobile-card-response" data-tonality="negative">
+					<div class="mobile-response-header">
+						
+						<small class="response-date">
+							  
+							Ответ: 2026-04-08 13:09:00
+						</small>
+						
+					</div>
+					<div class="response-content">
+						<div class="text-content-inner">Жалоба сформирована. В демо кабинете отправка имитируется локально.</div>
+						<div class="expand-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								class="expand-icon"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 
+
+		<div class="mobile-card-footer">
+			<div class="mobile-card-tonality">
+				
+				
+				<div><span class="badge bg-danger">негатив (4)</span></div>
+				  
+				<div><span class="rating-stars" aria-label="Рейтинг 2 из 5">★★☆☆☆</span></div>
+				
+			</div>
+			<div class="mobile-card-status">
+				<span
+					class="badge status-cell  bg-warning "
+				>
+					в обработке
+				</span>
+			</div>
+		</div>
+	</div>
+	
+</div>
+
+          <div class="demo-pagination" id="databasePagination">
+            <div class="left" id="databasePaginationInfo">Показано 0 из 0 записей</div>
+            <div class="right">
+              <button class="btn btn-light btn-sm" id="databasePrevBtn" type="button" disabled>« Предыдущая</button>
+              <button class="btn btn-success btn-sm" type="button" data-page="1">1</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="2">2</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="3">3</button>
+              <button class="btn btn-light btn-sm" type="button" data-page="4">4</button>
+              <button class="btn btn-light btn-sm" id="databaseNextBtn" type="button">Следующая »</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-floating-controls">
+  <button class="btn btn-dark btn-sm" id="toggleGuideBtn"><i class="bi bi-magic"></i> Подсказки: ВКЛ</button>
+  <button class="btn btn-outline-dark btn-sm" id="resetDemoBtn"><i class="bi bi-arrow-counterclockwise"></i> Сброс</button>
+</div>
+
+<div id="guideOverlay" class="guide-overlay hidden">
+  <div class="guide-spotlight"></div>
+  <div class="guide-card">
+    <div class="guide-card__step">Шаг <span id="guideStepIndex">1</span>/<span id="guideStepTotal">1</span></div>
+    <h3 id="guideTitle">Подсказка</h3>
+    <p id="guideText">Описание</p>
+    <div class="guide-actions"><button class="btn btn-light btn-sm" id="guideSkipBtn">Выключить подсказки</button><button class="btn btn-success btn-sm" id="guideNextBtn">Далее</button></div>
+  </div>
+</div>
+
+  <script>
+    window.DEMO_STATE = {"analytics": {"balance": 843484, "comments_today": 7, "comments_week": 252, "pending_count": 1307, "processed_comments_count": 11218, "reviews_processed": 643, "reviews_today": 4, "reviews_week": 4, "qr_submits": 45, "qr_positive": 15, "qr_negative": 30, "qr_opens": 5, "social_metrics": {"comments_processed": 11722, "spam_deleted": 200, "blocked_users": 2, "new_participants": 8, "exited_participants": 7}, "review_metrics": {"points_2gis": 1, "points_yandex": 2, "negative_deleted": 25, "average_2gis": 5.71, "average_yandex": 6.38, "average_total": 6.04}, "top_users": [[1, "Победа Тестовый", "ВКонтакте", 680], [2, "Светлана Мажуга", "ВКонтакте", 243], [3, "Svetlana_zhnu", "Telegram", 208], [4, "Сергей Инфомотор", "ВКонтакте", 160], [5, "Алексей Симонов", "ВКонтакте", 86], [6, "infotonusv", "Telegram", 79], [7, "Mary", "Telegram", 56], [8, "Ozerogonoye", "Telegram", 32], [9, "Ozeroalty", "Telegram", 31]], "key_posts": [{"platform": "ВКонтакте", "title": "ТЕСТ 3", "max_comments": 37, "negative_comments": 10, "positive_comments": 4, "total_comments": 75, "post_id": 1486}, {"platform": "Telegram", "title": "Тест Реклазы 25.01", "max_comments": 27, "negative_comments": 6, "positive_comments": 3, "total_comments": 27, "post_id": 5647}, {"platform": "MAX", "title": "⚽️ ⚽️ ⚽️ ⚽️ ⚽️", "max_comments": 246, "negative_comments": 7, "positive_comments": 114, "total_comments": 246, "post_id": "mid.ffffbebb7b63bac1019ce2cc64c3065c"}], "active_cards": [["Без названия", "2GIS", 26], ["Без названия", "Яндекс", 13], ["Без названия", "Яндекс", 6], ["Без названия", "2GIS", 1], ["Без названия", "2GIS", 1], ["Без названия", "2GIS", 1], ["Без названия", "2GIS", 1]], "history_rows": [{"date": "08.04.2026 09:11", "type": "Прогноз настроения", "scope": "Все платформы", "status": "Готов"}, {"date": "07.04.2026 18:44", "type": "Причины негатива", "scope": "VK + TG + MAX", "status": "Готов"}, {"date": "07.04.2026 16:29", "type": "Критические угрозы", "scope": "Отзывы", "status": "Готов"}]}, "stream": {"all": [{"id": 101, "category": "review", "tab": "reviews", "created_at": "2026-04-08 09:49:00", "platform": "2gis", "response_key": 10, "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "rating": 5, "username": "Максим Балышев", "comment_text": "Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично", "bot_response": "Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!", "approved": 0}, {"id": 102, "category": "review", "tab": "reviews", "created_at": "2026-04-08 08:56:00", "platform": "yandex", "response_key": 9, "post_text": "Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)", "rating": 5, "username": "Светлана Мажуга", "comment_text": "Светлана Мажуга: молодцы!!!", "bot_response": "Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!", "approved": 0}, {"id": 201, "category": "comment", "tab": "comments", "created_at": "2026-04-08 09:58:00", "platform": "vk", "response_key": 7, "post_text": "Пост про запуск нового мини-сервиса аналитики", "rating": null, "username": "Победа Тестовый", "comment_text": "А это вообще будет работать без ручной модерации?", "bot_response": "Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.", "approved": 0}, {"id": 202, "category": "comment", "tab": "comments", "created_at": "2026-04-08 09:36:00", "platform": "telegram", "response_key": 3, "post_text": "Обсуждение под постом о MAX", "rating": null, "username": "Mary", "comment_text": "Это выглядит как слишком рекламный ответ, можно мягче?", "bot_response": "Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.", "approved": 0}, {"id": 301, "category": "complaint", "tab": "complaints", "created_at": "2026-04-08 09:43:00", "platform": "2gis", "response_key": 2, "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "rating": 1, "username": "Аноним", "comment_text": "Никто не отвечает и вообще всё плохо", "bot_response": "В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.", "report_text": "Отзыв содержит признаки недостоверности и не описывает подтверждённый клиентский опыт. Просим провести проверку.", "moderation_comment": "Жалоба готова к отправке", "approved": 3}, {"id": 302, "category": "complaint", "tab": "complaints", "created_at": "2026-04-08 08:04:00", "platform": "yandex", "response_key": 4, "post_text": "Победа, цифровое агентство, Казань, Казань г.", "rating": 2, "username": "Без имени", "comment_text": "Не понравилось, одни обещания", "bot_response": "Жалоба сформирована. В демо кабинете отправка имитируется локально.", "report_text": "Публикация не содержит конкретики и фактов взаимодействия, просим модерацию проверить отзыв.", "moderation_comment": "Платформа: Яндекс", "approved": 1}], "comments": [{"id": 201, "category": "comment", "tab": "comments", "created_at": "2026-04-08 09:58:00", "platform": "vk", "response_key": 7, "post_text": "Пост про запуск нового мини-сервиса аналитики", "rating": null, "username": "Победа Тестовый", "comment_text": "А это вообще будет работать без ручной модерации?", "bot_response": "Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.", "approved": 0}, {"id": 202, "category": "comment", "tab": "comments", "created_at": "2026-04-08 09:36:00", "platform": "telegram", "response_key": 3, "post_text": "Обсуждение под постом о MAX", "rating": null, "username": "Mary", "comment_text": "Это выглядит как слишком рекламный ответ, можно мягче?", "bot_response": "Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.", "approved": 0}], "reviews": [{"id": 101, "category": "review", "tab": "reviews", "created_at": "2026-04-08 09:49:00", "platform": "2gis", "response_key": 10, "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "rating": 5, "username": "Максим Балышев", "comment_text": "Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично", "bot_response": "Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!", "approved": 0}, {"id": 102, "category": "review", "tab": "reviews", "created_at": "2026-04-08 08:56:00", "platform": "yandex", "response_key": 9, "post_text": "Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)", "rating": 5, "username": "Светлана Мажуга", "comment_text": "Светлана Мажуга: молодцы!!!", "bot_response": "Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!", "approved": 0}], "complaints": [{"id": 301, "category": "complaint", "tab": "complaints", "created_at": "2026-04-08 09:43:00", "platform": "2gis", "response_key": 2, "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "rating": 1, "username": "Аноним", "comment_text": "Никто не отвечает и вообще всё плохо", "bot_response": "В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.", "report_text": "Отзыв содержит признаки недостоверности и не описывает подтверждённый клиентский опыт. Просим провести проверку.", "moderation_comment": "Жалоба готова к отправке", "approved": 3}, {"id": 302, "category": "complaint", "tab": "complaints", "created_at": "2026-04-08 08:04:00", "platform": "yandex", "response_key": 4, "post_text": "Победа, цифровое агентство, Казань, Казань г.", "rating": 2, "username": "Без имени", "comment_text": "Не понравилось, одни обещания", "bot_response": "Жалоба сформирована. В демо кабинете отправка имитируется локально.", "report_text": "Публикация не содержит конкретики и фактов взаимодействия, просим модерацию проверить отзыв.", "moderation_comment": "Платформа: Яндекс", "approved": 1}]}, "database": [{"pending_id": 101, "comment_id": 101, "date_processed": "2026-04-08 09:49:00", "date_response": "2026-04-08 13:06:00", "platform": "2gis", "username": "Максим Балышев", "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "original_comment": "Максим Балышев: Рекомендую это агентство. Работаем с ними по SMM, всё отлично", "bot_response": "Максим, спасибо большое за такой тёплый отзыв! Ваше доверие — как крепкий кофе по утрам: заряжает и вдохновляет делать ещё лучше. Рады, что вместе творим классный SMM!", "tonality": 10, "rating": 5, "status": "отклонён", "moderator_response": "-"}, {"pending_id": 102, "comment_id": 102, "date_processed": "2026-04-08 08:56:00", "date_response": "2026-04-08 13:07:00", "platform": "yandex", "username": "Светлана Мажуга", "post_text": "Победа, цифровое агентство, Казань, Казань г. (Казанский городской округ, Татарстан респ., Россия)", "original_comment": "Светлана Мажуга: молодцы!!!", "bot_response": "Спасибо, Светлана! Ваш энергичный отзыв — как аплодисменты на нашем маленьком шоу. Мы в деле и настроены на Победу!", "tonality": 9, "rating": 5, "status": "отклонён", "moderator_response": "-"}, {"pending_id": 201, "comment_id": 201, "date_processed": "2026-04-08 09:58:00", "date_response": "2026-04-08 13:07:00", "platform": "vk", "username": "Победа Тестовый", "post_text": "Пост про запуск нового мини-сервиса аналитики", "original_comment": "А это вообще будет работать без ручной модерации?", "bot_response": "Да, можно запустить гибридный или автономный режим. В демо всё работает локально и ничего не публикуется наружу.", "tonality": 7, "rating": null, "status": "согласован", "moderator_response": "-"}, {"pending_id": 202, "comment_id": 202, "date_processed": "2026-04-08 09:36:00", "date_response": "2026-04-08 13:08:00", "platform": "telegram", "username": "Mary", "post_text": "Обсуждение под постом о MAX", "original_comment": "Это выглядит как слишком рекламный ответ, можно мягче?", "bot_response": "Понимаем. Такой ответ можно сразу отредактировать перед подтверждением и проверить более нейтральную подачу.", "tonality": 3, "rating": null, "status": "согласован", "moderator_response": "-"}, {"pending_id": 301, "comment_id": 301, "date_processed": "2026-04-08 09:43:00", "date_response": "2026-04-08 13:08:00", "platform": "2gis", "username": "Аноним", "post_text": "Победа, агентство, Санкт-Петербург проспект Обуховской Обороны, 112 лит И", "original_comment": "Никто не отвечает и вообще всё плохо", "bot_response": "В отзыве содержатся признаки неконструктивного и недостоверного описания взаимодействия. Просим проверить публикацию на соответствие правилам площадки.", "tonality": 2, "rating": 1, "status": "в обработке", "moderator_response": "Жалоба готова к отправке"}, {"pending_id": 302, "comment_id": 302, "date_processed": "2026-04-08 08:04:00", "date_response": "2026-04-08 13:09:00", "platform": "yandex", "username": "Без имени", "post_text": "Победа, цифровое агентство, Казань, Казань г.", "original_comment": "Не понравилось, одни обещания", "bot_response": "Жалоба сформирована. В демо кабинете отправка имитируется локально.", "tonality": 4, "rating": 2, "status": "в обработке", "moderator_response": "Платформа: Яндекс"}], "balance_history": [{"updated_at": "2026-04-08 10:04:00", "action_type": "Списание", "operation_name": "Спам", "platform": "VK", "display_amount": 3, "current_balance": 843481}, {"updated_at": "2026-04-08 09:46:00", "action_type": "Списание", "operation_name": "Спам", "platform": "Telegram", "display_amount": 3, "current_balance": 843478}, {"updated_at": "2026-04-08 09:28:00", "action_type": "Списание", "operation_name": "Обработка комментария в автономном режиме", "platform": "VK", "display_amount": 8, "current_balance": 843470}, {"updated_at": "2026-04-08 09:10:00", "action_type": "Списание", "operation_name": "Спам", "platform": "MAX", "display_amount": 3, "current_balance": 843467}, {"updated_at": "2026-04-08 08:52:00", "action_type": "Списание", "operation_name": "Обработка комментария в автономном режиме", "platform": "MAX", "display_amount": 5, "current_balance": 843462}, {"updated_at": "2026-04-08 08:34:00", "action_type": "Пополнение", "operation_name": "Пополнение счёта", "platform": "—", "display_amount": 250000, "current_balance": 1093462}, {"updated_at": "2026-04-08 08:16:00", "action_type": "Списание", "operation_name": "Обработка 1 отзыва", "platform": "2GIS", "display_amount": 50, "current_balance": 1093412}, {"updated_at": "2026-04-08 07:58:00", "action_type": "Списание", "operation_name": "Жалоба", "platform": "Яндекс", "display_amount": 100, "current_balance": 1093312}], "settings": {"vk_autonomous": false, "vk_approve_positive": false, "vk_approve_neutral": true, "vk_approve_negative": true, "tg_autonomous": false, "tg_approve_positive": false, "tg_approve_neutral": true, "tg_approve_negative": true, "max_autonomous": false, "max_approve_positive": false, "max_approve_neutral": true, "max_approve_negative": true, "gis2_autonomous": false, "gis2_approve_positive": false, "gis2_approve_neutral": false, "gis2_approve_negative": true, "yandex_autonomous": false, "yandex_approve_positive": false, "yandex_approve_neutral": false, "yandex_approve_negative": true, "flamp_autonomous": false, "google_autonomous": false, "gis2_approve_report": true, "yandex_approve_report": false}}
+  </script>
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="static/js/demo.js"></script>
+  
+</body>
+</html>

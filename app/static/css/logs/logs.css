@@ -1,0 +1,441 @@
+/* Импорт мобильных стилей */
+@import url('modules/logs_mobile.css');
+
+.logs-page-container {
+	display: flex;
+	flex-direction: column;
+	padding: 1rem !important;
+	margin: 0 !important;
+	max-width: 100% !important;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* Заголовок и кнопка - фиксированная высота */
+.logs-page-container > .d-flex {
+	flex-shrink: 0;
+	margin-bottom: 1rem;
+}
+
+.logs-card {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	margin-bottom: 0;
+	overflow: hidden;
+}
+
+/* Убираем нижний margin у Bootstrap card */
+.logs-card.card {
+	margin-bottom: 0 !important;
+}
+
+.logs-card .card-body {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 1rem;
+	overflow: hidden;
+}
+
+.log-container {
+	background-color: var(--bg-primary);
+	border-radius: 8px;
+	padding: 20px;
+	overflow: auto;
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: 100%;
+	position: relative;
+}
+
+.log-content {
+	margin: 0;
+	color: var(--text-primary);
+	font-size: 13px;
+	line-height: 1.6;
+	font-family: 'Courier New', monospace;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.pagination-wrapper {
+	flex-shrink: 0;
+	flex-grow: 0;
+	margin-top: 0.5rem !important;
+	margin-bottom: 0 !important;
+}
+
+/* Пагинация на десктопе */
+.logs-page-container .pagination-controls-combined {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.logs-page-container .pagination-controls-combined > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.logs-page-container .pagination {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.logs-page-container .pagination a,
+.logs-page-container .pagination span {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	color: var(--text-primary);
+	text-decoration: none;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	background: var(--bg-secondary);
+	font-size: 0.875rem;
+}
+
+.logs-page-container .pagination a:hover:not(.disabled) {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+.logs-page-container .pagination a.active {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	border: 3px solid #6c757d;
+	font-weight: 700;
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	position: relative;
+	animation: pulseBorderLogs 2s ease-in-out infinite;
+}
+
+.logs-page-container .pagination a.active:hover {
+	background: var(--bg-primary);
+	border-color: #495057;
+	transform: translateY(-2px);
+	box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3),
+		0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+.logs-page-container .pagination a.disabled {
+	color: var(--text-secondary);
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.logs-page-container .pagination a.disabled:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	transform: none;
+}
+
+/* Анимация пульсации для активной страницы */
+@keyframes pulseBorderLogs {
+	0%,
+	100% {
+		box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+	}
+	50% {
+		box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.35);
+	}
+}
+
+/* Темная тема */
+[data-theme='dark'] .logs-page-container .pagination a.active {
+	border-color: #495057;
+	box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+	animation: pulseBorderLogsDark 2s ease-in-out infinite;
+}
+
+@keyframes pulseBorderLogsDark {
+	0%,
+	100% {
+		box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.5);
+	}
+}
+
+/* Стили информации о пагинации */
+.logs-page-container .pagination-info {
+	color: var(--text-secondary);
+	font-size: 0.875rem;
+	text-align: center;
+	width: 100%;
+}
+
+.logs-page-container .per-page-selector label {
+	font-weight: 600;
+	color: var(--text-primary);
+	margin: 0;
+	white-space: nowrap;
+}
+
+.logs-page-container .per-page-selector select {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	min-width: 80px;
+}
+
+.logs-page-container .per-page-selector select:hover {
+	border-color: var(--border-color);
+	background: var(--bg-secondary);
+}
+
+.logs-page-container .per-page-selector select:focus {
+	outline: none;
+	border-color: var(--border-color);
+	box-shadow: var(--box-shadow);
+}
+
+/* Классы для показа/скрытия на разных устройствах */
+.logs-page-container .mobile-only {
+	display: none;
+}
+
+.logs-page-container .desktop-only {
+	display: flex;
+}
+
+@media (max-width: 768px) {
+	.logs-page-container .mobile-only {
+		display: flex;
+	}
+
+	.logs-page-container .desktop-only {
+		display: none;
+	}
+}
+
+/* Для темной темы */
+body[data-theme='dark'] .log-container {
+	background-color: var(--bg-secondary);
+}
+
+body[data-theme='dark'] .log-content {
+	color: var(--text-primary);
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Общие стили для кнопок */
+.logs-page-container .btn {
+	padding: 0.6rem 1.2rem;
+	font-weight: 600;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* Стили для кнопки "Обновить" */
+.logs-page-container .btn-primary {
+	background: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15),
+		0 1px 2px rgba(255, 255, 255, 0.05) inset;
+}
+
+.logs-page-container .btn-primary:hover {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2),
+		0 1px 2px rgba(255, 255, 255, 0.08) inset;
+	transform: translateY(-2px);
+}
+
+.logs-page-container .btn-primary:active,
+.logs-page-container .btn-primary:focus {
+	background: var(--bg-primary) !important;
+	border-color: var(--border-color) !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) inset,
+		0 1px 2px rgba(255, 255, 255, 0.05) !important;
+	transform: translateY(0);
+	outline: none !important;
+}
+
+/* Убираем синий outline при фокусе */
+.logs-page-container .btn-primary:focus-visible {
+	outline: none !important;
+	box-shadow: 0 0 0 3px var(--border-color),
+		0 1px 2px rgba(255, 255, 255, 0.05) inset !important;
+}
+
+/* Анимация вращения иконки при клике */
+.logs-page-container .btn-primary.refreshing i {
+	animation: spin 1s linear infinite;
+}
+
+/* Стили для кнопки "Копировать" */
+.logs-page-container .btn-secondary {
+	background: var(--bg-tertiary);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15),
+		0 1px 2px rgba(255, 255, 255, 0.05) inset;
+}
+
+.logs-page-container .btn-secondary:hover {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2),
+		0 1px 2px rgba(255, 255, 255, 0.08) inset;
+	transform: translateY(-2px);
+}
+
+.logs-page-container .btn-secondary:active,
+.logs-page-container .btn-secondary:focus {
+	background: var(--bg-primary) !important;
+	border-color: var(--border-color) !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) inset,
+		0 1px 2px rgba(255, 255, 255, 0.05) !important;
+	transform: translateY(0);
+	outline: none !important;
+}
+
+.logs-page-container .btn-secondary:focus-visible {
+	outline: none !important;
+	box-shadow: 0 0 0 3px var(--border-color),
+		0 1px 2px rgba(255, 255, 255, 0.05) inset !important;
+}
+
+/* Стили для кнопки успеха (после копирования) */
+.logs-page-container .btn-success {
+	background: #28a745;
+	border-color: #28a745;
+	color: white;
+	box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.logs-page-container .btn-success:hover {
+	background: #218838;
+	border-color: #1e7e34;
+}
+
+/* Стили для кнопки ошибки */
+.logs-page-container .btn-danger {
+	background: #dc3545;
+	border-color: #dc3545;
+	color: white;
+	box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.logs-page-container .btn-danger:hover {
+	background: #c82333;
+	border-color: #bd2130;
+}
+
+/* Стили для иконки копирования в блоке логов */
+.copy-logs-icon {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 40px;
+	height: 40px;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	color: var(--text-primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	z-index: 10;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	padding: 0;
+}
+
+.copy-logs-icon:hover {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.copy-logs-icon:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.copy-logs-icon i {
+	font-size: 18px;
+	transition: all 0.3s ease;
+}
+
+/* Состояние успеха для иконки */
+.copy-logs-icon.success {
+	background: #28a745;
+	border-color: #28a745;
+	color: white;
+	animation: successPulse 0.5s ease;
+}
+
+/* Состояние ошибки для иконки */
+.copy-logs-icon.error {
+	background: #dc3545;
+	border-color: #dc3545;
+	color: white;
+	animation: errorShake 0.5s ease;
+}
+
+/* Анимация успешного копирования */
+@keyframes successPulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Анимация ошибки */
+@keyframes errorShake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-5px);
+	}
+	75% {
+		transform: translateX(5px);
+	}
+}
+
+/* Темная тема */
+[data-theme='dark'] .copy-logs-icon {
+	background: var(--bg-tertiary);
+}
+
+[data-theme='dark'] .copy-logs-icon:hover {
+	background: var(--bg-secondary);
+}

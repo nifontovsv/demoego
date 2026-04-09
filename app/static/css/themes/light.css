@@ -1,0 +1,20 @@
+/* Светлая тема - показываем луну */
+[data-theme='light'] .theme-icon-sun {
+	opacity: 0;
+	transform: scale(0.8);
+}
+
+[data-theme='light'] .theme-icon-moon {
+	opacity: 1;
+	transform: scale(1);
+	color: var(--text-primary);
+}
+
+.bg-light {
+	background-color: var(--bg-tertiary) !important;
+	color: var(--text-primary) !important;
+}
+
+.text-light {
+	color: var(--text-secondary) !important;
+}

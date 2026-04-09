@@ -1,0 +1,331 @@
+/* QR admin (страница статистики внутри iframe) + QR модалка/карточка на Главной */
+
+.qr-admin-scroll {
+	/* Важно: этот файл подключается и на dashboard,
+	   поэтому избегаем глобальных html/body правил и используем viewport */
+	height: 100vh;
+	max-height: 100vh;
+	overflow-y: auto;
+	min-height: 0;
+	box-sizing: border-box;
+}
+
+.qr-admin-sticky-header {
+	position: sticky;
+	top: 0;
+	z-index: 2000; /* выше элементов bootstrap input-group */
+	isolation: isolate;
+	background: var(--bg-primary, #ffffff);
+	border-bottom: 1px solid var(--border-color);
+	padding: 10px;
+}
+
+.qr-admin-content {
+	padding: 10px;
+}
+
+.qr-overview-card .card-body {
+	padding: 10px;
+}
+
+/* =========================================================
+   QR admin modal (вкладка Обзор)
+   ========================================================= */
+
+.qr-codes-modal-content .modal-body {
+	padding: 0 10px 10px;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+
+#qr-codes-modal .modal-body {
+	overflow-y: hidden !important;
+}
+
+.qr-modal-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
+	position: sticky;
+	top: -1px;
+	z-index: 3;
+	padding: 0.75rem 0;
+	background: var(--bg-primary);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.qr-modal-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.qr-modal-title {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.qr-modal-hint {
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+}
+
+/* Лейблы в iframe (QR админка) должны быть фиолетовыми в тёмной теме */
+[data-theme='dark'] .qr-admin-content .form-label,
+.dark-theme .qr-admin-content .form-label {
+	color: #667eea;
+}
+
+/* На случай, если часть лейблов рендерится вне .qr-admin-content */
+[data-theme='dark'] .form-label,
+.dark-theme .form-label {
+	color: #667eea;
+}
+
+.qr-modal-iframe {
+	width: 100%;
+	flex: 1 1 auto;
+	min-height: 520px;
+	height: min(68vh, 720px);
+	max-height: none;
+	border: 1px solid var(--border-color);
+	border-radius: 12px;
+	background: var(--bg-primary);
+	overflow: auto;
+	display: block;
+}
+
+@media (max-width: 768px) {
+	.qr-modal-toolbar {
+		flex-wrap: wrap;
+	}
+
+	.qr-modal-iframe {
+		min-height: 320px;
+		height: min(52vh, 520px);
+	}
+
+	.qr-codes-modal-content .modal-body {
+		padding: 0 10px 10px;
+	}
+}
+
+/* =========================================================
+   QR карточка в "Главная -> Обзор"
+   ========================================================= */
+
+.metric-card.qr-summary-card {
+	background: #f2f3f6 !important;
+	border: 1px solid #d9dee8 !important;
+	border-radius: 20px;
+	padding: 0.8rem;
+	height: 100%;
+}
+
+.qr-summary-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.85rem;
+}
+
+.qr-summary-title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: #263754;
+}
+
+.qr-summary-open-btn {
+	border-radius: 10px;
+	padding: 0.35rem 0.7rem;
+	font-weight: 600;
+	font-size: 0.85rem;
+	box-shadow: none !important;
+	cursor: pointer;
+}
+
+.qr-summary-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.55rem;
+	margin-bottom: 0.55rem;
+}
+
+.qr-summary-item {
+	background: #fff;
+	border: 1px solid #e4e8ef;
+	border-radius: 14px;
+	padding: 0.65rem 0.8rem;
+}
+
+.qr-summary-label {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: #7b8595;
+	margin-bottom: 0.3rem;
+}
+
+.qr-summary-value {
+	font-size: 1.65rem;
+	font-weight: 700;
+	color: #202736;
+	line-height: 1.05;
+}
+
+.qr-summary-sentiment {
+	font-size: 1.65rem;
+	font-weight: 700;
+	line-height: 1.05;
+}
+
+.qr-summary-sentiment .qr-positive {
+	color: #2da56e;
+}
+
+.qr-summary-sentiment .qr-negative {
+	color: #bf4958;
+}
+
+.qr-summary-sentiment .qr-separator {
+	color: #8a93a4;
+	padding: 0 0.25rem;
+}
+
+.qr-summary-footer {
+	background: #fff;
+	border: 1px solid #e4e8ef;
+	border-radius: 12px;
+	padding: 0.55rem 0.8rem;
+	color: #7b8595;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.qr-summary-footer strong {
+	color: #202736;
+}
+
+/* ========================================
+   QR-отзывы на вкладке "Обзор" (обособленные
+   внутренние блоки, чтобы стили не влияли на вкладку "Отзывы")
+   ======================================== */
+.qr-overview-summary-item {
+	background: #fff;
+	border: 1px solid #e4e8ef;
+	border-radius: 14px;
+	padding: 0.65rem 0.8rem;
+}
+
+.qr-overview-summary-footer {
+	background: #fff;
+	border: 1px solid #e4e8ef;
+	border-radius: 12px;
+	padding: 0.55rem 0.8rem;
+	color: #7b8595;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.qr-overview-summary-footer strong {
+	color: var(--text-primary);
+}
+
+[data-theme='dark'] .qr-overview-summary-item,
+[data-theme='dark'] .qr-overview-summary-footer,
+.dark-theme .qr-overview-summary-item,
+.dark-theme .qr-overview-summary-footer {
+	/* Светлее внутренние блоки в темной теме */
+	background: #5a6272;
+	border-color: #70798c;
+}
+
+/* Светлая тема: как у карточки при наведении */
+:root:not([data-theme='dark']) .qr-overview-summary-item,
+:root:not([data-theme='dark']) .qr-overview-summary-footer {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+/* Hover только для блока "Обзор" */
+.overview-section .metric-card.qr-overview-card:hover .qr-overview-summary-item,
+.overview-section .metric-card.qr-overview-card:hover .qr-overview-summary-footer {
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+[data-theme='dark'] .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-item,
+[data-theme='dark'] .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-footer,
+.dark-theme .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-item,
+.dark-theme .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-footer {
+	background: #505865;
+	border-color: #6a7386;
+}
+
+/* Светлая тема: на hover внутренние блоки остаются белыми */
+:root:not([data-theme='dark']) .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-item,
+:root:not([data-theme='dark']) .overview-section
+	.metric-card.qr-overview-card:hover
+	.qr-overview-summary-footer {
+	background: var(--bg-primary);
+	border-color: var(--border-color);
+}
+
+[data-theme='dark'] .metric-card.qr-summary-card,
+.dark-theme .metric-card.qr-summary-card {
+	background: #2a303a !important;
+	border-color: #3a414f !important;
+}
+
+[data-theme='dark'] .qr-summary-title,
+.dark-theme .qr-summary-title {
+	color: #d8deea;
+}
+
+[data-theme='dark'] .qr-summary-item,
+[data-theme='dark'] .qr-summary-footer,
+.dark-theme .qr-summary-item,
+.dark-theme .qr-summary-footer {
+	/* Вкладка "Отзывы": как у внутренних блоков других карточек */
+	background: var(--bg-tertiary);
+	border-color: var(--border-color);
+}
+
+[data-theme='dark'] .qr-summary-label,
+[data-theme='dark'] .qr-summary-footer,
+.dark-theme .qr-summary-label,
+.dark-theme .qr-summary-footer {
+	color: #acb5c7;
+}
+
+[data-theme='dark'] .qr-summary-value,
+[data-theme='dark'] .qr-summary-footer strong,
+.dark-theme .qr-summary-value,
+.dark-theme .qr-summary-footer strong {
+	color: #eef2fa;
+}
+
+/* Вкладка "Отзывы": внутренние блоки темнеют только на hover */
+#reviews-tab .analytics-card:hover .qr-summary-item,
+#reviews-tab .analytics-card:hover .qr-summary-footer {
+	background: var(--bg-secondary);
+	border-color: var(--border-color);
+}
+
