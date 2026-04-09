@@ -1,0 +1,15 @@
+<!-- Кнопка настроек -->
+{% macro settings_button(extra_id="", extra_guide="") %}
+<button
+	type="button"
+	class="btn btn-outline-secondary settings-btn"
+	{% if extra_id %}id="{{ extra_id }}"{% endif %}
+	{% if extra_guide %}data-guide="{{ extra_guide }}"{% endif %}
+	data-bs-toggle="modal"
+	data-bs-target="#settingsModal"
+	title="Настройки системы"
+>
+	<i class="bi bi-gear"></i>
+	<span class="settings-text">Настройки</span>
+</button>
+{% endmacro %}

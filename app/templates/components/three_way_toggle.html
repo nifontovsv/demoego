@@ -1,0 +1,35 @@
+<!-- Тройной Toggle переключатель для трёх опций -->
+{% macro three_way_toggle(toggle_id, left_label, middle_label, right_label, left_value, middle_value, right_value, current_value, callback_function='') %}
+{% set active_index = 0 %}
+{% if current_value == middle_value %}
+	{% set active_index = 1 %}
+{% elif current_value == right_value %}
+	{% set active_index = 2 %}
+{% endif %}
+<div class="three-way-toggle-container" id="threeWayToggle{{ toggle_id }}" data-active="{{ active_index }}">
+	<button
+		type="button"
+		class="three-way-toggle-btn {% if current_value == left_value %}active{% endif %}"
+		data-value="{{ left_value }}"
+		onclick="handleThreeWayToggle('{{ toggle_id }}', '{{ left_value }}', '{{ callback_function }}')"
+	>
+		{{ left_label }}
+	</button>
+	<button
+		type="button"
+		class="three-way-toggle-btn {% if current_value == middle_value %}active{% endif %}"
+		data-value="{{ middle_value }}"
+		onclick="handleThreeWayToggle('{{ toggle_id }}', '{{ middle_value }}', '{{ callback_function }}')"
+	>
+		{{ middle_label }}
+	</button>
+	<button
+		type="button"
+		class="three-way-toggle-btn {% if current_value == right_value %}active{% endif %}"
+		data-value="{{ right_value }}"
+		onclick="handleThreeWayToggle('{{ toggle_id }}', '{{ right_value }}', '{{ callback_function }}')"
+	>
+		{{ right_label }}
+	</button>
+</div>
+{% endmacro %}

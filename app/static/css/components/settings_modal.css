@@ -17,7 +17,8 @@
 	display: flex;
 	flex-direction: column;
 	max-height: 100%;
-	overflow: hidden;
+	/* visible: иначе нативный <select> обрезается по границе модалки */
+	overflow: visible;
 	border: none;
 	border-radius: 12px;
 	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
@@ -251,8 +252,9 @@ body[data-theme='light'] #settingsModal .modal-header {
 }
 
 #settingsModal .service-item.expanded {
-	box-shadow: 0 6px 20px rgba(94, 194, 252, 0.3);
+	box-shadow: 0 6px 20px rgba(80, 88, 98, 0.35);
 	transform: scale(1.01);
+	overflow: visible;
 }
 
 #settingsModal .service-header {
@@ -274,6 +276,14 @@ body[data-theme='light'] #settingsModal .modal-header {
 		135deg,
 		rgba(177, 227, 255, 0.15) 0%,
 		rgba(198, 199, 248, 0.15) 100%
+	);
+}
+
+[data-theme='dark'] #settingsModal .service-item.expanded .service-header {
+	background: linear-gradient(
+		135deg,
+		rgba(85, 90, 98, 0.55) 0%,
+		rgba(58, 62, 68, 0.5) 100%
 	);
 }
 
@@ -359,6 +369,7 @@ body[data-theme='light'] #settingsModal .modal-header {
 	transform: translateY(0);
 	padding: 1rem;
 	border-top: 1px solid var(--border-color);
+	overflow: visible;
 }
 
 #settingsModal .service-settings .form-check {
@@ -433,7 +444,7 @@ body[data-theme='light'] #settingsModal .modal-header {
 }
 
 #settingsModal .service-settings .form-check-input:focus {
-	box-shadow: 0 0 0 0.25rem rgba(94, 194, 252, 0.25);
+	box-shadow: 0 0 0 0.25rem rgba(120, 128, 138, 0.35);
 }
 
 #settingsModal .service-settings .form-check-label {
@@ -502,7 +513,7 @@ body[data-theme='light'] #settingsModal .modal-header {
 
 #settingsModal .modal-footer .btn-primary:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 4px 12px rgba(94, 194, 252, 0.4);
+	box-shadow: 0 4px 12px rgba(70, 78, 88, 0.45);
 }
 
 #settingsModal .modal-footer .btn-secondary {
@@ -541,19 +552,18 @@ body[data-theme='light'] #settingsModal .modal-header {
 	display: none;
 }
 
-/* Анимация появления модального окна */
-/* Начальное состояние - невидимо, но уже по центру */
+/* Анимация появления модального окна (только opacity: transform на dialog ломает раскрытие нативного select в Chromium) */
+#settingsModal.modal.fade .modal-dialog,
 #settingsModal.fade .modal-dialog {
 	opacity: 0;
-	transform: scale(0.95);
-	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-		transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	transform: none;
+	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Появление - плавно становится видимым и увеличивается до нормального размера */
+#settingsModal.modal.fade.show .modal-dialog,
 #settingsModal.fade.show .modal-dialog {
 	opacity: 1;
-	transform: scale(1);
+	transform: none;
 }
 
 /* Адаптивность */
@@ -707,13 +717,12 @@ body[data-theme='light'] #settingsModal .modal-header {
 	}
 }
 
-/* Темная тема - используем более темные оттенки */
+/* Темная тема — нейтральные серые, без синего */
 [data-theme='dark'] #settingsModal .modal-header {
-	/* В темной теме градиент более приглушенный */
 	background: linear-gradient(
 		135deg,
-		rgba(177, 227, 255, 0.3) 0%,
-		rgba(198, 199, 248, 0.3) 100%
+		rgba(72, 78, 86, 0.95) 0%,
+		rgba(52, 56, 62, 0.98) 100%
 	);
 }
 
@@ -745,8 +754,8 @@ body[data-theme='light'] #settingsModal .modal-header {
 }
 
 [data-theme='dark'] #settingsModal .service-item.expanded {
-	border-color: var(--bg-blue-hover);
-	box-shadow: 0 4px 16px rgba(94, 194, 252, 0.2);
+	border-color: var(--border-color);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 /* Стили для вкладок навигации в модальном окне */
@@ -789,12 +798,12 @@ body[data-theme='light'] #settingsModal .modal-header {
 /* Активная вкладка - темная тема */
 [data-theme='dark'] #settingsModal .nav-tabs .nav-link.active,
 body[data-theme='dark'] #settingsModal .nav-tabs .nav-link.active {
-	color: #5ec2fc;
-	background: rgba(94, 194, 252, 0.1);
-	border: 1px solid rgba(94, 194, 252, 0.3);
-	border-bottom: 3px solid #5ec2fc;
+	color: var(--bg-blue-hover);
+	background: rgba(200, 206, 214, 0.08);
+	border: 1px solid rgba(140, 148, 158, 0.45);
+	border-bottom: 3px solid var(--bg-blue-hover);
 	font-weight: 600;
-	box-shadow: 0 -2px 12px rgba(94, 194, 252, 0.3);
+	box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Неактивные вкладки - темная тема */
@@ -870,14 +879,14 @@ body[data-theme='light'] #settingsModal .nav-tabs .nav-link:hover,
 /* Темная тема для инфобокса */
 [data-theme='dark'] #settingsModal .alert-info,
 body[data-theme='dark'] #settingsModal .alert-info {
-	background-color: rgba(94, 194, 252, 0.1);
-	border-color: rgba(94, 194, 252, 0.3);
+	background-color: rgba(120, 128, 138, 0.15);
+	border-color: rgba(140, 148, 158, 0.4);
 	color: rgba(255, 255, 255, 0.9);
 }
 
 [data-theme='dark'] #settingsModal .alert-info strong,
 body[data-theme='dark'] #settingsModal .alert-info strong {
-	color: #5ec2fc;
+	color: var(--bg-blue-hover);
 }
 
 [data-theme='dark'] #settingsModal .alert-info p,

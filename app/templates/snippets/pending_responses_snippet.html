@@ -442,6 +442,7 @@
 		data-response-id="{{ response.id }}"
 		data-platform="{{ response.platform }}"
 		data-tonality="{{ response.response_key if response.response_key is not none and response.response_key != '' else 'unknown' }}"
+		data-stream-sort-ts="{% if response.created_at is not none %}{{ response.created_at.timestamp()|int }}{% else %}0{% endif %}"
 		{% if is_complaint %}data-complaint-status="{% if response.approved in [1,99] %}inwork{% elif response.approved == 2 %}deleted{% else %}approval{% endif %}"{% endif %}
 		{% if is_complaint and response.approved in [1,2,99] %}data-deleted="true"{% endif %}
 	>
@@ -480,6 +481,7 @@ response %}
 	data-response-id="{{ response.id }}"
 	data-platform="{{ response.platform }}"
 	data-tonality="{{ response.response_key if response.response_key is not none and response.response_key != '' else 'unknown' }}"
+	data-stream-sort-ts="{% if response.created_at is not none %}{{ response.created_at.timestamp()|int }}{% else %}0{% endif %}"
 	{% if is_complaint %}data-complaint-status="{% if response.approved in [1,99] %}inwork{% elif response.approved == 2 %}deleted{% else %}approval{% endif %}"{% endif %}
 	{% if is_complaint and response.approved in [1,2,99] %}data-deleted="true"{% endif %}
 >

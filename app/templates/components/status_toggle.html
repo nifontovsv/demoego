@@ -1,0 +1,27 @@
+<!-- Фильтры по статусу для жалоб -->
+{% macro status_toggle(toggle_id) %}
+<div class="status-filter-group" data-tab="{{ toggle_id }}">
+	<label class="status-filter-checkbox">
+		<input
+			type="checkbox"
+			id="statusInWork{{ toggle_id }}"
+			class="status-checkbox-input"
+			data-status="in_work"
+			data-tab="{{ toggle_id }}"
+		/>
+		<span class="status-checkbox-label">В работе</span>
+	</label>
+
+	<label class="status-filter-checkbox">
+		<input
+			type="checkbox"
+			id="statusDeleted{{ toggle_id }}"
+			class="status-checkbox-input"
+			data-status="approval"
+			data-tab="{{ toggle_id }}"
+			checked
+		/>
+		<span class="status-checkbox-label">Согласование</span>
+	</label>
+</div>
+{% endmacro %}

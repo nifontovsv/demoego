@@ -1,0 +1,16 @@
+<!-- Универсальный Toggle переключатель -->
+{% macro sort_toggle(toggle_id, left_label, right_label, left_value,
+right_value, current_value, data_attr='', callback_function='') %}
+<label
+	for="sortToggle{{ toggle_id }}"
+	class="sort-toggle-switch"
+	aria-label="Универсальный переключатель"
+>
+	<input type="checkbox" id="sortToggle{{ toggle_id }}"
+	class="sort-toggle-input" data-left-value="{{ left_value }}"
+	data-right-value="{{ right_value }}" data-callback="{{ callback_function }}"
+	{{ data_attr }} {% if current_value == right_value %}checked{% endif %} />
+	<span class="sort-toggle-label">{{ left_label }}</span>
+	<span class="sort-toggle-label">{{ right_label }}</span>
+</label>
+{% endmacro %}

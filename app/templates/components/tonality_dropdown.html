@@ -1,0 +1,113 @@
+<!-- Дропдаун фильтр по тональности -->
+{% macro tonality_dropdown(tab_type) %}
+<div class="tonality-dropdown-wrapper" data-tab="{{ tab_type }}">
+	<div class="tonality-dropdown" id="tonalityDropdown{{ tab_type|capitalize }}">
+		<!-- Кнопка дропдауна -->
+		<button
+			type="button"
+			class="tonality-dropdown-button"
+			id="tonalityButton{{ tab_type|capitalize }}"
+			aria-expanded="false"
+			aria-haspopup="listbox"
+		>
+			<span
+				class="dropdown-selected-text"
+				id="selectedTonality{{ tab_type|capitalize }}"
+			>
+				Все тональности
+			</span>
+			<svg class="dropdown-chevron" viewBox="0 0 20 20" fill="currentColor">
+				<path
+					fill-rule="evenodd"
+					d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</button>
+
+		<!-- Выпадающий список -->
+		<div
+			class="tonality-dropdown-menu"
+			id="tonalityMenu{{ tab_type|capitalize }}"
+			role="listbox"
+			aria-labelledby="tonalityButton{{ tab_type|capitalize }}"
+		>
+			<!-- Опция "Все тональности" (по умолчанию) -->
+			<div
+				class="tonality-dropdown-option active"
+				role="option"
+				data-tonality="all"
+				data-tonality-range=""
+				data-tab="{{ tab_type }}"
+				data-name="Все тональности"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">Все тональности</span>
+			</div>
+
+			<!-- Опция "Негатив" -->
+			<div
+				class="tonality-dropdown-option"
+				role="option"
+				data-tonality="negative"
+				data-tonality-range="1-5"
+				data-tab="{{ tab_type }}"
+				data-name="Негатив (1-5)"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">Негатив (1-5)</span>
+			</div>
+
+			<!-- Опция "Нейтрал" -->
+			<div
+				class="tonality-dropdown-option"
+				role="option"
+				data-tonality="neutral"
+				data-tonality-range="6-7"
+				data-tab="{{ tab_type }}"
+				data-name="Нейтрал (6-7)"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">Нейтрал (6-7)</span>
+			</div>
+
+			<!-- Опция "Позитив" -->
+			<div
+				class="tonality-dropdown-option"
+				role="option"
+				data-tonality="positive"
+				data-tonality-range="8-10"
+				data-tab="{{ tab_type }}"
+				data-name="Позитив (8-10)"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">Позитив (8-10)</span>
+			</div>
+		</div>
+	</div>
+</div>
+{% endmacro %}

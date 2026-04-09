@@ -185,7 +185,7 @@ body[data-theme='dark'] .analytics-content-block::-webkit-scrollbar-thumb:hover,
 .dark-theme .leader-comments-link,
 body[data-theme='dark'] .leader-comments-link,
 [data-theme='dark'] .leader-comments-link {
-	background: rgba(13, 110, 253, 0.2);
+	background: rgba(110, 118, 128, 0.28);
 }
 
 .dark-theme .leader-comments-link--disabled,
@@ -302,22 +302,22 @@ body[data-theme='dark'] .filter-group .form-select option,
 	font-size: 1rem;
 }
 
-/* Темная тема для кнопок фильтра */
+/* Темная тема для кнопок фильтра — нейтральный серый вместо синего */
 .dark-theme .analytics-filters .btn-primary,
 body[data-theme='dark'] .analytics-filters .btn-primary,
 [data-theme='dark'] .analytics-filters .btn-primary {
-	background-color: var(--primary-color, #0d6efd);
-	border-color: var(--primary-color, #0d6efd);
-	color: #fff;
+	background-color: #5a626d;
+	border-color: #6d7580;
+	color: #f1f3f5;
 }
 
 .dark-theme .analytics-filters .btn-primary:hover,
 body[data-theme='dark'] .analytics-filters .btn-primary:hover,
 [data-theme='dark'] .analytics-filters .btn-primary:hover {
-	background-color: #0b5ed7;
-	border-color: #0a58ca;
+	background-color: #6b7380;
+	border-color: #848b96;
 	transform: translateY(-1px);
-	box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* =============================================================================
@@ -431,7 +431,7 @@ body[data-theme='dark'] .analytics-filters .btn-primary:hover,
 }
 
 [data-theme='dark'] .analytics-nav-tabs .analytics-tab-btn.nav-link::after {
-	background: #1e90ff !important;
+	background: #aeb4bd !important;
 }
 
 [data-theme='dark']
@@ -440,14 +440,16 @@ body[data-theme='dark'] .analytics-filters .btn-primary:hover,
 [data-theme='dark'] .analytics-nav-tabs .analytics-tab-btn.nav-link.active {
 	background: linear-gradient(
 		180deg,
-		rgba(0, 123, 255, 0.15) 0%,
-		rgba(0, 123, 255, 0.08) 100%
+		rgba(120, 128, 138, 0.22) 0%,
+		rgba(90, 98, 108, 0.14) 100%
 	) !important;
-	box-shadow: 0 2px 12px rgba(0, 123, 255, 0.25) !important;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+	color: #e8eaed !important;
 }
 
 [data-theme='dark'] .analytics-nav-tabs .analytics-tab-btn.nav-link:hover {
-	background: rgba(0, 123, 255, 0.08) !important;
+	background: rgba(95, 103, 112, 0.25) !important;
+	color: #e8eaed !important;
 }
 
 [data-theme='dark']

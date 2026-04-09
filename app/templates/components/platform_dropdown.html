@@ -1,0 +1,83 @@
+<!-- Дропдаун фильтр по платформам в стиле Headless UI -->
+{% macro platform_dropdown(tab_type, platforms) %}
+<div class="platform-dropdown-wrapper" data-tab="{{ tab_type }}">
+	<div class="platform-dropdown" id="platformDropdown{{ tab_type|capitalize }}">
+		<!-- Кнопка дропдауна -->
+		<button
+			type="button"
+			class="platform-dropdown-button"
+			id="dropdownButton{{ tab_type|capitalize }}"
+			aria-expanded="false"
+			aria-haspopup="listbox"
+		>
+			<span
+				class="dropdown-selected-text"
+				id="selectedPlatform{{ tab_type|capitalize }}"
+			>
+				Все платформы
+			</span>
+			<svg class="dropdown-chevron" viewBox="0 0 20 20" fill="currentColor">
+				<path
+					fill-rule="evenodd"
+					d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+					clip-rule="evenodd"
+				/>
+			</svg>
+		</button>
+
+		<!-- Выпадающий список -->
+		<div
+			class="platform-dropdown-menu"
+			id="dropdownMenu{{ tab_type|capitalize }}"
+			role="listbox"
+			aria-labelledby="dropdownButton{{ tab_type|capitalize }}"
+		>
+			<!-- Опция "Все" -->
+			<div
+				class="platform-dropdown-option active"
+				role="option"
+				data-platform=""
+				data-tab="{{ tab_type }}"
+				data-name="Все платформы"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">Все платформы</span>
+				<span
+					class="option-badge"
+					id="dropdown-all-{{ tab_type }}-badge"
+				></span>
+			</div>
+
+			<!-- Опции для платформ -->
+			{% for platform in platforms %}
+			<div
+				class="platform-dropdown-option"
+				role="option"
+				data-platform="{{ platform.id }}"
+				data-tab="{{ tab_type }}"
+				data-name="{{ platform.name }}"
+			>
+				<svg class="option-check-icon" viewBox="0 0 20 20" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+						clip-rule="evenodd"
+					/>
+				</svg>
+				<span class="option-text">{{ platform.name }}</span>
+				<span
+					class="option-badge"
+					id="dropdown-{{ tab_type }}-{{ platform.id }}-badge"
+				></span>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+{% endmacro %}
